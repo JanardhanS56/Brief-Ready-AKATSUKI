@@ -90,15 +90,16 @@ export function RequestInput({
             value={text}
             onChange={(e) => onTextChange(e.target.value)}
             aria-describedby={hintId}
+            aria-invalid={isOverLimit || undefined}
             placeholder="e.g. Build a modern website quickly"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/15 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-500 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/15 focus:outline-none"
           />
         </div>
 
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-[200px]">
             <label htmlFor={selectId} className="block text-sm font-medium text-slate-800">
-              Project type <span className="font-normal text-slate-500">(optional)</span>
+              Project type <span className="font-normal text-slate-600">(optional)</span>
             </label>
             <select
               id={selectId}
@@ -119,7 +120,7 @@ export function RequestInput({
             type="submit"
             disabled={loading || isEmpty || isOverLimit}
             aria-busy={loading}
-            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-100"
           >
             {loading ? "Analyzing request…" : "Analyze request"}
           </button>
@@ -140,9 +141,18 @@ export function RequestInput({
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-900"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-900"
           >
-            {error}
+            <span>{error}</span>
+            {!loading && !isEmpty && !isOverLimit && (
+              <button
+                type="button"
+                onClick={onSubmit}
+                className="rounded-md border border-rose-300 bg-white px-2.5 py-1 text-xs font-medium text-rose-900 hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-900"
+              >
+                Retry
+              </button>
+            )}
           </div>
         )}
       </form>

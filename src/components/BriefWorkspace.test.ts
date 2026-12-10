@@ -6,8 +6,9 @@ import type { AnalyzeResponse } from "@/contracts";
 import { BriefWorkspace } from "./BriefWorkspace";
 
 describe("BriefWorkspace", () => {
-  it("renders empty onboarding prompt before analysis", () => {
+  it("renders empty onboarding prompt and skip link before analysis", () => {
     const html = renderToStaticMarkup(createElement(BriefWorkspace));
+    expect(html).toContain("Skip to main content");
     expect(html).toContain("BriefReady");
     expect(html).toContain("Save draft locally on this device");
     expect(html).toContain("Three-pane review appears here after analysis");
@@ -31,5 +32,21 @@ describe("BriefWorkspace", () => {
     expect(html).toContain("grid-cols-1 gap-5 lg:grid-cols-12");
     expect(html).toContain("To be confirmed");
     expect(html).toContain("Reconcile client reply");
+  });
+
+  it("renders rules_only fallback notice when analysis mode is rules_only", () => {
+    const rulesOnlyAnalysis: AnalyzeResponse = {
+      ...(fixture.response as AnalyzeResponse),
+      mode: "rules_only",
+    };
+    const html = renderToStaticMarkup(
+      createElement(BriefWorkspace, {
+        initialRequestText: fixture.text,
+        initialAnalysis: rulesOnlyAnalysis,
+      }),
+    );
+
+    expect(html).toContain("Rules-only fallback mode:");
+    expect(html).toContain("Rules-only fallback");
   });
 });
