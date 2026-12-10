@@ -1,6 +1,82 @@
-import type { DecisionSchema, LedgerItem, Question } from "@/contracts";
+import type { DecisionSchema, LedgerItem, Question, SlotDef } from "@/contracts";
 
-/** Stage 7. STUB (sameer). */
-export function compileQuestions(_items: LedgerItem[], _schema: DecisionSchema): Question[] {
-  return [];
+const MAX_QUESTIONS = 7;
+
+interface Candidate {
+  item: LedgerItem;
+  slotDef: SlotDef;
+  score: number;
+  options: string[];
+}
+
+function resolveOptions(item: LedgerItem, slotDef: SlotDef): string[] {
+  if (item.status === "unclear" && item.readings) {
+    const readingOptions = [item.readings.A, item.readings.B].filter(
+      (r): r is string => Boolean(r && r.trim().length > 0),
+    );
+    const unique = Array.from(new Set(readingOptions));
+    if (unique.length > 0) {
+      return unique;
+    }
+  }
+  return slotDef.options;
+}
+
+/**
+ * Stage 7: Scores Unclear and Missing items, merges by mergeGroup,
+ * normalizes priority, and returns the top 5-7 questions.
+ */
+export function compileQuestions(items: LedgerItem[], schema: DecisionSchema): Question[] {
+  const slotMap = new Map<string, SlotDef>(schema.slots.map((s) => [s.id, s]));
+
+  const candidates: Candidate[] = [];
+  for (const item of items) {
+    if (item.status !== "unclear" && item.status !== "missing") continue;
+    const slotDef = slotMap.get(item.slot);
+    if (!slotDef) continue;
+
+    const score = slotDef.criticality * item.spread * (1 + slotDef.blocks.length);
+    candidates.push({
+      item,
+      slotDef,
+      score,
+      options: resolveOptions(item, slotDef),
+    });
+  }
+
+  if (candidates.length === 0) return [];
+
+  const groups = new Map<string, Candidate[]>();
+  for (const candidate of candidates) {
+    const key = candidate.slotDef.mergeGroup ?? candidate.item.slot;
+    const list = groups.get(key) ?? [];
+    list.push(candidate);
+    groups.set(key, list);
+  }
+
+  const compiled = Array.from(groups.entries()).map(([key, group]) => {
+    group.sort((a, b) => b.score - a.score);
+    const primary = group[0]!;
+    const score = primary.score;
+    const slots = group.map((g) => g.item.slot);
+    const mustAsk = group.some((g) => g.slotDef.criticality === 3);
+
+    return {
+      id: `q_${key}`,
+      slots,
+      text: primary.slotDef.question,
+      options: primary.options,
+      score,
+      mustAsk,
+    };
+  });
+
+  compiled.sort((a, b) => b.score - a.score);
+  const top = compiled.slice(0, MAX_QUESTIONS);
+  const maxScore = top[0]?.score ?? 0;
+
+  return top.map(({ score, ...rest }) => ({
+    ...rest,
+    priority: maxScore > 0 ? Math.min(1, Math.max(0, score / maxScore)) : 0,
+  }));
 }
