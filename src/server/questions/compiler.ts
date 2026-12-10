@@ -11,8 +11,8 @@ interface Candidate {
 
 function resolveOptions(item: LedgerItem, slotDef: SlotDef): string[] {
   if (item.status === "unclear" && item.readings) {
-    const readingOptions = [item.readings.A, item.readings.B].filter(
-      (r): r is string => Boolean(r && r.trim().length > 0),
+    const readingOptions = [item.readings.A, item.readings.B].filter((r): r is string =>
+      Boolean(r && r.trim().length > 0),
     );
     const unique = Array.from(new Set(readingOptions));
     if (unique.length > 0) {
