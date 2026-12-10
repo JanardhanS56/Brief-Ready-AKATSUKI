@@ -7,6 +7,7 @@ import { computeLedgerCounts } from "@/lib/client/counts";
 import { STATUS_META } from "@/lib/client/labels";
 import { BriefHeader } from "./BriefHeader";
 import { BriefPreviewPane } from "./BriefPreviewPane";
+import { HighlightedRequest } from "./HighlightedRequest";
 import { RequestInput, SAMPLE_REQUEST_TEXT } from "./RequestInput";
 
 export interface BriefWorkspaceProps {
@@ -77,27 +78,15 @@ export function BriefWorkspace({
             data-testid="three-pane-workspace"
             className="grid grid-cols-1 gap-5 lg:grid-cols-12"
           >
-            <section
-              aria-labelledby="original-pane-heading"
-              className="flex flex-col rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-4"
-            >
-              <div className="border-b border-slate-200 px-4 py-3">
-                <h2
-                  id="original-pane-heading"
-                  className="text-xs font-semibold tracking-wider text-slate-700 uppercase"
-                >
-                  Original Request
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Client wording kept alongside the ledger.
-                </p>
-              </div>
-              <div className="flex-1 p-4">
-                <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-900">
-                  {analyzedText}
-                </p>
-              </div>
-            </section>
+            <div className="lg:col-span-4">
+              <HighlightedRequest
+                text={analyzedText}
+                items={analysis.items}
+                vagueHits={analysis.vagueHits}
+                activeSlot={activeSlot}
+                onActiveSlotChange={setActiveSlot}
+              />
+            </div>
 
             <section
               aria-labelledby="ledger-pane-heading"
