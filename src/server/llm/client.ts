@@ -5,6 +5,7 @@ export const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 const DEFAULT_MAX_RETRIES = 2;
+const DEFAULT_MAX_TOKENS = 1024;
 
 export interface CompleteJSONOptions<T> {
   system: string;
@@ -13,6 +14,7 @@ export interface CompleteJSONOptions<T> {
   schemaName: string;
   timeoutMs?: number;
   maxRetries?: number;
+  maxTokens?: number;
 }
 
 export interface LLMClient {
@@ -85,6 +87,7 @@ export class GroqLLMClient implements LLMClient {
           {
             model: this.model,
             temperature: 0,
+            max_completion_tokens: opts.maxTokens ?? DEFAULT_MAX_TOKENS,
             messages: [
               { role: "system", content: opts.system },
               { role: "user", content: opts.user },
@@ -111,7 +114,7 @@ export class GroqLLMClient implements LLMClient {
       } catch (err) {
         lastError = err;
         if (attempt < maxRetries) {
-          await sleep(200 * 2 ** attempt);
+          await sleep(100 * 2 ** attempt);
         }
       } finally {
         clearTimeout(timer);
@@ -122,8 +125,13 @@ export class GroqLLMClient implements LLMClient {
   }
 }
 
+let cachedClient: LLMClient | null = null;
+
 export function getLLMClient(): LLMClient {
-  return new GroqLLMClient();
+  if (!cachedClient) {
+    cachedClient = new GroqLLMClient();
+  }
+  return cachedClient;
 }
 
 function sleep(ms: number): Promise<void> {
