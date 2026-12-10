@@ -2,9 +2,11 @@
 Describes the current state. Rewrite as things change. Only janardhan writes here.
 
 ## Working now
-Phase 1 Stages 0-2 (`janardhan/feat-stage0-2-nlp` ready for PR; next up: `maskPII`/`unmaskResponse` and `/api/analyze`).
+Phase 1 complete (`janardhan/feat-privacy-analyze` ready for PR; Phase 2 next: `composeBrief`, eval harness metrics, rate limiting).
 
 ## Ready for others (function, file, how to call)
+- `maskPII(text)` and `unmaskResponse(response, map)` in `src/lib/privacy/mask.ts` — masks emails, URLs, phones, and greeting/sign-off names (D-7), restoring values and shifting `request` evidence/`vagueHits` offsets back to original text.
+- `POST /api/analyze` in `src/app/api/analyze/route.ts` — validates `AnalyzeRequest`, runs Stages 0-7 (`Promise.all([extractClaims, runProbe])` with `rules_only` fallback when `GROQ_API_KEY` is missing or LLM fails), returns validated `AnalyzeResponse`.
 - `segment(text)` in `src/server/pipeline/segmenter.ts` — returns `Sentence[]` with exact `text.slice(start, end) === sentence.text`.
 - `findVagueTerms(text, lexicon)` and `parseEntities(text)` in `src/server/pipeline/rules.ts` — whole-word multi-word vague hits and `chrono-node` dates + currencies/counts/numbers.
 - `classifyProject(text)` in `src/server/pipeline/classifier.ts` — weighted keyword classifier returning `ProjectType` (fallback `"other"`).

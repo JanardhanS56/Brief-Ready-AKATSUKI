@@ -19,3 +19,9 @@ Entry template:
 - Commits: `fee8173` [major] implement sentence segmentation with exact offsets; `1ddfe66` [major] implement vague-term matcher and chrono-node entity parser; `73e8d49` [major] implement keyword project-type classifier
 - Next: P1.6 `maskPII()` / `unmaskResponse()` and P1.7 `/api/analyze` route orchestration
 - Blocked on: None
+
+## 2026-12-10 21:21 | janardhan/feat-privacy-analyze
+- Done: Completed Phase 1 (`maskPII`/`unmaskResponse` for emails, URLs, phones, heuristic names D-7 with exact offset round-tripping in 4 tests; `/api/analyze` orchestrating Stages 0-7 with `Promise.all` LLM calls and `rules_only` fallback in 4 tests). `npm run check` (54 tests) and `npm run boundaries` pass.
+- Commits: `30db40e` [critical] mask PII in browser and round-trip offsets on unmask; `3743a66` [major] orchestrate analyze pipeline with rules_only fallback
+- Next: Phase 2 (`composeBrief()` refinement, full eval harness metrics + kappa, per-IP rate limiting)
+- Blocked on: None (ready for PR review/merge; full LLM extraction/probe/questions await `sameer` stubs)
