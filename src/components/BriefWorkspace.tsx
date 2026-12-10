@@ -4,10 +4,10 @@ import { useState } from "react";
 import type { AnalyzeResponse, ProjectType } from "@/contracts";
 import { analyzeRequest, ClientApiError } from "@/lib/client/api";
 import { computeLedgerCounts } from "@/lib/client/counts";
-import { STATUS_META } from "@/lib/client/labels";
 import { BriefHeader } from "./BriefHeader";
 import { BriefPreviewPane } from "./BriefPreviewPane";
 import { HighlightedRequest } from "./HighlightedRequest";
+import { LedgerPane } from "./LedgerPane";
 import { RequestInput, SAMPLE_REQUEST_TEXT } from "./RequestInput";
 
 export interface BriefWorkspaceProps {
@@ -88,52 +88,14 @@ export function BriefWorkspace({
               />
             </div>
 
-            <section
-              aria-labelledby="ledger-pane-heading"
-              className="flex flex-col rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-4"
-            >
-              <div className="border-b border-slate-200 px-4 py-3">
-                <h2
-                  id="ledger-pane-heading"
-                  className="text-xs font-semibold tracking-wider text-slate-700 uppercase"
-                >
-                  Decision Ledger
-                </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {analysis.items.length} schema decisions checked against the text.
-                </p>
-              </div>
-              <ul className="flex-1 space-y-2.5 p-4">
-                {analysis.items.map((item) => {
-                  const meta = STATUS_META[item.status];
-                  const isActive = activeSlot === item.slot;
-                  return (
-                    <li
-                      key={item.slot}
-                      tabIndex={0}
-                      onMouseEnter={() => setActiveSlot(item.slot)}
-                      onMouseLeave={() => setActiveSlot(null)}
-                      onFocus={() => setActiveSlot(item.slot)}
-                      onBlur={() => setActiveSlot(null)}
-                      className={`rounded-lg border border-slate-200 border-l-4 p-3 transition ${
-                        meta.cardBorderClass
-                      } ${isActive ? "ring-2 ring-slate-900" : ""}`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900">{item.label}</span>
-                        <span
-                          className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium ${meta.badgeClass}`}
-                        >
-                          <span aria-hidden="true">{meta.symbol}</span>
-                          <span>{meta.label}</span>
-                        </span>
-                      </div>
-                      {item.value && <p className="mt-1 text-sm text-slate-800">{item.value}</p>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+            <div className="lg:col-span-4">
+              <LedgerPane
+                items={analysis.items}
+                rejected={analysis.rejected}
+                activeSlot={activeSlot}
+                onActiveSlotChange={setActiveSlot}
+              />
+            </div>
 
             <div className="lg:col-span-4">
               <BriefPreviewPane items={analysis.items} questions={analysis.questions} />
