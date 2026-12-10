@@ -19,3 +19,9 @@ Entry template:
 - Commits: 08f93f0 [major] compileQuestions, 6559924 [minor] reference case test
 - Next: Phase 3 (`extractReplyClaims()`).
 - Blocked on: none.
+
+## 2026-12-10 22:57 | sameer/feat-phase3-reconcile
+- Done: P3.1 `extractReplyClaims()` + `buildReplyClaimsPrompt()` for open or conflicting slots with reply-only quotes and unit tests.
+- Commits: 1b78907 [major] buildReplyClaimsPrompt, 6c7bc79 [major] extractReplyClaims + tests
+- Next: Phase 4 (`npm run eval` prompt tuning and latency/token optimization).
+- Blocked on: none.
