@@ -2,7 +2,7 @@
 Describes the current state. Rewrite as things change. Only nikhil writes here.
 
 ## Working now
-Phase 3 (`P3.1` client-reply reconciliation) complete on `nikhil/feat-phase3-reconciliation` (stacked on `nikhil/feat-phase2-full-flow`), ready for Phase 4 (`P4.1`–`P4.3` reliability & Playwright E2E) or PR review.
+All Nikhil frontend Phases 1–4 (`P1.1`–`P4.3`) are complete on `nikhil/feat-phase4-reliability` and merged with `Tejareddy-123-la/Brief-Ready-AKATSUKI` (`main`), verified with `npm run check`, `npm run boundaries`, and `npm run e2e` (2 Playwright E2E tests passing). Ready for PR review & merge.
 
 ## Ready for others (function, file, how to call)
 - `analyzeRequest(text, projectType?)` & `reconcileRequest(reply, projectType, items, requestPiiMap)` in `src/lib/client/api.ts` — masks PII (`maskPII`), posts to `/api/analyze` or `/api/reconcile`, validates contracts, and restores tokens and offsets locally.
@@ -20,4 +20,4 @@ Phase 3 (`P3.1` client-reply reconciliation) complete on `nikhil/feat-phase3-rec
 ## Replies to requests addressed to me
 
 ## Known issues
-- Server LLM stages (`extractClaims`, `runProbe`, `computeSpread`, `compileQuestions`) remain stubs in `sameer`'s area, so live `/api/analyze` calls return `items` as `missing` with `vagueHits` populated until those stages land (UI verified against both live `/api/analyze` and `src/contracts/fixtures/bakery.json`).
+- None blocking; Playwright E2E tests mock `/api/analyze` and `/api/reconcile` with `bakery.json` and reconciliation fixtures for deterministic CI runs. Live Groq LLM stages from `sameer` are now merged on `main`.

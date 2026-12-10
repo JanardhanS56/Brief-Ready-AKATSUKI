@@ -25,3 +25,9 @@ Entry template:
 - Commits: 8728608 [major] add PII-masked reconcileRequest and conflict resolution state; 9136414 [major] add paste-reply box, reply provenance badges, and conflict choices
 - Next: Phase 4 reliability (P4.1 keyboard/SR/WCAG AA pass, P4.2 Playwright E2E, P4.3 loading/error/rules_only states).
 - Blocked on: none
+
+## 2026-12-10 22:56 | nikhil/feat-phase4-reliability
+- Done: Phase 4 reliability (P4.1-P4.3): keyboard focus containment + Escape cancel + skip link + WCAG AA contrast pass (`43af809`), loading spinner/skeleton + error retry + `rules_only` fallback banner (`01da4e1`), and Playwright E2E suite covering paste -> PII mask -> ledger -> Builder edit/revert -> copy -> reconcile -> error retry -> `rules_only` -> mobile stacking (`e2e/brief-flow.spec.ts`, `playwright.config.ts`). All 114 Vitest tests, 2 Playwright E2E tests, `npm run check`, and `npm run boundaries` pass.
+- Commits: 43af809 [major] improve keyboard focus handling, screen-reader labels, and WCAG AA contrast; 01da4e1 [major] add loading skeleton, error retry, and rules_only banner; 1ccd094 [major] add Playwright E2E tests for paste, ledger, edit, copy, reconcile, and mobile
+- Next: All Nikhil Phases 1-4 complete; open PRs for lead merge.
+- Blocked on: none

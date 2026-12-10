@@ -102,7 +102,7 @@ export function BriefEditorPane({
           >
             Draft Brief (Editable)
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-slate-600">
             Fed by template composer; unresolved items read &ldquo;{TBC}&rdquo;.
           </p>
         </div>
@@ -137,10 +137,10 @@ export function BriefEditorPane({
               <span>Builder decision</span>
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="italic text-slate-500">{TBC}</span>
+              <span className="italic text-slate-600">{TBC}</span>
               <span>Unsettled</span>
             </span>
-            <span className="ml-auto text-slate-500 tabular-nums">
+            <span className="ml-auto text-slate-600 tabular-nums">
               {brief.checklist.length} checklist item{brief.checklist.length === 1 ? "" : "s"}
             </span>
           </div>
