@@ -4,8 +4,8 @@ import { useState } from "react";
 import type { AnalyzeResponse, ProjectType } from "@/contracts";
 import { analyzeRequest, ClientApiError } from "@/lib/client/api";
 import { computeLedgerCounts } from "@/lib/client/counts";
+import { BriefEditorPane } from "./BriefEditorPane";
 import { BriefHeader } from "./BriefHeader";
-import { BriefPreviewPane } from "./BriefPreviewPane";
 import { HighlightedRequest } from "./HighlightedRequest";
 import { LedgerPane } from "./LedgerPane";
 import { RequestInput, SAMPLE_REQUEST_TEXT } from "./RequestInput";
@@ -98,7 +98,7 @@ export function BriefWorkspace({
             </div>
 
             <div className="lg:col-span-4">
-              <BriefPreviewPane items={analysis.items} questions={analysis.questions} />
+              <BriefEditorPane items={analysis.items} questions={analysis.questions} />
             </div>
           </div>
         ) : (

@@ -14,3 +14,27 @@
     color: #0f172a;
   }
 }
+
+.tiptap-brief h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #334155;
+  margin-top: 0.75rem;
+  margin-bottom: 0.375rem;
+}
+
+.tiptap-brief h3:first-child {
+  margin-top: 0;
+}
+
+.tiptap-brief p {
+  margin-bottom: 0.375rem;
+}
+
+.tiptap-brief ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
