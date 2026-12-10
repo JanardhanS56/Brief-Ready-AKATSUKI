@@ -37,9 +37,10 @@ describe("GroqLLMClient", () => {
         choices: [{ message: { content: JSON.stringify({ count: 3 }) } }],
       });
 
-    (client as unknown as { groq: { chat: { completions: { create: typeof createMock } } } }).groq = {
-      chat: { completions: { create: createMock } },
-    };
+    (client as unknown as { groq: { chat: { completions: { create: typeof createMock } } } }).groq =
+      {
+        chat: { completions: { create: createMock } },
+      };
 
     const result = await client.completeJSON({
       system: "sys",
@@ -59,9 +60,10 @@ describe("GroqLLMClient", () => {
       choices: [{ message: { content: JSON.stringify({ count: 99 }) } }],
     });
 
-    (client as unknown as { groq: { chat: { completions: { create: typeof createMock } } } }).groq = {
-      chat: { completions: { create: createMock } },
-    };
+    (client as unknown as { groq: { chat: { completions: { create: typeof createMock } } } }).groq =
+      {
+        chat: { completions: { create: createMock } },
+      };
 
     await expect(
       client.completeJSON({
