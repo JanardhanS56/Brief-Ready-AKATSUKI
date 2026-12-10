@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import fixture from "@/contracts/fixtures/bakery.json";
-import { MAX_INPUT_CHARS, type AnalyzeResponse } from "@/contracts";
-import { analyzeRequest, ClientApiError } from "./api";
+import { MAX_INPUT_CHARS, type AnalyzeResponse, type ReconcileResponse } from "@/contracts";
+import { analyzeRequest, ClientApiError, reconcileRequest } from "./api";
 
 describe("analyzeRequest", () => {
   it("masks PII before sending, validates response, and unmasks tokens and offsets", async () => {
@@ -154,5 +154,126 @@ describe("analyzeRequest", () => {
     await expect(
       analyzeRequest("Build a website", undefined, { fetchImpl: malformed as typeof fetch }),
     ).rejects.toThrow(ClientApiError);
+  });
+});
+
+describe("reconcileRequest", () => {
+  it("masks reply and existing items before sending, and restores reply quotes and offsets", async () => {
+    const reply = "Hi Sam, send final assets to assets@bakery.com by Friday.";
+    let sentBody = "";
+
+    const existingItems = [
+      {
+        slot: "content_owner",
+        label: "Content owner",
+        status: "confirmed" as const,
+        confirmedBy: "request" as const,
+        value: "priya@bakery.com",
+        evidence: {
+          quote: "priya@bakery.com",
+          start: 10,
+          end: 26,
+          source: "request" as const,
+        },
+        readings: { A: "priya@bakery.com", B: "priya@bakery.com" },
+        spread: 0,
+      },
+      {
+        slot: "deadline",
+        label: "Deadline",
+        status: "unclear" as const,
+        confirmedBy: null,
+        value: null,
+        evidence: null,
+        readings: { A: "1 week", B: "4 weeks" },
+        spread: 0.75,
+      },
+    ];
+
+    const mockFetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      sentBody = String(init?.body ?? "");
+      const parsed = JSON.parse(sentBody) as { reply: string; items: typeof existingItems };
+      const fridayStart = parsed.reply.indexOf("Friday");
+
+      const serverResponse: ReconcileResponse = {
+        items: [
+          parsed.items[0],
+          {
+            ...parsed.items[1],
+            status: "confirmed",
+            confirmedBy: "reply",
+            value: "Friday via [EMAIL_1]",
+            evidence: {
+              quote: "Friday",
+              start: fridayStart,
+              end: fridayStart + "Friday".length,
+              source: "reply",
+            },
+            spread: 0,
+          },
+        ],
+        conflicts: [
+          {
+            slot: "content_owner",
+            existing: parsed.items[0].value ?? "",
+            incoming: "[EMAIL_1]",
+            evidence: {
+              quote: "[EMAIL_1]",
+              start: parsed.reply.indexOf("[EMAIL_1]"),
+              end: parsed.reply.indexOf("[EMAIL_1]") + "[EMAIL_1]".length,
+              source: "reply",
+            },
+          },
+        ],
+        questions: [],
+      };
+
+      return new Response(JSON.stringify(serverResponse), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+
+    const { response } = await reconcileRequest(
+      reply,
+      "website",
+      existingItems,
+      [{ token: "[EMAIL_REQ_1]", original: "priya@bakery.com" }],
+      { fetchImpl: mockFetch as typeof fetch },
+    );
+
+    expect(sentBody).not.toContain("assets@bakery.com");
+    expect(sentBody).not.toContain("priya@bakery.com");
+    expect(sentBody).not.toContain("Sam");
+
+    const deadline = response.items[1];
+    expect(deadline.confirmedBy).toBe("reply");
+    expect(deadline.value).toBe("Friday via assets@bakery.com");
+    expect(deadline.evidence).toEqual({
+      quote: "Friday",
+      start: reply.indexOf("Friday"),
+      end: reply.indexOf("Friday") + "Friday".length,
+      source: "reply",
+    });
+
+    expect(response.conflicts[0]).toEqual({
+      slot: "content_owner",
+      existing: "priya@bakery.com",
+      incoming: "assets@bakery.com",
+      evidence: {
+        quote: "assets@bakery.com",
+        start: reply.indexOf("assets@bakery.com"),
+        end: reply.indexOf("assets@bakery.com") + "assets@bakery.com".length,
+        source: "reply",
+      },
+    });
+  });
+
+  it("rejects empty reply without calling fetch", async () => {
+    const mockFetch = vi.fn();
+    await expect(
+      reconcileRequest("  ", "website", [], [], { fetchImpl: mockFetch as typeof fetch }),
+    ).rejects.toThrow(ClientApiError);
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 });
