@@ -17,7 +17,12 @@ describe("BriefEditorPane", () => {
 
     expect(html).toContain("Draft Brief (Editable)");
     expect(html).toContain("1 checklist item");
+    expect(html).toContain("Copy brief (Markdown)");
+    expect(html).toContain("Copy brief (Plain)");
     expect(html).toContain("Client Questions (6)");
+    expect(html).toContain("Friendly");
+    expect(html).toContain("Formal");
+    expect(html).toContain("Copy friendly questions");
     expect(html).toContain("Dismiss");
   });
 });
