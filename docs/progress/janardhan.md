@@ -13,3 +13,9 @@ Entry template:
 - Commits: `d6b04b4` [critical] verify quotes with normalisation and D-1 offset recovery; `b3d65b8` [critical] implement deterministic slot labelling flowchart
 - Next: P1.1 `segment()`, P1.2 `findVagueTerms()` / `parseEntities()`, P1.3 `classifyProject()`, P1.6 `maskPII()` / `unmaskResponse()`, P1.7 `/api/analyze`
 - Blocked on: None (ready for PR review/merge; `labelSlots` uses `computeSpread` stub until sameer implements Stage 4)
+
+## 2026-12-10 21:02 | janardhan/feat-stage0-2-nlp
+- Done: Implemented Stage 0-2 deterministic NLP: `segment()` with exact `text.slice(start, end)` offsets (5 tests), `findVagueTerms()` + `parseEntities()` using `chrono-node` (6 tests), and `classifyProject()` keyword classifier with `other` fallback (4 tests). `npm run check` (46 tests) and `npm run boundaries` pass.
+- Commits: `fee8173` [major] implement sentence segmentation with exact offsets; `1ddfe66` [major] implement vague-term matcher and chrono-node entity parser; `73e8d49` [major] implement keyword project-type classifier
+- Next: P1.6 `maskPII()` / `unmaskResponse()` and P1.7 `/api/analyze` route orchestration
+- Blocked on: None

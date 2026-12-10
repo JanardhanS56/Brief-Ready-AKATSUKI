@@ -2,9 +2,12 @@
 Describes the current state. Rewrite as things change. Only janardhan writes here.
 
 ## Working now
-Phase 1 core pipeline (`janardhan/feat-verifier-labeler` ready for PR; next up: `segment()`, `findVagueTerms()`, `parseEntities()`, `classifyProject()`).
+Phase 1 Stages 0-2 (`janardhan/feat-stage0-2-nlp` ready for PR; next up: `maskPII`/`unmaskResponse` and `/api/analyze`).
 
 ## Ready for others (function, file, how to call)
+- `segment(text)` in `src/server/pipeline/segmenter.ts` — returns `Sentence[]` with exact `text.slice(start, end) === sentence.text`.
+- `findVagueTerms(text, lexicon)` and `parseEntities(text)` in `src/server/pipeline/rules.ts` — whole-word multi-word vague hits and `chrono-node` dates + currencies/counts/numbers.
+- `classifyProject(text)` in `src/server/pipeline/classifier.ts` — weighted keyword classifier returning `ProjectType` (fallback `"other"`).
 - `verifyQuote(original, claim, source)` in `src/server/pipeline/verifier.ts` — returns `Evidence | null` using whitespace/case normalisation, whole-word boundary enforcement, and D-1 offset recovery.
 - `labelSlots(input)` in `src/server/pipeline/labeler.ts` — returns `{ items, rejected }` per `docs/PIPELINE.md` Figure 5; calls `computeSpread(a, b)` from `src/server/llm/probe.ts` with D-2 floor `0.25` for `unclear` and `1` for `missing` without effort readings.
 
