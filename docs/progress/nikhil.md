@@ -19,3 +19,9 @@ Entry template:
 - Commits: 5fe9a02 [major] add TipTap brief editor with provenance marks; 3100ff0 [major] add Builder decision edit, revert, and question dismiss; dbf9714 [major] add Markdown/plain brief copy and friendly/formal question copy; 12e92cb [major] add opt-in localStorage drafts wrapped in try/catch
 - Next: Phase 3 (client-reply reconciliation UI) and Phase 4 (accessibility/WCAG AA pass, Playwright E2E, loading/error/rules_only polish).
 - Blocked on: none
+
+## 2026-12-10 22:47 | nikhil/feat-phase3-reconciliation
+- Done: Phase 3 reconciliation (P3.1): PII-masked `reconcileRequest` client wrapper (`src/lib/client/api.ts`), conflict resolution transitions (`acceptConflictReply`, `keepConflictExisting` in `src/lib/client/ledger-state.ts`), paste-reply UI with conflict choice cards (`src/components/ReplyReconcilePane.tsx`), and `From reply` provenance badges + reply quotes in `LedgerPane.tsx`.
+- Commits: 8728608 [major] add PII-masked reconcileRequest and conflict resolution state; 9136414 [major] add paste-reply box, reply provenance badges, and conflict choices
+- Next: Phase 4 reliability (P4.1 keyboard/SR/WCAG AA pass, P4.2 Playwright E2E, P4.3 loading/error/rules_only states).
+- Blocked on: none
