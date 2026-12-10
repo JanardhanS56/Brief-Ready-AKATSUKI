@@ -9,6 +9,7 @@ describe("BriefWorkspace", () => {
   it("renders empty onboarding prompt before analysis", () => {
     const html = renderToStaticMarkup(createElement(BriefWorkspace));
     expect(html).toContain("BriefReady");
+    expect(html).toContain("Save draft locally on this device");
     expect(html).toContain("Three-pane review appears here after analysis");
   });
 

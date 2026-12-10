@@ -1,9 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AnalyzeResponse, ProjectType } from "@/contracts";
 import { analyzeRequest, ClientApiError } from "@/lib/client/api";
 import { computeLedgerCounts } from "@/lib/client/counts";
+import {
+  clearDraft,
+  loadDraft,
+  readDraftOptIn,
+  saveDraft,
+  writeDraftOptIn,
+} from "@/lib/client/draft-storage";
 import {
   applyBuilderEdit,
   dismissQuestionId,
@@ -34,6 +41,72 @@ export function BriefWorkspace({
   const [ledgerHistory, setLedgerHistory] = useState<LedgerHistory>({});
   const [dismissedQuestionIds, setDismissedQuestionIds] = useState<string[]>([]);
   const [activeSlot, setActiveSlot] = useState<string | null>(null);
+  const [draftOptIn, setDraftOptIn] = useState(false);
+  const [storageHydrated, setStorageHydrated] = useState(false);
+
+  useEffect(() => {
+    const enabled = readDraftOptIn();
+    setDraftOptIn(enabled);
+    if (enabled && !initialAnalysis && !initialRequestText) {
+      const saved = loadDraft();
+      if (saved) {
+        setText(saved.text);
+        setProjectType(saved.projectType);
+        setAnalyzedText(saved.analyzedText);
+        setAnalysis(saved.analysis);
+        setLedgerHistory(saved.ledgerHistory);
+        setDismissedQuestionIds(saved.dismissedQuestionIds);
+      }
+    }
+    setStorageHydrated(true);
+  }, [initialAnalysis, initialRequestText]);
+
+  useEffect(() => {
+    if (!storageHydrated || !draftOptIn) return;
+    saveDraft({
+      text,
+      projectType,
+      analyzedText,
+      analysis,
+      ledgerHistory,
+      dismissedQuestionIds,
+    });
+  }, [
+    storageHydrated,
+    draftOptIn,
+    text,
+    projectType,
+    analyzedText,
+    analysis,
+    ledgerHistory,
+    dismissedQuestionIds,
+  ]);
+
+  function handleToggleDraftOptIn(enabled: boolean) {
+    setDraftOptIn(enabled);
+    writeDraftOptIn(enabled);
+    if (enabled) {
+      saveDraft({
+        text,
+        projectType,
+        analyzedText,
+        analysis,
+        ledgerHistory,
+        dismissedQuestionIds,
+      });
+    }
+  }
+
+  function handleClearDraft() {
+    clearDraft();
+    setText("");
+    setProjectType("");
+    setAnalyzedText("");
+    setAnalysis(null);
+    setLedgerHistory({});
+    setDismissedQuestionIds([]);
+    setError(null);
+  }
 
   async function handleAnalyze(overrideText?: string) {
     const input = overrideText ?? text;
@@ -103,6 +176,27 @@ export function BriefWorkspace({
             setError(null);
           }}
         />
+
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-700 shadow-2xs">
+          <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-slate-800">
+            <input
+              type="checkbox"
+              checked={draftOptIn}
+              onChange={(e) => handleToggleDraftOptIn(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+            />
+            <span>Save draft locally on this device (opt-in, never sent to server)</span>
+          </label>
+          {(draftOptIn || analysis || text) && (
+            <button
+              type="button"
+              onClick={handleClearDraft}
+              className="rounded border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Clear draft
+            </button>
+          )}
+        </div>
 
         {analysis ? (
           <div
