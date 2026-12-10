@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { AnalyzeResponse, ProjectType } from "@/contracts";
-import { analyzeRequest, ClientApiError } from "@/lib/client/api";
+import type { AnalyzeResponse, Conflict, PiiMap, ProjectType } from "@/contracts";
+import { analyzeRequest, ClientApiError, reconcileRequest } from "@/lib/client/api";
 import { computeLedgerCounts } from "@/lib/client/counts";
 import {
   clearDraft,
@@ -12,8 +12,10 @@ import {
   writeDraftOptIn,
 } from "@/lib/client/draft-storage";
 import {
+  acceptConflictReply,
   applyBuilderEdit,
   dismissQuestionId,
+  keepConflictExisting,
   type LedgerHistory,
   revertBuilderEdit,
 } from "@/lib/client/ledger-state";
@@ -21,6 +23,7 @@ import { BriefEditorPane } from "./BriefEditorPane";
 import { BriefHeader } from "./BriefHeader";
 import { HighlightedRequest } from "./HighlightedRequest";
 import { LedgerPane } from "./LedgerPane";
+import { ReplyReconcilePane } from "./ReplyReconcilePane";
 import { RequestInput, SAMPLE_REQUEST_TEXT } from "./RequestInput";
 
 export interface BriefWorkspaceProps {
@@ -38,8 +41,14 @@ export function BriefWorkspace({
   const [error, setError] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<AnalyzeResponse | null>(initialAnalysis);
   const [analyzedText, setAnalyzedText] = useState(initialAnalysis ? initialRequestText : "");
+  const [requestPiiMap, setRequestPiiMap] = useState<PiiMap>([]);
   const [ledgerHistory, setLedgerHistory] = useState<LedgerHistory>({});
   const [dismissedQuestionIds, setDismissedQuestionIds] = useState<string[]>([]);
+  const [replyText, setReplyText] = useState("");
+  const [reconciling, setReconciling] = useState(false);
+  const [reconcileError, setReconcileError] = useState<string | null>(null);
+  const [conflicts, setConflicts] = useState<Conflict[]>([]);
+  const [promotedCount, setPromotedCount] = useState<number | null>(null);
   const [activeSlot, setActiveSlot] = useState<string | null>(null);
   const [draftOptIn, setDraftOptIn] = useState(false);
   const [storageHydrated, setStorageHydrated] = useState(false);
@@ -115,11 +124,15 @@ export function BriefWorkspace({
     setActiveSlot(null);
 
     try {
-      const { response } = await analyzeRequest(input, projectType || undefined);
+      const { response, piiMap } = await analyzeRequest(input, projectType || undefined);
       setAnalysis(response);
       setAnalyzedText(input);
+      setRequestPiiMap(piiMap);
       setLedgerHistory({});
       setDismissedQuestionIds([]);
+      setConflicts([]);
+      setPromotedCount(null);
+      setReconcileError(null);
     } catch (err) {
       if (err instanceof ClientApiError) {
         setError(err.message);
@@ -147,6 +160,59 @@ export function BriefWorkspace({
 
   function handleDismissQuestion(questionId: string) {
     setDismissedQuestionIds((prev) => dismissQuestionId(prev, questionId));
+  }
+
+  async function handleReconcile() {
+    if (!analysis) return;
+    setReconciling(true);
+    setReconcileError(null);
+
+    try {
+      const prevItems = analysis.items;
+      const { response } = await reconcileRequest(
+        replyText,
+        analysis.projectType,
+        prevItems,
+        requestPiiMap,
+      );
+      const changed = response.items.filter((item, idx) => {
+        const before = prevItems[idx];
+        return (
+          before &&
+          (item.status !== before.status ||
+            item.value !== before.value ||
+            item.evidence?.quote !== before.evidence?.quote)
+        );
+      }).length;
+
+      setAnalysis({
+        ...analysis,
+        items: response.items,
+        questions: response.questions,
+      });
+      setConflicts(response.conflicts);
+      setPromotedCount(changed);
+    } catch (err) {
+      if (err instanceof ClientApiError) {
+        setReconcileError(err.message);
+      } else {
+        setReconcileError("Something went wrong while reconciling the client reply.");
+      }
+    } finally {
+      setReconciling(false);
+    }
+  }
+
+  function handleKeepConflictExisting(slot: string) {
+    setConflicts((prev) => keepConflictExisting(prev, slot));
+  }
+
+  function handleAcceptConflictReply(conflict: Conflict) {
+    if (!analysis) return;
+    const next = acceptConflictReply(analysis.items, ledgerHistory, conflicts, conflict);
+    setAnalysis({ ...analysis, items: next.items });
+    setLedgerHistory(next.history);
+    setConflicts(next.conflicts);
   }
 
   const visibleQuestions = analysis
@@ -199,42 +265,56 @@ export function BriefWorkspace({
         </div>
 
         {analysis ? (
-          <div
-            data-testid="three-pane-workspace"
-            className="grid grid-cols-1 gap-5 lg:grid-cols-12"
-          >
-            <div className="lg:col-span-4">
-              <HighlightedRequest
-                text={analyzedText}
-                items={analysis.items}
-                vagueHits={analysis.vagueHits}
-                activeSlot={activeSlot}
-                onActiveSlotChange={setActiveSlot}
-              />
-            </div>
+          <>
+            <div
+              data-testid="three-pane-workspace"
+              className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-4">
+                <HighlightedRequest
+                  text={analyzedText}
+                  items={analysis.items}
+                  vagueHits={analysis.vagueHits}
+                  activeSlot={activeSlot}
+                  onActiveSlotChange={setActiveSlot}
+                />
+              </div>
 
-            <div className="lg:col-span-4">
-              <LedgerPane
-                items={analysis.items}
-                history={ledgerHistory}
-                rejected={analysis.rejected}
-                activeSlot={activeSlot}
-                onActiveSlotChange={setActiveSlot}
-                onEditItem={handleEditItem}
-                onRevertItem={handleRevertItem}
-              />
-            </div>
+              <div className="lg:col-span-4">
+                <LedgerPane
+                  items={analysis.items}
+                  history={ledgerHistory}
+                  rejected={analysis.rejected}
+                  activeSlot={activeSlot}
+                  onActiveSlotChange={setActiveSlot}
+                  onEditItem={handleEditItem}
+                  onRevertItem={handleRevertItem}
+                />
+              </div>
 
-            <div className="lg:col-span-4">
-              <BriefEditorPane
-                items={analysis.items}
-                questions={visibleQuestions}
-                dismissedCount={dismissedQuestionIds.length}
-                onDismissQuestion={handleDismissQuestion}
-                onRestoreQuestions={() => setDismissedQuestionIds([])}
-              />
+              <div className="lg:col-span-4">
+                <BriefEditorPane
+                  items={analysis.items}
+                  questions={visibleQuestions}
+                  dismissedCount={dismissedQuestionIds.length}
+                  onDismissQuestion={handleDismissQuestion}
+                  onRestoreQuestions={() => setDismissedQuestionIds([])}
+                />
+              </div>
             </div>
-          </div>
+            <ReplyReconcilePane
+              replyText={replyText}
+              loading={reconciling}
+              error={reconcileError}
+              items={analysis.items}
+              conflicts={conflicts}
+              promotedCount={promotedCount}
+              onReplyTextChange={setReplyText}
+              onReconcile={() => void handleReconcile()}
+              onKeepExisting={handleKeepConflictExisting}
+              onAcceptReply={handleAcceptConflictReply}
+            />
+          </>
         ) : (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white/70 p-8 text-center">
             <h2 className="text-sm font-semibold text-slate-800">

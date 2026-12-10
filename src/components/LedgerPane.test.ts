@@ -65,6 +65,30 @@ describe("LedgerPane", () => {
     expect(html).toContain("Revert");
   });
 
+  it("shows reply provenance badge and reply quote for promoted items", () => {
+    const promoted: LedgerItem = {
+      slot: "deadline",
+      label: "Deadline",
+      status: "confirmed",
+      confirmedBy: "reply",
+      value: "March 15",
+      evidence: { quote: "by March 15", start: 0, end: 11, source: "reply" },
+      readings: null,
+      spread: 0,
+    };
+    const html = renderToStaticMarkup(
+      createElement(LedgerPane, {
+        items: [promoted],
+        activeSlot: null,
+        onActiveSlotChange: vi.fn(),
+      }),
+    );
+
+    expect(html).toContain("From reply");
+    expect(html).toContain("Quote (client reply):");
+    expect(html).toContain("by March 15");
+  });
+
   it("renders rejected claims log when ungrounded claims were discarded", () => {
     const rejected: RejectedClaim[] = [
       { slot: "budget", quote: "$500", reason: "quote not found in source" },

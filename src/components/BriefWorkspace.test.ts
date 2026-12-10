@@ -30,5 +30,6 @@ describe("BriefWorkspace", () => {
     expect(html).toContain("Draft Brief");
     expect(html).toContain("grid-cols-1 gap-5 lg:grid-cols-12");
     expect(html).toContain("To be confirmed");
+    expect(html).toContain("Reconcile client reply");
   });
 });
