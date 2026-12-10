@@ -2,9 +2,11 @@
 Describes the current state. Rewrite as things change. Only janardhan writes here.
 
 ## Working now
-Phase 1 complete (`janardhan/feat-privacy-analyze` ready for PR; Phase 2 next: `composeBrief`, eval harness metrics, rate limiting).
+Phase 2 P2.1-P2.3 complete (`janardhan/feat-brief-composer` and `janardhan/feat-eval-ratelimit` ready for PRs; P2.4 Vercel deploy and Phase 3 reconciliation next).
 
 ## Ready for others (function, file, how to call)
+- `checkRateLimit(ip, opts)` / `getClientIp(req)` / `MAX_BODY_BYTES` in `src/server/pipeline/rate-limit.ts` — per-IP `20 req/min` sliding window and `32 KiB` body cap enforced in `/api/analyze`.
+- `eval/run.ts` + `eval/metrics.ts` — `npm run eval` computes unsupported Confirmed rate, Missing-slot recall, and Cohen's kappa over `data/eval/gold/*.json` (exits cleanly when empty).
 - `maskPII(text)` and `unmaskResponse(response, map)` in `src/lib/privacy/mask.ts` — masks emails, URLs, phones, and greeting/sign-off names (D-7), restoring values and shifting `request` evidence/`vagueHits` offsets back to original text.
 - `POST /api/analyze` in `src/app/api/analyze/route.ts` — validates `AnalyzeRequest`, runs Stages 0-7 (`Promise.all([extractClaims, runProbe])` with `rules_only` fallback when `GROQ_API_KEY` is missing or LLM fails), returns validated `AnalyzeResponse`.
 - `segment(text)` in `src/server/pipeline/segmenter.ts` — returns `Sentence[]` with exact `text.slice(start, end) === sentence.text`.

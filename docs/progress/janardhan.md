@@ -25,3 +25,9 @@ Entry template:
 - Commits: `30db40e` [critical] mask PII in browser and round-trip offsets on unmask; `3743a66` [major] orchestrate analyze pipeline with rules_only fallback
 - Next: Phase 2 (`composeBrief()` refinement, full eval harness metrics + kappa, per-IP rate limiting)
 - Blocked on: None (ready for PR review/merge; full LLM extraction/probe/questions await `sameer` stubs)
+
+## 2026-12-10 21:41 | janardhan/feat-eval-ratelimit
+- Done: Implemented P2.2 eval harness (`eval/metrics.ts`, `eval/run.ts`, 4 tests for unsupported Confirmed rate, Missing-slot recall, Cohen's kappa, and GoldCase validation) and P2.3 per-IP sliding-window rate limiter (`20/min`, `429 Retry-After`), `MAX_BODY_BYTES` (`32 KiB`, `413`), and safe `500` errors on `/api/analyze` (5 new tests). `npm run check` (63 tests), `npm run eval`, and `npm run boundaries` pass.
+- Commits: `f625daf` [major] implement evaluation metrics, kappa, and gold runner; `d9ae591` [critical] add per-IP rate limiting, payload cap, and safe error responses
+- Next: P2.4 Vercel deploy (import repo + set `GROQ_API_KEY`/`GROQ_MODEL`), then Phase 3 `reconcile()` and `/api/reconcile`
+- Blocked on: None
