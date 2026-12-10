@@ -141,9 +141,18 @@ export function RequestInput({
         {error && (
           <div
             role="alert"
-            className="rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-900"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-900"
           >
-            {error}
+            <span>{error}</span>
+            {!loading && !isEmpty && !isOverLimit && (
+              <button
+                type="button"
+                onClick={onSubmit}
+                className="rounded-md border border-rose-300 bg-white px-2.5 py-1 text-xs font-medium text-rose-900 hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-900"
+              >
+                Retry
+              </button>
+            )}
           </div>
         )}
       </form>

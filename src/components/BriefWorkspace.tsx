@@ -274,11 +274,38 @@ export function BriefWorkspace({
           )}
         </div>
 
+        {loading && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-xs"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900"
+            />
+            <span>
+              Analyzing request… Masking PII locally, verifying spans, and probing interpretations.
+            </span>
+          </div>
+        )}
+
         {analysis ? (
           <>
+            {analysis.mode === "rules_only" && (
+              <div
+                role="status"
+                className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950"
+              >
+                <span className="font-semibold">Rules-only fallback mode:</span> LLM extraction and
+                divergence probing are currently unavailable or offline. Vague terms, schema gaps,
+                and template client questions are still surfaced deterministically without inventing
+                facts.
+              </div>
+            )}
             <div
               data-testid="three-pane-workspace"
-              className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+              className={`grid grid-cols-1 gap-5 lg:grid-cols-12 ${loading ? "opacity-60" : ""}`}
             >
               <div className="lg:col-span-4">
                 <HighlightedRequest
@@ -325,6 +352,22 @@ export function BriefWorkspace({
               onAcceptReply={handleAcceptConflictReply}
             />
           </>
+        ) : loading ? (
+          <div aria-hidden="true" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {[0, 1, 2].map((col) => (
+              <div
+                key={col}
+                className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white p-4"
+              >
+                <div className="h-3 w-28 rounded bg-slate-200" />
+                <div className="mt-4 space-y-2.5">
+                  <div className="h-3 w-full rounded bg-slate-100" />
+                  <div className="h-3 w-5/6 rounded bg-slate-100" />
+                  <div className="h-3 w-2/3 rounded bg-slate-100" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white/70 p-8 text-center">
             <h2 className="text-sm font-semibold text-slate-800">

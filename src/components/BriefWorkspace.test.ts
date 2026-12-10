@@ -33,4 +33,20 @@ describe("BriefWorkspace", () => {
     expect(html).toContain("To be confirmed");
     expect(html).toContain("Reconcile client reply");
   });
+
+  it("renders rules_only fallback notice when analysis mode is rules_only", () => {
+    const rulesOnlyAnalysis: AnalyzeResponse = {
+      ...(fixture.response as AnalyzeResponse),
+      mode: "rules_only",
+    };
+    const html = renderToStaticMarkup(
+      createElement(BriefWorkspace, {
+        initialRequestText: fixture.text,
+        initialAnalysis: rulesOnlyAnalysis,
+      }),
+    );
+
+    expect(html).toContain("Rules-only fallback mode:");
+    expect(html).toContain("Rules-only fallback");
+  });
 });
