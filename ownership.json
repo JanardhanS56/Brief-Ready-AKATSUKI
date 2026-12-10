@@ -1,0 +1,38 @@
+{
+  "lead": "janardhan",
+  "members": {
+    "janardhan": {
+      "role": "Team lead, backend and reliability",
+      "paths": [
+        "src/contracts/", "src/shared/", "src/server/pipeline/", "src/lib/privacy/",
+        "src/app/api/", "eval/", ".github/", ".githooks/", "scripts/", ".agents/", "team/",
+        "AGENTS.md", "PROGRESS.md", "HANDOFF.md", "ownership.json",
+        "docs/ARCHITECTURE.md", "docs/SYSTEM_DESIGN.md", "docs/PIPELINE.md", "docs/DATA_FLOW.md",
+        "docs/WORKING.md", "docs/FEATURES.md", "docs/CONTRACTS.md", "docs/WORKFLOW.md",
+        "docs/OWNERSHIP.md", "docs/PHASES.md", "docs/DECISIONS.md", "docs/MERGE_GUIDE.md",
+        "docs/SETUP.md", "docs/EVALUATION.md", "docs/BriefReady_Plan.pdf",
+        "package.json", "package-lock.json", "tsconfig.json", "next.config.ts", "postcss.config.mjs",
+        "vitest.config.ts", ".prettierrc", ".prettierignore", ".editorconfig", ".gitattributes",
+        ".gitignore", ".env.example"
+      ]
+    },
+    "sameer": {
+      "role": "AI pipeline lead",
+      "paths": ["src/server/llm/", "src/server/questions/"]
+    },
+    "nikhil": {
+      "role": "Frontend and UX",
+      "paths": [
+        "src/app/page.tsx", "src/app/layout.tsx", "src/app/globals.css",
+        "src/components/", "src/lib/client/", "e2e/", "public/", "playwright.config.ts"
+      ]
+    },
+    "teja": {
+      "role": "Research and product",
+      "paths": [
+        "data/schemas/", "data/lexicon/", "data/corpus/", "data/eval/", "data/validate.test.ts",
+        "docs/research/", "docs/user-testing/", "docs/demo/", "docs/report/", "README.md"
+      ]
+    }
+  }
+}

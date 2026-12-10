@@ -1,0 +1,8 @@
+#!/bin/sh
+first=$(head -n1 "$1")
+echo "$first" | grep -qE '^(Merge|Revert) ' && exit 0
+echo "$first" | grep -qE '^(feat|fix|perf|refactor|test|docs|chore)\([a-z0-9-]+\): \[(minor|major|critical)\] .+' && exit 0
+echo "Bad commit message: $first"
+echo "Use: type(scope): [minor|major|critical] what changed"
+echo "Example: feat(verifier): [major] add exact-span check"
+exit 1

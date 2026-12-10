@@ -1,0 +1,174 @@
+{
+  "projectType": "website",
+  "version": 1,
+  "slots": [
+    {
+      "id": "deliverable",
+      "label": "Deliverable type",
+      "criticality": 3,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What exactly should we deliver?",
+        "formal": "What exactly should we deliver?"
+      },
+      "options": []
+    },
+    {
+      "id": "purpose",
+      "label": "Purpose / audience",
+      "criticality": 2,
+      "blocks": ["features"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What is the site for, and who will visit it?",
+        "formal": "What is the site for, and who will visit it?"
+      },
+      "options": []
+    },
+    {
+      "id": "pages",
+      "label": "Pages / sections",
+      "criticality": 3,
+      "blocks": ["content_owner", "budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Roughly how many pages?",
+        "formal": "Roughly how many pages?"
+      },
+      "options": ["one page", "3-5 pages", "more (which ones?)"]
+    },
+    {
+      "id": "features",
+      "label": "Key features",
+      "criticality": 3,
+      "blocks": ["budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What should visitors be able to do?",
+        "formal": "What should visitors be able to do?"
+      },
+      "options": ["contact form", "booking", "online orders", "just read info"]
+    },
+    {
+      "id": "content_owner",
+      "label": "Content owner",
+      "criticality": 2,
+      "blocks": ["deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Who will provide the text and photos?",
+        "formal": "Who will provide the text and photos?"
+      },
+      "options": ["you", "me (I can quote for it)"]
+    },
+    {
+      "id": "visual_style",
+      "label": "Visual style",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Could you share 1-2 websites whose look you like?",
+        "formal": "Could you share 1-2 websites whose look you like?"
+      },
+      "options": []
+    },
+    {
+      "id": "design_reference",
+      "label": "Design reference",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you have a logo, colours or a reference design?",
+        "formal": "Do you have a logo, colours or a reference design?"
+      },
+      "options": []
+    },
+    {
+      "id": "platform",
+      "label": "Platform / CMS",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you need to edit the site yourself later?",
+        "formal": "Do you need to edit the site yourself later?"
+      },
+      "options": ["yes", "no"]
+    },
+    {
+      "id": "hosting",
+      "label": "Hosting and domain",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you already have a domain and hosting?",
+        "formal": "Do you already have a domain and hosting?"
+      },
+      "options": ["yes", "no"]
+    },
+    {
+      "id": "integrations",
+      "label": "Integrations",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Should it connect to any other service?",
+        "formal": "Should it connect to any other service?"
+      },
+      "options": []
+    },
+    {
+      "id": "deadline",
+      "label": "Deadline",
+      "criticality": 3,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "When do you need the site live?",
+        "formal": "When do you need the site live?"
+      },
+      "options": ["within a week", "within a month", "a specific date"]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "criticality": 2,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you have a budget range in mind?",
+        "formal": "Do you have a budget range in mind?"
+      },
+      "options": []
+    },
+    {
+      "id": "revisions",
+      "label": "Revisions",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "How many rounds of changes do you expect?",
+        "formal": "How many rounds of changes do you expect?"
+      },
+      "options": []
+    },
+    {
+      "id": "acceptance",
+      "label": "Definition of done",
+      "criticality": 2,
+      "blocks": [],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "What must be true for you to call it finished?",
+        "formal": "What must be true for you to call it finished?"
+      },
+      "options": []
+    }
+  ]
+}

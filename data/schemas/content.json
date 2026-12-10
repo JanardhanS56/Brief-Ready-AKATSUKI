@@ -1,0 +1,90 @@
+{
+  "projectType": "content",
+  "version": 0,
+  "slots": [
+    {
+      "id": "deliverable",
+      "label": "Deliverable type",
+      "criticality": 3,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What exactly should we deliver?",
+        "formal": "What exactly should we deliver?"
+      },
+      "options": []
+    },
+    {
+      "id": "purpose",
+      "label": "Purpose / audience",
+      "criticality": 2,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What is it for, and who is it for?",
+        "formal": "What is it for, and who is it for?"
+      },
+      "options": []
+    },
+    {
+      "id": "features",
+      "label": "Key requirements",
+      "criticality": 3,
+      "blocks": ["budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What must it include?",
+        "formal": "What must it include?"
+      },
+      "options": []
+    },
+    {
+      "id": "content_owner",
+      "label": "Content owner",
+      "criticality": 2,
+      "blocks": ["deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Who will provide the material?",
+        "formal": "Who will provide the material?"
+      },
+      "options": ["you", "me (I can quote for it)"]
+    },
+    {
+      "id": "deadline",
+      "label": "Deadline",
+      "criticality": 3,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "When do you need it?",
+        "formal": "When do you need it?"
+      },
+      "options": ["within a week", "within a month", "a specific date"]
+    },
+    {
+      "id": "budget",
+      "label": "Budget",
+      "criticality": 2,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you have a budget range in mind?",
+        "formal": "Do you have a budget range in mind?"
+      },
+      "options": []
+    },
+    {
+      "id": "acceptance",
+      "label": "Definition of done",
+      "criticality": 2,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What must be true for you to call it finished?",
+        "formal": "What must be true for you to call it finished?"
+      },
+      "options": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "term": "modern",
+      "category": "style"
+    },
+    {
+      "term": "simple",
+      "category": "scope"
+    },
+    {
+      "term": "asap",
+      "category": "time"
+    },
+    {
+      "term": "quickly",
+      "category": "time"
+    },
+    {
+      "term": "soon",
+      "category": "time"
+    },
+    {
+      "term": "nice",
+      "category": "style"
+    },
+    {
+      "term": "clean",
+      "category": "style"
+    },
+    {
+      "term": "professional",
+      "category": "style"
+    },
+    {
+      "term": "basic",
+      "category": "scope"
+    }
+  ]
+}

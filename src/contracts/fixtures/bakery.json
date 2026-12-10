@@ -1,0 +1,204 @@
+{
+  "text": "Build a modern website quickly",
+  "response": {
+    "mode": "fixture",
+    "projectType": "website",
+    "items": [
+      {
+        "slot": "deliverable",
+        "label": "Deliverable type",
+        "status": "confirmed",
+        "confirmedBy": "request",
+        "value": "website",
+        "evidence": {
+          "quote": "website",
+          "start": 15,
+          "end": 22,
+          "source": "request"
+        },
+        "readings": {
+          "A": "website",
+          "B": "website"
+        },
+        "spread": 0
+      },
+      {
+        "slot": "visual_style",
+        "label": "Visual style",
+        "status": "unclear",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": {
+          "quote": "modern",
+          "start": 8,
+          "end": 14,
+          "source": "request"
+        },
+        "readings": {
+          "A": "clean template theme",
+          "B": "custom design system with animations"
+        },
+        "spread": 0.75
+      },
+      {
+        "slot": "deadline",
+        "label": "Deadline",
+        "status": "unclear",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": {
+          "quote": "quickly",
+          "start": 23,
+          "end": 30,
+          "source": "request"
+        },
+        "readings": {
+          "A": "about 1 week",
+          "B": "about 4 weeks"
+        },
+        "spread": 0.75
+      },
+      {
+        "slot": "pages",
+        "label": "Pages / sections",
+        "status": "missing",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": null,
+        "readings": null,
+        "spread": 1
+      },
+      {
+        "slot": "features",
+        "label": "Features",
+        "status": "missing",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": null,
+        "readings": null,
+        "spread": 1
+      },
+      {
+        "slot": "content_owner",
+        "label": "Content owner",
+        "status": "missing",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": null,
+        "readings": null,
+        "spread": 1
+      },
+      {
+        "slot": "purpose",
+        "label": "Purpose / audience",
+        "status": "missing",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": null,
+        "readings": null,
+        "spread": 1
+      },
+      {
+        "slot": "budget",
+        "label": "Budget",
+        "status": "missing",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": null,
+        "readings": null,
+        "spread": 1
+      },
+      {
+        "slot": "acceptance",
+        "label": "Definition of done",
+        "status": "missing",
+        "confirmedBy": null,
+        "value": null,
+        "evidence": null,
+        "readings": null,
+        "spread": 1
+      }
+    ],
+    "vagueHits": [
+      {
+        "term": "modern",
+        "start": 8,
+        "end": 14
+      },
+      {
+        "term": "quickly",
+        "start": 23,
+        "end": 30
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "slots": ["deadline"],
+        "text": {
+          "friendly": "When do you need the site live?",
+          "formal": "When do you need the site live?"
+        },
+        "options": ["within a week", "within a month", "a specific date"],
+        "priority": 0.91,
+        "mustAsk": true
+      },
+      {
+        "id": "q2",
+        "slots": ["pages"],
+        "text": {
+          "friendly": "Roughly how many pages?",
+          "formal": "Roughly how many pages?"
+        },
+        "options": ["one page", "3-5 pages", "more (which ones?)"],
+        "priority": 0.85,
+        "mustAsk": true
+      },
+      {
+        "id": "q3",
+        "slots": ["features"],
+        "text": {
+          "friendly": "What should visitors be able to do?",
+          "formal": "What should visitors be able to do?"
+        },
+        "options": ["contact form", "booking", "online orders", "just read info"],
+        "priority": 0.7,
+        "mustAsk": true
+      },
+      {
+        "id": "q4",
+        "slots": ["content_owner"],
+        "text": {
+          "friendly": "Who will provide the text and photos?",
+          "formal": "Who will provide the text and photos?"
+        },
+        "options": ["you", "me (I can quote for it)"],
+        "priority": 0.6,
+        "mustAsk": true
+      },
+      {
+        "id": "q5",
+        "slots": ["visual_style"],
+        "text": {
+          "friendly": "Could you share 1-2 websites you would call modern?",
+          "formal": "Could you share 1-2 websites you would call modern?"
+        },
+        "options": [],
+        "priority": 0.45,
+        "mustAsk": false
+      },
+      {
+        "id": "q6",
+        "slots": ["budget"],
+        "text": {
+          "friendly": "Do you have a budget range in mind?",
+          "formal": "Do you have a budget range in mind?"
+        },
+        "options": [],
+        "priority": 0.4,
+        "mustAsk": false
+      }
+    ],
+    "rejected": []
+  }
+}

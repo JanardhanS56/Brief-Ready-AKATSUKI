@@ -1,0 +1,30 @@
+# System design
+
+## API
+| Route | Request | Response | Errors |
+|---|---|---|---|
+| POST /api/analyze | AnalyzeRequest | AnalyzeResponse | 400 invalid, 429 rate limit, 500 |
+| POST /api/reconcile | ReconcileRequest | ReconcileResponse | same (Phase 3) |
+Error body: `{ "error": string }`. Never echo request text in errors.
+
+## Modes
+- full: LLM stages succeeded.
+- rules_only: LLM failed or no key. Vague terms, Missing slots, template questions. Nothing Confirmed.
+- fixture: scaffold only. Remove once the route is wired.
+
+## Limits and failure
+- Input cap: 4000 characters (`MAX_INPUT_CHARS`).
+- Rate limit per IP. In-memory on serverless is per instance, so best effort only.
+- LLM: timeout, bounded retry on 400/429, then rules_only.
+- Extraction and probe run in parallel.
+- Groq structured outputs do not stream, so show stage or loading state (docs/DECISIONS.md D-4).
+
+## Security and privacy (plan section 11)
+- Emails, phones, URLs, names masked in the browser; restored on return.
+- Key only in server env (`GROQ_API_KEY`). Set Groq data controls so prompts are not retained.
+- Every model response validated with Zod.
+- Prompt injection: request is delimited data; labels come from the verifier.
+- No server storage or logs of request text. Drafts: opt-in localStorage.
+
+## Accessibility
+Text and icon status, keyboard navigation, WCAG AA, screen-reader labels on highlights.
