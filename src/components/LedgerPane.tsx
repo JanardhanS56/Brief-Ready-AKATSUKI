@@ -81,12 +81,19 @@ export function LedgerPane({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-slate-900">{item.label}</h3>
-                <span
-                  className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium ${meta.badgeClass}`}
-                >
-                  <span aria-hidden="true">{meta.symbol}</span>
-                  <span>{meta.label}</span>
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {item.confirmedBy === "reply" && (
+                    <span className="inline-flex items-center rounded border border-sky-300 bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-900">
+                      From reply
+                    </span>
+                  )}
+                  <span
+                    className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-xs font-medium ${meta.badgeClass}`}
+                  >
+                    <span aria-hidden="true">{meta.symbol}</span>
+                    <span>{meta.label}</span>
+                  </span>
+                </div>
               </div>
 
               {item.value && (
