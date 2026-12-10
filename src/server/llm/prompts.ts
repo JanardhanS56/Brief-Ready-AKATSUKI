@@ -1,6 +1,6 @@
 import type { DecisionSchema, LedgerItem } from "@/contracts";
 
-export const PROMPT_VERSION = "1.0.0";
+export const PROMPT_VERSION = "1.1.0";
 
 /**
  * Wraps untrusted user/client text in explicit delimiters so the model treats it
