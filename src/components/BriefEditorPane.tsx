@@ -10,10 +10,18 @@ import { composeBrief, TBC } from "@/shared/composer";
 export interface BriefEditorPaneProps {
   items: LedgerItem[];
   questions: Question[];
+  dismissedCount?: number;
   onDismissQuestion?: (questionId: string) => void;
+  onRestoreQuestions?: () => void;
 }
 
-export function BriefEditorPane({ items, questions, onDismissQuestion }: BriefEditorPaneProps) {
+export function BriefEditorPane({
+  items,
+  questions,
+  dismissedCount = 0,
+  onDismissQuestion,
+  onRestoreQuestions,
+}: BriefEditorPaneProps) {
   const brief = useMemo(() => composeBrief(items), [items]);
   const generatedDoc = useMemo(() => buildBriefDocument(items), [items]);
   const [editorModified, setEditorModified] = useState(false);
@@ -110,9 +118,20 @@ export function BriefEditorPane({ items, questions, onDismissQuestion }: BriefEd
         </div>
 
         <div className="border-t border-slate-200 pt-4">
-          <h3 className="text-xs font-semibold tracking-wider text-slate-700 uppercase">
-            Client Questions ({questions.length})
-          </h3>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold tracking-wider text-slate-700 uppercase">
+              Client Questions ({questions.length})
+            </h3>
+            {dismissedCount > 0 && onRestoreQuestions && (
+              <button
+                type="button"
+                onClick={onRestoreQuestions}
+                className="text-xs font-medium text-slate-600 underline hover:text-slate-900"
+              >
+                Restore {dismissedCount} dismissed
+              </button>
+            )}
+          </div>
           {questions.length > 0 ? (
             <ol className="mt-2 space-y-2 text-xs text-slate-700">
               {questions.map((q, index) => (

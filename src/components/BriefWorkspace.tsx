@@ -4,6 +4,12 @@ import { useState } from "react";
 import type { AnalyzeResponse, ProjectType } from "@/contracts";
 import { analyzeRequest, ClientApiError } from "@/lib/client/api";
 import { computeLedgerCounts } from "@/lib/client/counts";
+import {
+  applyBuilderEdit,
+  dismissQuestionId,
+  type LedgerHistory,
+  revertBuilderEdit,
+} from "@/lib/client/ledger-state";
 import { BriefEditorPane } from "./BriefEditorPane";
 import { BriefHeader } from "./BriefHeader";
 import { HighlightedRequest } from "./HighlightedRequest";
@@ -25,6 +31,8 @@ export function BriefWorkspace({
   const [error, setError] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<AnalyzeResponse | null>(initialAnalysis);
   const [analyzedText, setAnalyzedText] = useState(initialAnalysis ? initialRequestText : "");
+  const [ledgerHistory, setLedgerHistory] = useState<LedgerHistory>({});
+  const [dismissedQuestionIds, setDismissedQuestionIds] = useState<string[]>([]);
   const [activeSlot, setActiveSlot] = useState<string | null>(null);
 
   async function handleAnalyze(overrideText?: string) {
@@ -37,6 +45,8 @@ export function BriefWorkspace({
       const { response } = await analyzeRequest(input, projectType || undefined);
       setAnalysis(response);
       setAnalyzedText(input);
+      setLedgerHistory({});
+      setDismissedQuestionIds([]);
     } catch (err) {
       if (err instanceof ClientApiError) {
         setError(err.message);
@@ -48,6 +58,27 @@ export function BriefWorkspace({
     }
   }
 
+  function handleEditItem(slot: string, nextValue: string) {
+    if (!analysis) return;
+    const next = applyBuilderEdit(analysis.items, ledgerHistory, slot, nextValue);
+    setAnalysis({ ...analysis, items: next.items });
+    setLedgerHistory(next.history);
+  }
+
+  function handleRevertItem(slot: string) {
+    if (!analysis) return;
+    const next = revertBuilderEdit(analysis.items, ledgerHistory, slot);
+    setAnalysis({ ...analysis, items: next.items });
+    setLedgerHistory(next.history);
+  }
+
+  function handleDismissQuestion(questionId: string) {
+    setDismissedQuestionIds((prev) => dismissQuestionId(prev, questionId));
+  }
+
+  const visibleQuestions = analysis
+    ? analysis.questions.filter((q) => !dismissedQuestionIds.includes(q.id))
+    : [];
   const counts = analysis ? computeLedgerCounts(analysis.items) : null;
 
   return (
@@ -91,14 +122,23 @@ export function BriefWorkspace({
             <div className="lg:col-span-4">
               <LedgerPane
                 items={analysis.items}
+                history={ledgerHistory}
                 rejected={analysis.rejected}
                 activeSlot={activeSlot}
                 onActiveSlotChange={setActiveSlot}
+                onEditItem={handleEditItem}
+                onRevertItem={handleRevertItem}
               />
             </div>
 
             <div className="lg:col-span-4">
-              <BriefEditorPane items={analysis.items} questions={analysis.questions} />
+              <BriefEditorPane
+                items={analysis.items}
+                questions={visibleQuestions}
+                dismissedCount={dismissedQuestionIds.length}
+                onDismissQuestion={handleDismissQuestion}
+                onRestoreQuestions={() => setDismissedQuestionIds([])}
+              />
             </div>
           </div>
         ) : (

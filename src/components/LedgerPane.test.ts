@@ -33,6 +33,38 @@ describe("LedgerPane", () => {
     expect(html).toContain("No supporting phrase found in the request.");
   });
 
+  it("renders Builder decision controls and Revert when history exists", () => {
+    const editedItem: LedgerItem = {
+      slot: "deadline",
+      label: "Deadline",
+      status: "user_set",
+      confirmedBy: null,
+      value: "2 weeks",
+      evidence: null,
+      readings: null,
+      spread: 0.75,
+    };
+    const previousItem: LedgerItem = {
+      ...editedItem,
+      status: "unclear",
+      value: null,
+    };
+    const html = renderToStaticMarkup(
+      createElement(LedgerPane, {
+        items: [editedItem],
+        history: { deadline: previousItem },
+        activeSlot: null,
+        onActiveSlotChange: vi.fn(),
+        onEditItem: vi.fn(),
+        onRevertItem: vi.fn(),
+      }),
+    );
+
+    expect(html).toContain("Builder decision");
+    expect(html).toContain("Edit decision");
+    expect(html).toContain("Revert");
+  });
+
   it("renders rejected claims log when ungrounded claims were discarded", () => {
     const rejected: RejectedClaim[] = [
       { slot: "budget", quote: "$500", reason: "quote not found in source" },
