@@ -2,7 +2,7 @@
 Describes the current state. Rewrite as things change. Only nikhil writes here.
 
 ## Working now
-Phase 3 (`P3.1` client-reply reconciliation) complete on `nikhil/feat-phase3-reconciliation` (stacked on `nikhil/feat-phase2-full-flow`), ready for Phase 4 (`P4.1`–`P4.3` reliability & Playwright E2E) or PR review.
+All Nikhil frontend Phases 1–4 (`P1.1`–`P4.3`) are complete on `nikhil/feat-phase4-reliability` (stacked on Phases 1–3), verified with `npm run check`, `npm run boundaries`, and `npm run e2e` (2 Playwright E2E tests passing). Ready for PR review & merge.
 
 ## Ready for others (function, file, how to call)
 - `analyzeRequest(text, projectType?)` & `reconcileRequest(reply, projectType, items, requestPiiMap)` in `src/lib/client/api.ts` — masks PII (`maskPII`), posts to `/api/analyze` or `/api/reconcile`, validates contracts, and restores tokens and offsets locally.
