@@ -2,9 +2,11 @@
 Describes the current state. Rewrite as things change. Only janardhan writes here.
 
 ## Working now
-Consolidating Phase 2, Phase 3, and Phase 4 into one PR branch (`janardhan/feat-p2-p4-complete`).
+Janardhan backend & reliability tasks (Phases 1-4) complete on `janardhan/feat-p2-p4-complete` (except manual Vercel deploy P2.4 and re-running `eval` once `sameer` + `teja` land LLM stages and gold cases).
 
 ## Ready for others (function, file, how to call)
+- `reconcile(reply, items, claims)` in `src/server/pipeline/reconcile.ts` — verifies claims against `reply` (`source="reply"`), promotes `missing`/`unclear` items, flags conflicts without overwriting `user_set` or `confirmed`.
+- `POST /api/reconcile` in `src/app/api/reconcile/route.ts` — rate-limited (`20 req/min` per IP), validates `ReconcileRequest`, runs `extractReplyClaims` (safe fallback when key missing or LLM fails), `reconcile`, and `compileQuestions`, returning `ReconcileResponse`.
 - `composeBrief(items)`, `formatBriefMarkdown(brief)`, `formatBriefPlain(brief)` in `src/shared/composer/index.ts` — template-only brief with `"To be confirmed"` for unresolved items, `(Builder decision)` tags on `user_set` items, and checklist from settled deliverable/scope slots.
 - `checkRateLimit(ip, opts)` / `getClientIp(req)` / `MAX_BODY_BYTES` in `src/server/pipeline/rate-limit.ts` — per-IP `20 req/min` sliding window and `32 KiB` body cap enforced in `/api/analyze`.
 - `eval/run.ts` + `eval/metrics.ts` — `npm run eval` computes unsupported Confirmed rate, Missing-slot recall, and Cohen's kappa over `data/eval/gold/*.json` (exits cleanly when empty).

@@ -37,3 +37,9 @@ Entry template:
 - Commits: `f625daf` [major] implement evaluation metrics, kappa, and gold runner; `d9ae591` [critical] add per-IP rate limiting, payload cap, and safe error responses
 - Next: P2.4 Vercel deploy (import repo + set `GROQ_API_KEY`/`GROQ_MODEL`), then Phase 3 `reconcile()` and `/api/reconcile`
 - Blocked on: None
+
+## 2026-12-10 21:58 | janardhan/feat-p2-p4-complete
+- Done: Completed Phase 3 (`reconcile()` verifying reply claims against `reply` with `source="reply"`, promoting `missing`/`unclear` to `confirmed` or `unclear` on vague hints, preserving `user_set` and flagging conflicts; `/api/reconcile` route) and Phase 4 (`robustness.test.ts` for empty, 4000-char, non-English/emoji, prompt-injection defence, reference case, and PII highlight round-trip; `security.test.ts` verifying zero client key/server leaks and zero request/reply logging; per-IP rate limiting on `/api/reconcile`). `npm run check` (17 files / 83 tests), `npm run eval`, and `npm run boundaries` pass.
+- Commits: `85c48f7` [critical] verify reply claims, promote slots, and preserve user_set; `e50c5d9` [major] implement /api/reconcile route with safe error handling; `ae2176b` [major] add empty, long, non-English, injection, and reference tests; `a4ca735` [critical] rate-limit /api/reconcile and verify zero key/log leaks
+- Next: Merge `janardhan/feat-p2-p4-complete` PR (and close open PR #6 / PR #8), complete P2.4 Vercel deploy, and re-run `npm run eval` once `teja` adds gold set and `sameer` implements LLM stages
+- Blocked on: None (ready for PR review/merge)
