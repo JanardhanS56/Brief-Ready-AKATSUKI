@@ -8,5 +8,12 @@ export default defineConfig({
       "@data": fileURLToPath(new URL("./data", import.meta.url)),
     },
   },
-  test: { include: ["src/**/*.test.ts", "data/**/*.test.ts", "scripts/**/*.test.ts"] },
+  test: {
+    include: [
+      "src/**/*.test.ts",
+      "data/**/*.test.ts",
+      "scripts/**/*.test.ts",
+      "eval/**/*.test.ts",
+    ],
+  },
 });
