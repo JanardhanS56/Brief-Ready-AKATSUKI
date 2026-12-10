@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { type RawClaim, ReconcileRequest, ReconcileResponse } from "@/contracts";
 import { extractReplyClaims } from "@/server/llm/reply-extractor";
+import { checkRateLimit, getClientIp } from "@/server/pipeline/rate-limit";
 import { reconcile } from "@/server/pipeline/reconcile";
 import { compileQuestions } from "@/server/questions/compiler";
 import { getSchema } from "@/shared/data";
@@ -8,6 +9,14 @@ import { getSchema } from "@/shared/data";
 const MAX_BODY_BYTES = 65_536;
 
 export async function POST(req: Request) {
+  const rate = checkRateLimit(getClientIp(req));
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait and try again." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } },
+    );
+  }
+
   const contentLength = Number(req.headers.get("content-length"));
   if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
     return NextResponse.json({ error: "Request too large" }, { status: 413 });

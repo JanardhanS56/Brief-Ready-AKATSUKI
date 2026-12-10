@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError, type LedgerItem, ReconcileResponse } from "@/contracts";
 import * as replyExtractorModule from "@/server/llm/reply-extractor";
+import { resetRateLimit } from "@/server/pipeline/rate-limit";
 import * as reconcileModule from "@/server/pipeline/reconcile";
 import { POST } from "./route";
 
@@ -27,10 +28,10 @@ const baseItems: LedgerItem[] = [
   },
 ];
 
-const makeRequest = (body: unknown) =>
+const makeRequest = (body: unknown, ip = "192.0.2.10") =>
   new Request("http://localhost/api/reconcile", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "x-forwarded-for": ip },
     body: JSON.stringify(body),
   });
 
@@ -39,6 +40,7 @@ describe("POST /api/reconcile", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    resetRateLimit();
     if (originalKey === undefined) delete process.env.GROQ_API_KEY;
     else process.env.GROQ_API_KEY = originalKey;
   });
@@ -104,5 +106,23 @@ describe("POST /api/reconcile", () => {
     const err = ApiError.parse(await res.json());
     expect(err.error).toBe("Reconciliation failed");
     expect(JSON.stringify(err)).not.toContain("SECRET_REPLY_TEXT");
+  });
+
+  it("enforces per-IP rate limiting with 429 and Retry-After", async () => {
+    delete process.env.GROQ_API_KEY;
+    for (let i = 0; i < 20; i++) {
+      const ok = await POST(
+        makeRequest(
+          { reply: "5 pages", projectType: "website", items: baseItems },
+          "198.51.100.44",
+        ),
+      );
+      expect(ok.status).toBe(200);
+    }
+    const blocked = await POST(
+      makeRequest({ reply: "5 pages", projectType: "website", items: baseItems }, "198.51.100.44"),
+    );
+    expect(blocked.status).toBe(429);
+    expect(Number(blocked.headers.get("Retry-After"))).toBeGreaterThanOrEqual(1);
   });
 });
