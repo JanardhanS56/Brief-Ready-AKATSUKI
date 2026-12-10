@@ -88,7 +88,7 @@ export function ReplyReconcilePane({
             type="submit"
             disabled={loading || isEmpty || isOverLimit}
             aria-busy={loading}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-100"
           >
             {loading ? "Reconciling reply…" : "Reconcile reply"}
           </button>

@@ -67,7 +67,7 @@ export function HighlightedRequest({
         >
           Original Request
         </h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-0.5 text-xs text-slate-600">
           Hover or focus any ledger item to highlight its exact phrase here.
         </p>
       </div>

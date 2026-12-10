@@ -222,13 +222,23 @@ export function BriefWorkspace({
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-slate-900 focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       <BriefHeader
         projectType={analysis?.projectType ?? null}
         mode={analysis?.mode ?? null}
         counts={counts}
       />
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6"
+      >
         <RequestInput
           text={text}
           projectType={projectType}

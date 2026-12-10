@@ -12,8 +12,8 @@ export interface ProvenanceAttrs {
 const STATUS_PROVENANCE_CLASS: Record<Status, string> = {
   confirmed: "rounded-xs border-b border-emerald-500 bg-emerald-50 px-1 text-emerald-950",
   user_set: "rounded-xs border-b border-indigo-500 bg-indigo-50 px-1 text-indigo-950",
-  unclear: "italic text-slate-500",
-  missing: "italic text-slate-500",
+  unclear: "italic text-slate-600",
+  missing: "italic text-slate-600",
 };
 
 export const ProvenanceMark = Mark.create({

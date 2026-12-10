@@ -6,8 +6,9 @@ import type { AnalyzeResponse } from "@/contracts";
 import { BriefWorkspace } from "./BriefWorkspace";
 
 describe("BriefWorkspace", () => {
-  it("renders empty onboarding prompt before analysis", () => {
+  it("renders empty onboarding prompt and skip link before analysis", () => {
     const html = renderToStaticMarkup(createElement(BriefWorkspace));
+    expect(html).toContain("Skip to main content");
     expect(html).toContain("BriefReady");
     expect(html).toContain("Save draft locally on this device");
     expect(html).toContain("Three-pane review appears here after analysis");
