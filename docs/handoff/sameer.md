@@ -2,7 +2,7 @@
 Describes the current state. Rewrite as things change. Only sameer writes here.
 
 ## Working now
-- Branch `sameer/feat-phase3-reconcile`: Phase 3 (P3.1) implemented and tested.
+- Branch `sameer/perf-phase4-reliability`: Phases 1–4 complete; awaiting `data/eval/gold` cases from `teja` for full `npm run eval` metrics.
 
 ## Ready for others (function, file, how to call)
 - `extractClaims(text, schema)` in `src/server/llm/extractor.ts`

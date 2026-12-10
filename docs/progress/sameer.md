@@ -25,3 +25,9 @@ Entry template:
 - Commits: 1b78907 [major] buildReplyClaimsPrompt, 6c7bc79 [major] extractReplyClaims + tests
 - Next: Phase 4 (`npm run eval` prompt tuning and latency/token optimization).
 - Blocked on: none.
+
+## 2026-12-10 23:00 | sameer/perf-phase4-reliability
+- Done: P4.1 ran `npm run eval` (`0 gold cases. Skipping metric computation.` — awaiting gold cases from `teja`); P4.2 bounded `max_completion_tokens` (1024), cached `getLLMClient()` singleton, tightened retry backoff (100ms base), bumped `PROMPT_VERSION` to `1.1.0`.
+- Commits: perf(llm) client optimizations, perf(llm) prompt version bump.
+- Next: Re-run `npm run eval` once `data/eval/gold` cases are added by `teja`.
+- Blocked on: `data/eval/gold` cases from `teja` for full eval metrics.
