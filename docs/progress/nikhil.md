@@ -13,3 +13,9 @@ Entry template:
 - Commits: 1d35b5a [major] add browser PII-masked analyze client wrapper; 23c4ffd [major] add request input form, project selector, and privacy notice; 07fdfef [major] add three-pane workspace, header counts, and brief preview; 60156e5 [major] add overlap-safe span highlighting and hover/focus sync; c0d5326 [major] add decision ledger cards with status icon, quotes, and Reader A/B
 - Next: Merge Phase 1 PR, then start Phase 2 (TipTap editor, Builder decision/revert, copy flows, opt-in localStorage drafts).
 - Blocked on: none
+
+## 2026-12-10 22:41 | nikhil/feat-phase2-full-flow
+- Done: Phase 2 full flow (P2.1-P2.4): TipTap brief editor fed by `composeBrief()` with `ProvenanceMark` attributes (`src/lib/client/tiptap-provenance.ts`, `src/components/BriefEditorPane.tsx`), inline Builder decision editing and revert via `@/shared/ledger/transitions` plus question dismiss/restore (`src/lib/client/ledger-state.ts`, `LedgerPane.tsx`), Markdown/plain brief copy and friendly/formal question message copy (`src/lib/client/clipboard.ts`), and opt-in `localStorage` drafts wrapped in `try/catch` (`src/lib/client/draft-storage.ts`, `BriefWorkspace.tsx`).
+- Commits: 5fe9a02 [major] add TipTap brief editor with provenance marks; 3100ff0 [major] add Builder decision edit, revert, and question dismiss; dbf9714 [major] add Markdown/plain brief copy and friendly/formal question copy; 12e92cb [major] add opt-in localStorage drafts wrapped in try/catch
+- Next: Phase 3 (client-reply reconciliation UI) and Phase 4 (accessibility/WCAG AA pass, Playwright E2E, loading/error/rules_only polish).
+- Blocked on: none
