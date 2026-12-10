@@ -13,3 +13,9 @@ Entry template:
 - Commits: 4709154 [major] LLMClient & GroqLLMClient, 64aae13 [major] versioned prompts, fc07db6 [major] extractClaims, 014b4cf [major] runProbe & computeSpread
 - Next: Run `npm run check` once `npm install` completes, then push and open PR, then Phase 2 (`compileQuestions`).
 - Blocked on: `npm install` completing in background.
+
+## 2026-12-10 22:55 | sameer/feat-phase2-questions
+- Done: P2.1 `compileQuestions()` (scoring, `mergeGroup`, top 7, `mustAsk`, friendly/formal, readings as options), P2.2 website reference case test.
+- Commits: 08f93f0 [major] compileQuestions, 6559924 [minor] reference case test
+- Next: Phase 3 (`extractReplyClaims()`).
+- Blocked on: none.
