@@ -1,6 +1,8 @@
 # BriefReady
 Turns a vague project request into an evidence-backed brief by measuring how differently two honest builders could read it.
-Team AKATSUKI, Shree Devi Institute of Technology, Mangaluru.
+Team AKATSUKI
+
+[![Architecture diagram of tejareddy-123-la/brief-ready-akatsuki](https://gitdiagram.com/tejareddy-123-la/brief-ready-akatsuki/diagram.png)](https://gitdiagram.com/tejareddy-123-la/brief-ready-akatsuki?utm_source=readme&utm_medium=picture)
 
 ## Run
     npm ci
