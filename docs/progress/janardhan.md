@@ -25,3 +25,9 @@ Entry template:
 - Commits: `30db40e` [critical] mask PII in browser and round-trip offsets on unmask; `3743a66` [major] orchestrate analyze pipeline with rules_only fallback
 - Next: Phase 2 (`composeBrief()` refinement, full eval harness metrics + kappa, per-IP rate limiting)
 - Blocked on: None (ready for PR review/merge; full LLM extraction/probe/questions await `sameer` stubs)
+
+## 2026-12-10 21:37 | janardhan/feat-brief-composer
+- Done: Implemented P2.1 `composeBrief()` checklist generation from settled deliverable/scope slots, `(Builder decision)` marking for `user_set` items, and `formatBriefMarkdown()` / `formatBriefPlain()` helpers (4 tests). `npm run check` (58 tests) and `npm run boundaries` pass.
+- Commits: `f3d4ef5` [major] implement checklist generation and builder decision marking
+- Next: P2.2 Eval harness (`eval/run.ts`), P2.3 per-IP rate limiting and safe error/input caps, P2.4 Vercel deploy
+- Blocked on: None

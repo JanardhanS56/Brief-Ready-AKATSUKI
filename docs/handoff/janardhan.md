@@ -2,9 +2,10 @@
 Describes the current state. Rewrite as things change. Only janardhan writes here.
 
 ## Working now
-Phase 1 complete (`janardhan/feat-privacy-analyze` ready for PR; Phase 2 next: `composeBrief`, eval harness metrics, rate limiting).
+Phase 2 (`janardhan/feat-brief-composer` ready for PR; implementing eval harness and per-IP rate limit next).
 
 ## Ready for others (function, file, how to call)
+- `composeBrief(items)`, `formatBriefMarkdown(brief)`, `formatBriefPlain(brief)` in `src/shared/composer/index.ts` — template-only brief with `"To be confirmed"` for unresolved items, `(Builder decision)` tags on `user_set` items, and checklist from settled deliverable/scope slots.
 - `maskPII(text)` and `unmaskResponse(response, map)` in `src/lib/privacy/mask.ts` — masks emails, URLs, phones, and greeting/sign-off names (D-7), restoring values and shifting `request` evidence/`vagueHits` offsets back to original text.
 - `POST /api/analyze` in `src/app/api/analyze/route.ts` — validates `AnalyzeRequest`, runs Stages 0-7 (`Promise.all([extractClaims, runProbe])` with `rules_only` fallback when `GROQ_API_KEY` is missing or LLM fails), returns validated `AnalyzeResponse`.
 - `segment(text)` in `src/server/pipeline/segmenter.ts` — returns `Sentence[]` with exact `text.slice(start, end) === sentence.text`.
