@@ -2,24 +2,24 @@
 Describes the current state. Rewrite as things change. Only teja writes here.
 
 ## Working now
-- Phase 1 (P1.1–P1.4) and Phase 2 P2.1 are complete:
-  - `main` (`teja/feat-schemas` & `teja/feat-question-wording`): all 7 `data/schemas/*.json` files at `version: 1` with reviewed `criticality`, `blocks`, `mergeGroup`, and distinct `friendly` / `formal` question wording.
-  - `teja/feat-corpus` (PR #13): 52 anonymized real requests in `data/corpus/` (`001`–`052`), corpus-grounded `data/lexicon/vague-terms.json` (`version: 2`, 46 terms), and [docs/research/README.md](../research/README.md).
-- Next up: P2.2 (`30` annotations in `data/annotations/teja/` + independent second annotator), P2.3 (`data/eval/gold/` with edge cases), and P2.4 (`8–10` interviews & `30+` survey, real answers only).
+- Phase 1 (P1.1–P1.4) and Phase 2 P2.1 are merged on `main`.
+- Phase 2 P2.2 (teja's 30 annotations in `data/annotations/teja/`) & P2.3 (`20` gold cases in `data/eval/gold/` including the 5 required edge cases) are complete on `teja/feat-annotations-gold`, verified with `npm run eval`, `npm run check`, and `npm run boundaries`.
+- Next up: second independent teammate annotator for P2.2 + human–human kappa, real P2.4 interviews (`8–10`) and survey (`30+`), then Phase 3 `P3.1` reply test cases.
 
 ## Ready for others (function, file, how to call)
-- `data/schemas/{landing_page,ecommerce,mobile_app,branding,content,website,other}.json` (`version: 1`) — loaded via `getSchema(projectType)` in `src/shared/data.ts`, validated by `DecisionSchema` in `data/validate.test.ts`, with distinct `friendly` / `formal` wording for `formatQuestionsMessage`.
-- `data/corpus/001-*.json` .. `052-*.json` — 52 PII-free real requests across all 7 `ProjectType` categories (`website`, `landing_page`, `ecommerce`, `mobile_app`, `branding`, `content`, `other`).
-- `data/lexicon/vague-terms.json` (`version: 2`, 46 terms) — loaded via `getLexicon()` in `src/shared/data.ts` and validated by `Lexicon` in `data/validate.test.ts`.
-- `docs/research/README.md` — Phase 1 corpus distribution and lexicon summary.
+- `data/schemas/{landing_page,ecommerce,mobile_app,branding,content,website,other}.json` (`version: 1`) — distinct `friendly` / `formal` wording, loaded via `getSchema(projectType)` in `src/shared/data.ts`.
+- `data/corpus/001-*.json` .. `052-*.json` — 52 PII-free real requests across all 7 `ProjectType` categories.
+- `data/lexicon/vague-terms.json` (`version: 2`, 46 terms) — loaded via `getLexicon()` in `src/shared/data.ts`.
+- `data/annotations/teja/{001..052}.json` — 30 labeled corpus requests by `teja` (`confirmed | unclear | missing` per slot).
+- `data/eval/gold/001-*.json` .. `020-*.json` — 20 `GoldCase` files (15 real corpus + 5 edge cases) ready for `npm run eval` (`eval/run.ts` + CI).
 
 ## Requests (what I need from someone else)
 | Date | For | Request | Status |
 |---|---|---|---|
-| 2026-12-11 | janardhan | Merge PR #13 (`teja/feat-corpus`) and run `npm run progress` to refresh `PROGRESS.md`; also confirm who can serve as second independent annotator for P2.2 (30 corpus requests in `data/annotations/<name>/`). | Open |
+| 2026-12-11 | janardhan | Run `npm run progress` after merge to refresh `PROGRESS.md`, and assign a second independent annotator (you, `sameer`, or `nikhil`) to label the 30 corpus IDs listed in `docs/research/README.md` into `data/annotations/<name>/` without opening `data/annotations/teja/`. | Open |
 
 ## Replies to requests addressed to me
-- `janardhan` / `sameer` (`data/eval/gold` note in `HANDOFF.md` & `docs/handoff/sameer.md`): P1 schemas, corpus (`52` requests), lexicon (`46` terms), and P2.1 question wording are ready; P2.2 annotations and P2.3 `data/eval/gold` cases will follow right after PR #13 merges to `main`.
+- `janardhan` / `sameer` (`data/eval/gold` note in `HANDOFF.md` & `docs/handoff/sameer.md`): `20` gold cases (including all 5 required edge cases) are now in `data/eval/gold/` on `teja/feat-annotations-gold`. `npm run eval` passes in `rules_only` mode (`20` cases, `0` crashes, `0` unsupported Confirmed); `sameer` can now run `npm run eval` with `GROQ_API_KEY` for full LLM metrics.
 
 ## Known issues
-- `P2.2` / `P2.3` await PR #13 (`teja/feat-corpus`) merge to `main`; `P2.4` awaits real freelancer interview transcripts and survey responses.
+- P2.2 human–human Cohen's kappa awaits a second teammate annotator; P2.4 awaits real freelancer interview transcripts and survey responses.
