@@ -43,3 +43,15 @@ Entry template:
 - Commits: `85c48f7` [critical] verify reply claims, promote slots, and preserve user_set; `e50c5d9` [major] implement /api/reconcile route with safe error handling; `ae2176b` [major] add empty, long, non-English, injection, and reference tests; `a4ca735` [critical] rate-limit /api/reconcile and verify zero key/log leaks
 - Next: Merge `janardhan/feat-p2-p4-complete` PR (and close open PR #6 / PR #8), complete P2.4 Vercel deploy, and re-run `npm run eval` once `teja` adds gold set and `sameer` implements LLM stages
 - Blocked on: None (ready for PR review/merge)
+
+## 2026-12-11 16:57 | janardhan/docs-board-sync
+- Done: Synced `main` with upstream (`a6c72f1`), completed P2.4 Vercel deployment (`https://brief-ready-akatsuki.vercel.app/`), regenerated `PROGRESS.md` via `npm run progress`, and updated `HANDOFF.md` and `docs/handoff/janardhan.md` to reflect merged Sameer/Nikhil/Teja work.
+- Commits: `af9d592` [minor] record Vercel deploy and sync team progress/handoff
+- Next: Complete P2.2 second independent annotation in `data/annotations/janardhan/`, then verify `npm run eval` in full mode against the 20 gold cases.
+- Blocked on: None
+
+## 2026-12-11 17:28 | janardhan/docs-board-sync
+- Done: Added all 30 P2.2 second-annotator files in `data/annotations/janardhan/` (validated 0 missing/extra IDs, 0 schema/slot mismatches across all 7 project types), updated `HANDOFF.md` and `docs/handoff/janardhan.md`, and regenerated `PROGRESS.md`.
+- Commits: pending commit on `janardhan/docs-board-sync`
+- Next: Merge `janardhan/docs-board-sync` PR into `main` so `teja` can compute human–human `kappa`, and coordinate P4.1 full-mode `npm run eval` verification with `sameer`.
+- Blocked on: None
