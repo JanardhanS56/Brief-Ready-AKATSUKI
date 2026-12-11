@@ -9,8 +9,8 @@
       "blocks": ["features", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What exactly should we deliver?",
-        "formal": "What exactly should we deliver?"
+        "friendly": "What exactly would you like me to deliver?",
+        "formal": "Please specify the exact deliverables expected at project completion."
       },
       "options": []
     },
@@ -21,8 +21,8 @@
       "blocks": ["features"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What is it for, and who is it for?",
-        "formal": "What is it for, and who is it for?"
+        "friendly": "What is this project for, and who will use it?",
+        "formal": "What is the primary objective of this project, and who is the intended audience?"
       },
       "options": []
     },
@@ -33,8 +33,8 @@
       "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What must it include?",
-        "formal": "What must it include?"
+        "friendly": "What are the must-have parts it needs to include?",
+        "formal": "Which core requirements and functionalities must be included in scope?"
       },
       "options": []
     },
@@ -45,8 +45,8 @@
       "blocks": ["deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "Who will provide the material?",
-        "formal": "Who will provide the material?"
+        "friendly": "Who will provide the starting material or data?",
+        "formal": "Who will be responsible for providing the source materials and content?"
       },
       "options": ["you", "me (I can quote for it)"]
     },
@@ -57,8 +57,8 @@
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "When do you need it?",
-        "formal": "When do you need it?"
+        "friendly": "When do you need this ready?",
+        "formal": "What is your target delivery date for this project?"
       },
       "options": ["within a week", "within a month", "a specific date"]
     },
@@ -70,7 +70,7 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Do you have a budget range in mind?",
-        "formal": "Do you have a budget range in mind?"
+        "formal": "What is your allocated budget range for this engagement?"
       },
       "options": []
     },
@@ -94,7 +94,7 @@
       "mergeGroup": "done",
       "question": {
         "friendly": "What must be true for you to call it finished?",
-        "formal": "What must be true for you to call it finished?"
+        "formal": "What are the acceptance criteria for final project sign-off?"
       },
       "options": []
     }
