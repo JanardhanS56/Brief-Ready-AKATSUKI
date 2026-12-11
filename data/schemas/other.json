@@ -6,7 +6,7 @@
       "id": "deliverable",
       "label": "Deliverable type",
       "criticality": 3,
-      "blocks": [],
+      "blocks": ["features", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
         "friendly": "What exactly should we deliver?",
@@ -18,7 +18,7 @@
       "id": "purpose",
       "label": "Purpose / audience",
       "criticality": 2,
-      "blocks": [],
+      "blocks": ["features"],
       "mergeGroup": null,
       "question": {
         "friendly": "What is it for, and who is it for?",
@@ -75,11 +75,23 @@
       "options": []
     },
     {
+      "id": "revisions",
+      "label": "Revisions",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "How many rounds of changes do you expect?",
+        "formal": "How many revision rounds should be included?"
+      },
+      "options": []
+    },
+    {
       "id": "acceptance",
       "label": "Definition of done",
       "criticality": 2,
       "blocks": [],
-      "mergeGroup": null,
+      "mergeGroup": "done",
       "question": {
         "friendly": "What must be true for you to call it finished?",
         "formal": "What must be true for you to call it finished?"
