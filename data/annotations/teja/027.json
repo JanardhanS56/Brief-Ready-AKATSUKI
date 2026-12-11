@@ -1,0 +1,20 @@
+{
+  "id": "027",
+  "labels": {
+    "deliverable": "unclear",
+    "platforms": "confirmed",
+    "purpose": "confirmed",
+    "screens": "missing",
+    "features": "confirmed",
+    "backend_api": "confirmed",
+    "content_owner": "missing",
+    "visual_style": "unclear",
+    "design_reference": "confirmed",
+    "integrations": "missing",
+    "store_release": "missing",
+    "deadline": "unclear",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}

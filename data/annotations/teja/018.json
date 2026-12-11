@@ -1,0 +1,20 @@
+{
+  "id": "018",
+  "labels": {
+    "deliverable": "unclear",
+    "purpose": "confirmed",
+    "catalog_size": "missing",
+    "platform": "confirmed",
+    "features": "confirmed",
+    "payments": "missing",
+    "shipping_tax": "missing",
+    "content_owner": "missing",
+    "visual_style": "unclear",
+    "design_reference": "confirmed",
+    "integrations": "confirmed",
+    "deadline": "confirmed",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}

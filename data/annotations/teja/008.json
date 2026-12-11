@@ -1,0 +1,19 @@
+{
+  "id": "008",
+  "labels": {
+    "deliverable": "unclear",
+    "purpose": "confirmed",
+    "pages": "unclear",
+    "features": "confirmed",
+    "content_owner": "confirmed",
+    "visual_style": "unclear",
+    "design_reference": "confirmed",
+    "platform": "unclear",
+    "hosting": "unclear",
+    "integrations": "confirmed",
+    "deadline": "confirmed",
+    "budget": "confirmed",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}
