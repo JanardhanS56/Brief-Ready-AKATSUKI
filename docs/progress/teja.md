@@ -31,3 +31,9 @@ Entry template:
 - Commits: `05f8cb9` [major] add 30 independent teja slot annotations across all 7 types; `eaecf6c` [major] add 20 gold eval cases including 5 required edge cases
 - Next: Second independent teammate annotation + human–human kappa for P2.2; collect real P2.4 interviews (8–10) and survey responses (30+); Phase 3 `P3.1` reply test cases (6 real pairs already collected in scratch).
 - Blocked on: Teammate second annotator for P2.2; real interview/survey responses from teja for P2.4.
+
+## 2026-12-11 13:10 | teja/docs-handoff
+- Done: Prepared full resume documentation in `docs/research/README.md`, `docs/research/p2-survey-and-interview-guide.md`, `docs/research/p3-reply-leads.md` (preserving 6 real PII-scrubbed reply pairs), `docs/handoff/teja.md`, and `docs/progress/teja.md` so teammates and the next agent know the exact state and next steps.
+- Commits: see branch `teja/docs-handoff`
+- Next: Teammate Annotator 2 pass (`data/annotations/<name>/`) -> compute human–human κ -> P2.4 real survey/interview cleanup -> P3.1 reply test cases -> P4.1/P4.2.
+- Blocked on: Teammate second annotator for P2.2; real interview/survey responses from teja for P2.4.
