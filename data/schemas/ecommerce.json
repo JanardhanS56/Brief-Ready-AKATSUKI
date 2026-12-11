@@ -1,66 +1,150 @@
 {
   "projectType": "ecommerce",
-  "version": 0,
+  "version": 1,
   "slots": [
     {
       "id": "deliverable",
       "label": "Deliverable type",
       "criticality": 3,
-      "blocks": [],
+      "blocks": ["platform", "features", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What exactly should we deliver?",
-        "formal": "What exactly should we deliver?"
+        "friendly": "Are we building a brand-new online store, redesigning one, or setting up a theme?",
+        "formal": "Please confirm whether the scope is a new store build, a redesign, or a theme setup."
       },
-      "options": []
+      "options": ["full store build", "store redesign", "theme setup only"]
     },
     {
       "id": "purpose",
-      "label": "Purpose / audience",
+      "label": "Products & target buyers",
       "criticality": 2,
-      "blocks": [],
+      "blocks": ["catalog_size", "features"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What is it for, and who is it for?",
-        "formal": "What is it for, and who is it for?"
+        "friendly": "What are you selling, and who are your typical customers?",
+        "formal": "What products will the store sell, and who is the target customer segment?"
       },
       "options": []
     },
     {
+      "id": "catalog_size",
+      "label": "Catalog size / SKUs",
+      "criticality": 3,
+      "blocks": ["content_owner", "budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Roughly how many products and variants (sizes/colours) will the store start with?",
+        "formal": "Approximately how many products and variants are included in the initial catalog?"
+      },
+      "options": ["1-20 products", "21-100 products", "100+ products"]
+    },
+    {
+      "id": "platform",
+      "label": "Store platform",
+      "criticality": 3,
+      "blocks": ["payments", "integrations", "budget"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you have a platform preference like Shopify or WooCommerce?",
+        "formal": "Which e-commerce platform should the store be built on?"
+      },
+      "options": ["Shopify", "WooCommerce", "custom build", "no preference"]
+    },
+    {
       "id": "features",
-      "label": "Key requirements",
+      "label": "Store features",
       "criticality": 3,
       "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What must it include?",
-        "formal": "What must it include?"
+        "friendly": "Beyond cart and checkout, what store features do you need?",
+        "formal": "Which core storefront and checkout capabilities are required?"
       },
-      "options": []
+      "options": ["cart & checkout", "customer accounts", "discounts / coupons", "subscriptions"]
+    },
+    {
+      "id": "payments",
+      "label": "Payment gateways",
+      "criticality": 2,
+      "blocks": ["integrations"],
+      "mergeGroup": "checkout_ops",
+      "question": {
+        "friendly": "Which payment methods should customers be able to use at checkout?",
+        "formal": "Which payment gateways and checkout methods must be supported?"
+      },
+      "options": ["Stripe / Razorpay", "PayPal", "COD / bank transfer"]
+    },
+    {
+      "id": "shipping_tax",
+      "label": "Shipping & tax rules",
+      "criticality": 2,
+      "blocks": [],
+      "mergeGroup": "checkout_ops",
+      "question": {
+        "friendly": "How should shipping and taxes be calculated?",
+        "formal": "What shipping calculation and tax rules apply to orders?"
+      },
+      "options": ["flat rate", "weight / zone based", "digital only (no shipping)"]
     },
     {
       "id": "content_owner",
-      "label": "Content owner",
+      "label": "Product photos & descriptions",
       "criticality": 2,
       "blocks": ["deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "Who will provide the material?",
-        "formal": "Who will provide the material?"
+        "friendly": "Who will provide and upload the product photos, prices, and descriptions?",
+        "formal": "Who is responsible for supplying product imagery, pricing, and catalog copy?"
       },
       "options": ["you", "me (I can quote for it)"]
     },
     {
+      "id": "visual_style",
+      "label": "Visual style",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Could you share 1-2 online stores whose look and layout you like?",
+        "formal": "Could you share 1-2 reference storefronts that match your desired visual style?"
+      },
+      "options": []
+    },
+    {
+      "id": "design_reference",
+      "label": "Brand assets / logo",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you have a logo, brand colours, or existing store theme?",
+        "formal": "Do you have existing brand assets, logos, or design files?"
+      },
+      "options": []
+    },
+    {
+      "id": "integrations",
+      "label": "Inventory / shipping / marketing integrations",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Does the store need to sync with any shipping, accounting, or email tools?",
+        "formal": "Which external inventory, fulfillment, or marketing integrations are needed?"
+      },
+      "options": []
+    },
+    {
       "id": "deadline",
-      "label": "Deadline",
+      "label": "Launch deadline",
       "criticality": 3,
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "When do you need it?",
-        "formal": "When do you need it?"
+        "friendly": "When do you want the store live?",
+        "formal": "What is the target launch date for the online store?"
       },
-      "options": ["within a week", "within a month", "a specific date"]
+      "options": ["within 2 weeks", "within a month", "a specific date"]
     },
     {
       "id": "budget",
@@ -70,19 +154,31 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Do you have a budget range in mind?",
-        "formal": "Do you have a budget range in mind?"
+        "formal": "What is your budget range for this store?"
       },
       "options": []
+    },
+    {
+      "id": "revisions",
+      "label": "Revisions",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "How many rounds of design changes do you expect?",
+        "formal": "How many revision rounds should be included?"
+      },
+      "options": ["1 round", "2 rounds", "3+ rounds"]
     },
     {
       "id": "acceptance",
       "label": "Definition of done",
       "criticality": 2,
       "blocks": [],
-      "mergeGroup": null,
+      "mergeGroup": "done",
       "question": {
-        "friendly": "What must be true for you to call it finished?",
-        "formal": "What must be true for you to call it finished?"
+        "friendly": "What must be working for you to sign off on launch?",
+        "formal": "What are the acceptance criteria for final store handover?"
       },
       "options": []
     }
