@@ -1,88 +1,157 @@
 {
   "projectType": "content",
-  "version": 0,
+  "version": 1,
   "slots": [
     {
       "id": "deliverable",
-      "label": "Deliverable type",
+      "label": "Content type & quantity",
       "criticality": 3,
-      "blocks": [],
+      "blocks": ["word_count", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What exactly should we deliver?",
-        "formal": "What exactly should we deliver?"
+        "friendly": "What type of writing do you need, and how many pieces?",
+        "formal": "Please specify the content format and number of deliverables required."
       },
-      "options": []
+      "options": [
+        "website copy",
+        "blog articles",
+        "email / social sequence",
+        "product descriptions"
+      ]
     },
     {
       "id": "purpose",
-      "label": "Purpose / audience",
+      "label": "Topic, goal & target audience",
       "criticality": 2,
-      "blocks": [],
+      "blocks": ["brand_tone", "seo_keywords"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What is it for, and who is it for?",
-        "formal": "What is it for, and who is it for?"
+        "friendly": "What is the content about, who is reading it, and what should it achieve?",
+        "formal": "Please outline the subject matter, target readership, and primary objective."
       },
       "options": []
     },
     {
-      "id": "features",
-      "label": "Key requirements",
+      "id": "word_count",
+      "label": "Length / word count",
       "criticality": 3,
       "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What must it include?",
-        "formal": "What must it include?"
+        "friendly": "Roughly how long should each piece be?",
+        "formal": "What is the target word count or length per deliverable?"
       },
-      "options": []
+      "options": [
+        "short (300-600 words each)",
+        "medium (800-1,200 words)",
+        "long-form (1,500+ words)"
+      ]
+    },
+    {
+      "id": "brand_tone",
+      "label": "Voice & tone",
+      "criticality": 2,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What tone of voice fits your brand best?",
+        "formal": "Which tone and editorial voice should the writing follow?"
+      },
+      "options": ["casual & friendly", "clear & professional", "technical / authoritative"]
+    },
+    {
+      "id": "seo_keywords",
+      "label": "SEO & keywords",
+      "criticality": 1,
+      "blocks": ["content_owner"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you have target SEO keywords, or should I research them?",
+        "formal": "Are target SEO keywords supplied, or is keyword research part of the scope?"
+      },
+      "options": ["you will provide keywords", "I should research keywords", "no SEO needed"]
     },
     {
       "id": "content_owner",
-      "label": "Content owner",
+      "label": "Source notes & research",
       "criticality": 2,
       "blocks": ["deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "Who will provide the material?",
-        "formal": "Who will provide the material?"
+        "friendly": "Will you share product notes/outlines, or should I research from scratch?",
+        "formal": "Will source briefs or subject-matter notes be provided prior to drafting?"
       },
-      "options": ["you", "me (I can quote for it)"]
+      "options": ["you provide product/topic notes", "I research from public sources"]
+    },
+    {
+      "id": "design_reference",
+      "label": "Sample pieces / style guide",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Could you share 1-2 examples of writing or competitors whose style you like?",
+        "formal": "Could you share 1-2 sample articles or editorial style guidelines for reference?"
+      },
+      "options": []
+    },
+    {
+      "id": "publish_channel",
+      "label": "Delivery & publishing format",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Should I deliver in Google Docs/Word, or publish straight into your CMS?",
+        "formal": "Please confirm whether deliverables should be handed over as documents or uploaded to a CMS."
+      },
+      "options": ["Google Doc / Word only", "upload directly to CMS", "both"]
     },
     {
       "id": "deadline",
-      "label": "Deadline",
+      "label": "Delivery deadline",
       "criticality": 3,
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "When do you need it?",
-        "formal": "When do you need it?"
+        "friendly": "When do you need the first draft or final copy?",
+        "formal": "What is the target delivery date for the content?"
       },
-      "options": ["within a week", "within a month", "a specific date"]
+      "options": ["within 3 days", "within a week", "ongoing schedule"]
     },
     {
       "id": "budget",
-      "label": "Budget",
+      "label": "Budget / rate model",
       "criticality": 2,
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "Do you have a budget range in mind?",
-        "formal": "Do you have a budget range in mind?"
+        "friendly": "Do you have a budget range or per-piece rate in mind?",
+        "formal": "What is your budget range or preferred pricing structure?"
       },
       "options": []
+    },
+    {
+      "id": "revisions",
+      "label": "Edit / revision rounds",
+      "criticality": 2,
+      "blocks": ["deadline"],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "How many rounds of edits do you expect per piece?",
+        "formal": "How many revision rounds should be included per deliverable?"
+      },
+      "options": ["1 round", "2 rounds", "3+ rounds"]
     },
     {
       "id": "acceptance",
       "label": "Definition of done",
       "criticality": 2,
       "blocks": [],
-      "mergeGroup": null,
+      "mergeGroup": "done",
       "question": {
-        "friendly": "What must be true for you to call it finished?",
-        "formal": "What must be true for you to call it finished?"
+        "friendly": "What must be checked off for you to approve the final copy?",
+        "formal": "What are the acceptance criteria for final content approval?"
       },
       "options": []
     }
