@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "terms": [
     {
       "term": "modern",
@@ -36,6 +36,154 @@
     {
       "term": "basic",
       "category": "scope"
+    },
+    {
+      "term": "user-friendly",
+      "category": "style"
+    },
+    {
+      "term": "easy to use",
+      "category": "style"
+    },
+    {
+      "term": "engaging",
+      "category": "style"
+    },
+    {
+      "term": "intuitive",
+      "category": "style"
+    },
+    {
+      "term": "premium",
+      "category": "style"
+    },
+    {
+      "term": "dynamic",
+      "category": "style"
+    },
+    {
+      "term": "seamless",
+      "category": "style"
+    },
+    {
+      "term": "high-quality",
+      "category": "style"
+    },
+    {
+      "term": "polished",
+      "category": "style"
+    },
+    {
+      "term": "vibrant",
+      "category": "style"
+    },
+    {
+      "term": "minimal",
+      "category": "style"
+    },
+    {
+      "term": "elegant",
+      "category": "style"
+    },
+    {
+      "term": "contemporary",
+      "category": "style"
+    },
+    {
+      "term": "eye-catching",
+      "category": "style"
+    },
+    {
+      "term": "visually appealing",
+      "category": "style"
+    },
+    {
+      "term": "visually engaging",
+      "category": "style"
+    },
+    {
+      "term": "visually striking",
+      "category": "style"
+    },
+    {
+      "term": "delightful",
+      "category": "style"
+    },
+    {
+      "term": "sleek",
+      "category": "style"
+    },
+    {
+      "term": "stylish",
+      "category": "style"
+    },
+    {
+      "term": "persuasive",
+      "category": "style"
+    },
+    {
+      "term": "compelling",
+      "category": "style"
+    },
+    {
+      "term": "lean",
+      "category": "scope"
+    },
+    {
+      "term": "lightweight",
+      "category": "scope"
+    },
+    {
+      "term": "robust",
+      "category": "scope"
+    },
+    {
+      "term": "streamline",
+      "category": "scope"
+    },
+    {
+      "term": "minor tweaks",
+      "category": "scope"
+    },
+    {
+      "term": "super simple",
+      "category": "scope"
+    },
+    {
+      "term": "simplifying",
+      "category": "scope"
+    },
+    {
+      "term": "enhanced",
+      "category": "scope"
+    },
+    {
+      "term": "immediately",
+      "category": "time"
+    },
+    {
+      "term": "fast",
+      "category": "time"
+    },
+    {
+      "term": "fast-paced",
+      "category": "time"
+    },
+    {
+      "term": "sensible time frame",
+      "category": "time"
+    },
+    {
+      "term": "affordable",
+      "category": "budget"
+    },
+    {
+      "term": "negotiable",
+      "category": "budget"
+    },
+    {
+      "term": "good offer",
+      "category": "budget"
     }
   ]
 }
