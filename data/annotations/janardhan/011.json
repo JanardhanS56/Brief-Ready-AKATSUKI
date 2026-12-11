@@ -1,0 +1,19 @@
+{
+  "id": "011",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "cta_goal": "confirmed",
+    "sections": "unclear",
+    "features": "unclear",
+    "content_owner": "unclear",
+    "visual_style": "confirmed",
+    "design_reference": "confirmed",
+    "integrations": "missing",
+    "hosting": "unclear",
+    "deadline": "missing",
+    "budget": "missing",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}
