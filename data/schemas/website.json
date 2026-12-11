@@ -6,7 +6,7 @@
       "id": "deliverable",
       "label": "Deliverable type",
       "criticality": 3,
-      "blocks": [],
+      "blocks": ["pages", "features", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
         "friendly": "What exactly should we deliver?",

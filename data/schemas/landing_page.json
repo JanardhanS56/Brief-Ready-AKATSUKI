@@ -1,66 +1,138 @@
 {
   "projectType": "landing_page",
-  "version": 0,
+  "version": 1,
   "slots": [
     {
       "id": "deliverable",
       "label": "Deliverable type",
       "criticality": 3,
-      "blocks": [],
+      "blocks": ["sections", "features", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What exactly should we deliver?",
-        "formal": "What exactly should we deliver?"
+        "friendly": "Are we designing only, or designing and building the landing page?",
+        "formal": "Please confirm whether the deliverable covers design only or both design and implementation."
       },
-      "options": []
+      "options": ["design + build", "design only", "copy + design + build"]
     },
     {
       "id": "purpose",
-      "label": "Purpose / audience",
+      "label": "Offer & target audience",
       "criticality": 2,
-      "blocks": [],
+      "blocks": ["cta_goal", "sections"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What is it for, and who is it for?",
-        "formal": "What is it for, and who is it for?"
+        "friendly": "What product or offer is this page promoting, and who is it aimed at?",
+        "formal": "What offer is this landing page promoting, and who is the target audience?"
       },
       "options": []
+    },
+    {
+      "id": "cta_goal",
+      "label": "Primary conversion goal",
+      "criticality": 3,
+      "blocks": ["features", "integrations"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What is the main action visitors should take on the page?",
+        "formal": "What is the primary call-to-action or conversion goal for visitors?"
+      },
+      "options": ["lead / signup form", "book a call", "join waitlist", "direct purchase"]
+    },
+    {
+      "id": "sections",
+      "label": "Page length / sections",
+      "criticality": 3,
+      "blocks": ["content_owner", "budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Roughly how long should the landing page be?",
+        "formal": "Approximately how many sections should the landing page include?"
+      },
+      "options": ["short (3-4 sections)", "standard (5-7 sections)", "long-form (8+ sections)"]
     },
     {
       "id": "features",
-      "label": "Key requirements",
-      "criticality": 3,
-      "blocks": ["budget", "deadline"],
+      "label": "Interactive features",
+      "criticality": 2,
+      "blocks": ["integrations", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What must it include?",
-        "formal": "What must it include?"
+        "friendly": "Does the page need any interactive parts like forms, pricing toggles, or video?",
+        "formal": "Which interactive elements or embeds are required on the page?"
       },
-      "options": []
+      "options": ["contact / signup form", "calendar embed", "pricing toggle", "video / animations"]
     },
     {
       "id": "content_owner",
-      "label": "Content owner",
+      "label": "Copy & visuals owner",
       "criticality": 2,
       "blocks": ["deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "Who will provide the material?",
-        "formal": "Who will provide the material?"
+        "friendly": "Who will provide the headline, copy, and product images?",
+        "formal": "Who will supply the page copy and visual assets?"
       },
       "options": ["you", "me (I can quote for it)"]
     },
     {
+      "id": "visual_style",
+      "label": "Visual style",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Could you share 1-2 landing pages whose look and feel you like?",
+        "formal": "Could you share 1-2 reference landing pages illustrating your preferred visual style?"
+      },
+      "options": []
+    },
+    {
+      "id": "design_reference",
+      "label": "Brand assets / references",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you already have a logo, colours, or a Figma/wireframe draft?",
+        "formal": "Do you have existing brand guidelines, colour palettes, or wireframes?"
+      },
+      "options": []
+    },
+    {
+      "id": "integrations",
+      "label": "Analytics & email tools",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Should leads or events connect to an email tool or analytics pixel?",
+        "formal": "Which analytics or email marketing integrations are required?"
+      },
+      "options": ["Google Analytics / pixel", "Mailchimp / HubSpot", "none needed"]
+    },
+    {
+      "id": "hosting",
+      "label": "Domain & hosting",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you already have a domain and hosting ready?",
+        "formal": "Do you have an existing domain and hosting environment?"
+      },
+      "options": ["yes, ready", "no, need setup"]
+    },
+    {
       "id": "deadline",
-      "label": "Deadline",
+      "label": "Launch deadline",
       "criticality": 3,
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "When do you need it?",
-        "formal": "When do you need it?"
+        "friendly": "When do you need the landing page live?",
+        "formal": "What is your target launch date for the landing page?"
       },
-      "options": ["within a week", "within a month", "a specific date"]
+      "options": ["within a week", "within 2 weeks", "a specific date"]
     },
     {
       "id": "budget",
@@ -70,19 +142,31 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Do you have a budget range in mind?",
-        "formal": "Do you have a budget range in mind?"
+        "formal": "What is your allocated budget range for this project?"
       },
       "options": []
+    },
+    {
+      "id": "revisions",
+      "label": "Revisions",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "How many rounds of revisions do you expect?",
+        "formal": "How many revision rounds should be included?"
+      },
+      "options": ["1 round", "2 rounds", "3+ rounds"]
     },
     {
       "id": "acceptance",
       "label": "Definition of done",
       "criticality": 2,
       "blocks": [],
-      "mergeGroup": null,
+      "mergeGroup": "done",
       "question": {
-        "friendly": "What must be true for you to call it finished?",
-        "formal": "What must be true for you to call it finished?"
+        "friendly": "What must be true for you to call the landing page finished?",
+        "formal": "What are the acceptance criteria for final sign-off?"
       },
       "options": []
     }
