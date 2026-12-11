@@ -1,0 +1,21 @@
+{
+  "id": "001",
+  "projectType": "website",
+  "text": "[HIRING] Website Developer Looking to hire a website designer/coder. I'll provide a rough layout below, but more details at a later time (it's not much more complicated) Here's what I have: -A plain javascript website with a couple of buttons. Already hosted and currently live on NameCheap (cPanel) Here's the upgrades I need: -A way to track how many times the user clicks each button (stored server side so this number cannot be edited by the user) -A way for the user to submit their \"score\" to the site along with their name -A leaderboard that shows the top 10 scores in the last 24 hours, this week, this month, and all-time. The leaderboard tracks the user's country of origin. -A designer/coder who can obfuscate the \"code\" of what the buttons are doing (they're doing something simple, I would rather not have the user dig around and see what that is). -Coaching on maintenance (random users can submit names along with highs cores, I assume I'll have to censor some names) -Optional: some small \"lights\" that light up as the users score changes Budget: I can do about $300, very negotiable. You: Please provide some samples of your work. Please have Discord, and preferrably be based in the USA. This will likely lead to more opportunities as the site grows and you will be compensated accordingly.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "unclear",
+    "pages": "missing",
+    "features": "confirmed",
+    "content_owner": "missing",
+    "visual_style": "unclear",
+    "design_reference": "missing",
+    "platform": "confirmed",
+    "hosting": "confirmed",
+    "integrations": "missing",
+    "deadline": "missing",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}

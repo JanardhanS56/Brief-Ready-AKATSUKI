@@ -25,3 +25,9 @@ Entry template:
 - Commits: `c8d31b0` [major] differentiate friendly and formal question wording across all schemas
 - Next: P2.2 (30-request annotation in `data/annotations/teja/` + second independent annotator), P2.3 (`data/eval/gold/` including edge cases), and P2.4 (real interviews 8–10 and survey 30+).
 - Blocked on: PR #13 (`teja/feat-corpus`) merge to `main` for `data/corpus/` baseline on `main`; second teammate annotator for P2.2; real user answers from teja for P2.4.
+
+## 2026-12-11 12:54 | teja/feat-annotations-gold
+- Done: P2.2 labeled 30 real corpus requests across all 7 project types in `data/annotations/teja/`; P2.3 created 20 `GoldCase` files in `data/eval/gold/` (15 real corpus cases + 5 edge cases: empty-ish, very long, non-English French, injection-style, already complete); verified `npm run eval` (`cases: 20`, `crashes: 0`, `unsupportedConfirmedRate: 0`, `missingRecall: 1` in `rules_only` mode).
+- Commits: `05f8cb9` [major] add 30 independent teja slot annotations across all 7 types; `eaecf6c` [major] add 20 gold eval cases including 5 required edge cases
+- Next: Second independent teammate annotation + human–human kappa for P2.2; collect real P2.4 interviews (8–10) and survey responses (30+); Phase 3 `P3.1` reply test cases (6 real pairs already collected in scratch).
+- Blocked on: Teammate second annotator for P2.2; real interview/survey responses from teja for P2.4.
