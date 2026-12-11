@@ -9,8 +9,8 @@
       "blocks": ["pages", "features", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What exactly should we deliver?",
-        "formal": "What exactly should we deliver?"
+        "friendly": "Are we designing and building the full website, or just handling part of it?",
+        "formal": "Please confirm the exact deliverable scope (e.g., design only, full build, or redesign)."
       },
       "options": []
     },
@@ -22,7 +22,7 @@
       "mergeGroup": null,
       "question": {
         "friendly": "What is the site for, and who will visit it?",
-        "formal": "What is the site for, and who will visit it?"
+        "formal": "What is the primary objective of the website, and who is the target audience?"
       },
       "options": []
     },
@@ -33,8 +33,8 @@
       "blocks": ["content_owner", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "Roughly how many pages?",
-        "formal": "Roughly how many pages?"
+        "friendly": "Roughly how many pages do you need?",
+        "formal": "Approximately how many pages or sections should the website include?"
       },
       "options": ["one page", "3-5 pages", "more (which ones?)"]
     },
@@ -45,8 +45,8 @@
       "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What should visitors be able to do?",
-        "formal": "What should visitors be able to do?"
+        "friendly": "What should visitors be able to do on the site?",
+        "formal": "Which core interactive features or user actions must the website support?"
       },
       "options": ["contact form", "booking", "online orders", "just read info"]
     },
@@ -58,7 +58,7 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Who will provide the text and photos?",
-        "formal": "Who will provide the text and photos?"
+        "formal": "Who will be responsible for supplying the website copy and imagery?"
       },
       "options": ["you", "me (I can quote for it)"]
     },
@@ -70,7 +70,7 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Could you share 1-2 websites whose look you like?",
-        "formal": "Could you share 1-2 websites whose look you like?"
+        "formal": "Could you share 1-2 reference websites that reflect your preferred visual style?"
       },
       "options": []
     },
@@ -81,8 +81,8 @@
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "Do you have a logo, colours or a reference design?",
-        "formal": "Do you have a logo, colours or a reference design?"
+        "friendly": "Do you already have a logo, colours, or a reference design?",
+        "formal": "Do you have existing brand assets, colour palettes, or layout references available?"
       },
       "options": []
     },
@@ -94,7 +94,7 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Do you need to edit the site yourself later?",
-        "formal": "Do you need to edit the site yourself later?"
+        "formal": "Will your team require a content management system to edit pages after launch?"
       },
       "options": ["yes", "no"]
     },
@@ -105,8 +105,8 @@
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "Do you already have a domain and hosting?",
-        "formal": "Do you already have a domain and hosting?"
+        "friendly": "Do you already have a domain and hosting set up?",
+        "formal": "Do you have an existing domain name and hosting environment ready?"
       },
       "options": ["yes", "no"]
     },
@@ -117,8 +117,8 @@
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "Should it connect to any other service?",
-        "formal": "Should it connect to any other service?"
+        "friendly": "Should the site connect to any other tools or services?",
+        "formal": "Which third-party services or integrations must be connected to the website?"
       },
       "options": []
     },
@@ -130,7 +130,7 @@
       "mergeGroup": null,
       "question": {
         "friendly": "When do you need the site live?",
-        "formal": "When do you need the site live?"
+        "formal": "What is your target launch date for the website?"
       },
       "options": ["within a week", "within a month", "a specific date"]
     },
@@ -142,7 +142,7 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Do you have a budget range in mind?",
-        "formal": "Do you have a budget range in mind?"
+        "formal": "What is your allocated budget range for this project?"
       },
       "options": []
     },
@@ -154,7 +154,7 @@
       "mergeGroup": "done",
       "question": {
         "friendly": "How many rounds of changes do you expect?",
-        "formal": "How many rounds of changes do you expect?"
+        "formal": "How many revision rounds should be included in the scope?"
       },
       "options": []
     },
@@ -165,8 +165,8 @@
       "blocks": [],
       "mergeGroup": "done",
       "question": {
-        "friendly": "What must be true for you to call it finished?",
-        "formal": "What must be true for you to call it finished?"
+        "friendly": "What must be true for you to call the site finished?",
+        "formal": "What are the acceptance criteria for final sign-off?"
       },
       "options": []
     }

@@ -19,3 +19,9 @@ Entry template:
 - Commits: `802a990` [major] add 52 anonymized public project requests across all 7 types; `3b7e3de` [major] extend vague-terms lexicon from real corpus wording
 - Next: Phase 2 (`P2.1` question wording refinement, `P2.2` two-annotator labeling of 30 requests, `P2.3` `data/eval/gold`, `P2.4` interviews & survey).
 - Blocked on: None for Phase 1 (`teja/feat-schemas` merged; `teja/feat-corpus` PR ready for merge).
+
+## 2026-12-11 12:24 | teja/feat-question-wording
+- Done: P2.1 updated `website.json` and `other.json` so every slot across all 7 `data/schemas/*.json` files has distinct, jargon-free `friendly` (conversational) and `formal` (structured) question wording.
+- Commits: `c8d31b0` [major] differentiate friendly and formal question wording across all schemas
+- Next: P2.2 (30-request annotation in `data/annotations/teja/` + second independent annotator), P2.3 (`data/eval/gold/` including edge cases), and P2.4 (real interviews 8–10 and survey 30+).
+- Blocked on: PR #13 (`teja/feat-corpus`) merge to `main` for `data/corpus/` baseline on `main`; second teammate annotator for P2.2; real user answers from teja for P2.4.
