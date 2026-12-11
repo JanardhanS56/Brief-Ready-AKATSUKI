@@ -1,15 +1,15 @@
 # P3.1 Reply Test Case Leads (Collected Real Pairs)
 
-Six unique, PII-scrubbed real public request + follow-up reply pairs collected so far for Phase 3 (`P3.1`).  
+Seven unique, PII-scrubbed real public request + follow-up reply pairs collected so far for Phase 3 (`P3.1`).  
 Source URLs are omitted to obey the repo rule (`Never commit names, emails, phone numbers or URLs`).
 
 ## Coverage so far
 - `full`: 1 (`003`)
 - `partial`: 3 (`001`, `002`, `004`)
-- `conflicting`: 1 (`005`)
+- `conflicting`: 2 (`005`, `007`)
 - `off_topic`: 1 (`006`)
 
-To finish `P3.1`, collect ~6–10 more real reply pairs prioritizing `full`, `conflicting`, and `off_topic` across `landing_page`, `ecommerce`, `content`, and `branding`, then format them as Phase 3 reconciliation test fixtures/cases in `data/eval/`.
+To finish `P3.1`, collect ~5–9 more real reply pairs prioritizing `full`, `conflicting`, and `off_topic` across `landing_page`, `ecommerce`, `content`, and `branding`, then format them as Phase 3 reconciliation test fixtures/cases in `data/eval/`.
 
 ---
 
@@ -44,3 +44,8 @@ To finish `P3.1`, collect ~6–10 more real reply pairs prioritizing `full`, `co
 - **Initial request:** `### Description Contributor Goal: RAM can create an invoice by changing the month of payment Action: get invoice data from [Bounty App]([URL]) to Personal Gsheet. Budget: $1000 Deadline: 4/1/2018 Restriction: trustable person because of access to private data Repeated action for 75 collaborators with [RAMmain registration]([URL]) - duplicate TAB "Temp", rename "Copy of Temp" to "T" TAB "Copy to" and paste it in "Or paste a web address here" Press OK and go to next email address Can this be programmed in a Macro, Script ??`
 - **Question asked:** `Is there any reason for Operations to do all this make-work for the RAMs at all? Why not just say to RAMs: "grab the [InvoiceTemplate][1] and make a copy; fill in the green parts: name, ETH and postal address; when you fill in your github name, watch your rewards flow in from [URL] automatically; save as PDF and submit it."`
 - **Client reply:** `Because these fields have also to be on the invoice: Pers Folder TempInvoice Tax form SoW And an already filled out form with name, postal address, ETH-address gives less errors. Probably you don't know how **bad** people are by filling out forms on their own. Wrong cells, Forgotten cells, Wrong input, etc. That gives me much more work. So I've chosen to do it like this. _p.s. I didn't mean to close this issue at all. Who is the genius who put the "close and comment" button right next to "comment" with no way to undo?_`
+
+### 007 — `reddit-freelancewriters-copy-2024` (`content`, `conflicting`)
+- **Initial request:** `They need copy for 20 pages. They're aiming for the end of September which is doable. I'll fix the project at $16,500 or you can pay me on a day rate basis.`
+- **Question asked:** `Confirming project budget ($16,500) and timeline (end of September) for 20 pages of copy.`
+- **Client reply:** `We're happy to proceed in one way or another and just need to discuss the budgets with you before proceeding. Oh, and we've got deadlines we agreed with our client. They're next Monday. We need at least 10 pages of copy by then. Our total budget for the project is $1,500 but this could be increased to $2,000.`
