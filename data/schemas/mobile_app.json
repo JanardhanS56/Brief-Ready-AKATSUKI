@@ -1,66 +1,154 @@
 {
   "projectType": "mobile_app",
-  "version": 0,
+  "version": 1,
   "slots": [
     {
       "id": "deliverable",
       "label": "Deliverable type",
       "criticality": 3,
-      "blocks": [],
+      "blocks": ["platforms", "screens", "features", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What exactly should we deliver?",
-        "formal": "What exactly should we deliver?"
+        "friendly": "Are you looking for UI/UX design only, a working MVP, or a full production app?",
+        "formal": "Please clarify whether the deliverable is UI/UX design, an MVP build, or a full production release."
       },
-      "options": []
+      "options": ["UI/UX design only", "MVP app build", "full production app"]
+    },
+    {
+      "id": "platforms",
+      "label": "Target platforms",
+      "criticality": 3,
+      "blocks": ["store_release", "budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Which devices does the app need to run on?",
+        "formal": "Which mobile platforms must the application support?"
+      },
+      "options": ["iOS only", "Android only", "both iOS & Android"]
     },
     {
       "id": "purpose",
-      "label": "Purpose / audience",
+      "label": "App goal & target users",
       "criticality": 2,
-      "blocks": [],
+      "blocks": ["screens", "features"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What is it for, and who is it for?",
-        "formal": "What is it for, and who is it for?"
+        "friendly": "What problem does the app solve, and who will use it?",
+        "formal": "What is the primary purpose of the application, and who are the intended users?"
       },
       "options": []
     },
     {
-      "id": "features",
-      "label": "Key requirements",
+      "id": "screens",
+      "label": "Approximate screen count",
       "criticality": 3,
       "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What must it include?",
-        "formal": "What must it include?"
+        "friendly": "Roughly how many main screens do you picture in the app?",
+        "formal": "Approximately how many distinct screens are expected in scope?"
       },
-      "options": []
+      "options": ["1-5 screens", "6-12 screens", "13+ screens"]
+    },
+    {
+      "id": "features",
+      "label": "Core app features",
+      "criticality": 3,
+      "blocks": ["backend_api", "integrations", "budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "What key features must the first version include?",
+        "formal": "Which core functional requirements must be included in the initial release?"
+      },
+      "options": ["login / accounts", "push notifications", "payments", "offline mode"]
+    },
+    {
+      "id": "backend_api",
+      "label": "Backend & database",
+      "criticality": 2,
+      "blocks": ["integrations", "budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you already have a backend/API, or does that need to be built too?",
+        "formal": "Is there an existing backend API, or is backend development required?"
+      },
+      "options": ["existing API ready", "need new backend built", "no backend needed"]
     },
     {
       "id": "content_owner",
-      "label": "Content owner",
+      "label": "Copy, icons & assets",
       "criticality": 2,
       "blocks": ["deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "Who will provide the material?",
-        "formal": "Who will provide the material?"
+        "friendly": "Who will provide the app copy, logo, and any media assets?",
+        "formal": "Who will supply the in-app copy, branding, and media assets?"
       },
       "options": ["you", "me (I can quote for it)"]
     },
     {
+      "id": "visual_style",
+      "label": "Visual style",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Could you share 1-2 apps whose look and feel you like?",
+        "formal": "Could you share 1-2 reference mobile apps reflecting your desired visual style?"
+      },
+      "options": []
+    },
+    {
+      "id": "design_reference",
+      "label": "Wireframes / Figma designs",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you already have sketches, wireframes, or Figma screens?",
+        "formal": "Do you have existing wireframes, mockups, or UI design files?"
+      },
+      "options": []
+    },
+    {
+      "id": "integrations",
+      "label": "Third-party SDKs / APIs",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Should the app connect to any external tools like Maps, Stripe, or Firebase?",
+        "formal": "Which third-party APIs or SDK integrations are required?"
+      },
+      "options": []
+    },
+    {
+      "id": "store_release",
+      "label": "App Store / Play Store submission",
+      "criticality": 2,
+      "blocks": ["deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you need help publishing to the App Store / Play Store, or just the build?",
+        "formal": "Does the scope include App Store and Play Store submission, or build handover only?"
+      },
+      "options": [
+        "client handles accounts & upload",
+        "builder handles submission",
+        "internal / TestFlight only"
+      ]
+    },
+    {
       "id": "deadline",
-      "label": "Deadline",
+      "label": "Target release date",
       "criticality": 3,
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "When do you need it?",
-        "formal": "When do you need it?"
+        "friendly": "When are you aiming to launch or test the app?",
+        "formal": "What is the target delivery or release date?"
       },
-      "options": ["within a week", "within a month", "a specific date"]
+      "options": ["within a month", "2-3 months", "a specific date"]
     },
     {
       "id": "budget",
@@ -70,19 +158,31 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Do you have a budget range in mind?",
-        "formal": "Do you have a budget range in mind?"
+        "formal": "What is your budget range for this application?"
       },
       "options": []
+    },
+    {
+      "id": "revisions",
+      "label": "Revisions",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "How many rounds of UI/feedback changes do you expect?",
+        "formal": "How many revision rounds should be included?"
+      },
+      "options": ["1 round", "2 rounds", "3+ rounds"]
     },
     {
       "id": "acceptance",
       "label": "Definition of done",
       "criticality": 2,
       "blocks": [],
-      "mergeGroup": null,
+      "mergeGroup": "done",
       "question": {
-        "friendly": "What must be true for you to call it finished?",
-        "formal": "What must be true for you to call it finished?"
+        "friendly": "What must work for you to call this milestone finished?",
+        "formal": "What are the acceptance criteria for final handover?"
       },
       "options": []
     }

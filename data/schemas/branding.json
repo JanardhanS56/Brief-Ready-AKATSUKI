@@ -1,66 +1,126 @@
 {
   "projectType": "branding",
-  "version": 0,
+  "version": 1,
   "slots": [
     {
       "id": "deliverable",
-      "label": "Deliverable type",
+      "label": "Brand deliverables",
       "criticality": 3,
-      "blocks": [],
+      "blocks": ["concepts", "deliverable_formats", "budget", "deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "What exactly should we deliver?",
-        "formal": "What exactly should we deliver?"
+        "friendly": "Are you looking for a logo only, or a fuller identity kit (colours, fonts, guidelines)?",
+        "formal": "Please specify whether the scope covers a logo only or a complete brand identity package."
+      },
+      "options": ["logo only", "logo + palette + typography", "full brand guidelines & stationery"]
+    },
+    {
+      "id": "purpose",
+      "label": "Business, audience & positioning",
+      "criticality": 2,
+      "blocks": ["brand_tone", "visual_style"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Tell me a bit about your business and who your ideal customers are.",
+        "formal": "Please describe the business, market positioning, and target audience."
       },
       "options": []
     },
     {
-      "id": "purpose",
-      "label": "Purpose / audience",
+      "id": "concepts",
+      "label": "Initial design concepts",
+      "criticality": 3,
+      "blocks": ["revisions", "budget", "deadline"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "How many initial logo/direction concepts would you like to see?",
+        "formal": "How many initial design concepts should be presented?"
+      },
+      "options": ["1-2 concepts", "3 concepts", "4+ concepts"]
+    },
+    {
+      "id": "brand_tone",
+      "label": "Brand personality / tone",
+      "criticality": 2,
+      "blocks": ["visual_style"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "How should the brand feel to your audience?",
+        "formal": "Which brand personality and tone best represent your company?"
+      },
+      "options": ["minimal & modern", "bold & playful", "classic & luxury"]
+    },
+    {
+      "id": "visual_style",
+      "label": "Visual direction",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Could you share 2-3 brands or logos whose style you admire?",
+        "formal": "Could you share 2-3 visual references that align with your preferred aesthetic?"
+      },
+      "options": []
+    },
+    {
+      "id": "design_reference",
+      "label": "Existing brand assets",
+      "criticality": 1,
+      "blocks": [],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Do you have an existing logo, rough sketch, or must-keep colours?",
+        "formal": "Do you have any existing brand assets, sketches, or mandatory colour constraints?"
+      },
+      "options": []
+    },
+    {
+      "id": "usage_channels",
+      "label": "Usage channels",
+      "criticality": 2,
+      "blocks": ["deliverable_formats"],
+      "mergeGroup": null,
+      "question": {
+        "friendly": "Where will the branding be used most?",
+        "formal": "Across which primary channels will the brand identity be applied?"
+      },
+      "options": ["web & social only", "print & packaging", "both digital and print"]
+    },
+    {
+      "id": "deliverable_formats",
+      "label": "Final file formats",
       "criticality": 2,
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "What is it for, and who is it for?",
-        "formal": "What is it for, and who is it for?"
+        "friendly": "Which final file formats do you need delivered?",
+        "formal": "Which export and source file formats are required upon completion?"
       },
-      "options": []
-    },
-    {
-      "id": "features",
-      "label": "Key requirements",
-      "criticality": 3,
-      "blocks": ["budget", "deadline"],
-      "mergeGroup": null,
-      "question": {
-        "friendly": "What must it include?",
-        "formal": "What must it include?"
-      },
-      "options": []
+      "options": ["SVG / vector + PNG", "Figma / AI source files", "print-ready PDF"]
     },
     {
       "id": "content_owner",
-      "label": "Content owner",
+      "label": "Brand name & tagline",
       "criticality": 2,
       "blocks": ["deadline"],
       "mergeGroup": null,
       "question": {
-        "friendly": "Who will provide the material?",
-        "formal": "Who will provide the material?"
+        "friendly": "Are your business name and tagline already final?",
+        "formal": "Please confirm whether the brand name and tagline are finalized."
       },
-      "options": ["you", "me (I can quote for it)"]
+      "options": ["already finalized", "still need naming/tagline help"]
     },
     {
       "id": "deadline",
-      "label": "Deadline",
+      "label": "Target delivery date",
       "criticality": 3,
       "blocks": [],
       "mergeGroup": null,
       "question": {
-        "friendly": "When do you need it?",
-        "formal": "When do you need it?"
+        "friendly": "When do you need the final brand files ready?",
+        "formal": "What is your target completion date for final brand assets?"
       },
-      "options": ["within a week", "within a month", "a specific date"]
+      "options": ["within a week", "within 2 weeks", "a specific date"]
     },
     {
       "id": "budget",
@@ -70,19 +130,31 @@
       "mergeGroup": null,
       "question": {
         "friendly": "Do you have a budget range in mind?",
-        "formal": "Do you have a budget range in mind?"
+        "formal": "What is your budget range for this branding project?"
       },
       "options": []
+    },
+    {
+      "id": "revisions",
+      "label": "Revision rounds",
+      "criticality": 2,
+      "blocks": ["deadline"],
+      "mergeGroup": "done",
+      "question": {
+        "friendly": "How many rounds of revisions do you expect on the chosen concept?",
+        "formal": "How many revision rounds should be included for the selected concept?"
+      },
+      "options": ["2 rounds", "3 rounds", "more"]
     },
     {
       "id": "acceptance",
       "label": "Definition of done",
       "criticality": 2,
       "blocks": [],
-      "mergeGroup": null,
+      "mergeGroup": "done",
       "question": {
-        "friendly": "What must be true for you to call it finished?",
-        "formal": "What must be true for you to call it finished?"
+        "friendly": "What must be delivered for you to consider the branding finished?",
+        "formal": "What are the acceptance criteria for final sign-off?"
       },
       "options": []
     }
