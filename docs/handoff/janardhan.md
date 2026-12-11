@@ -2,7 +2,7 @@
 Describes the current state. Rewrite as things change. Only janardhan writes here.
 
 ## Working now
-Janardhan backend, reliability, and P2.4 Vercel deployment (`https://brief-ready-akatsuki.vercel.app/`) are complete; `main` includes all merged backend, LLM/questions (`sameer`), UI (`nikhil`), and schema/corpus/gold (`teja`) code. Remaining janardhan items: P2.2 second-annotator pass (`data/annotations/janardhan/`) and full-mode `npm run eval` verification with `sameer`.
+Janardhan backend, reliability, P2.4 Vercel deployment (`https://brief-ready-akatsuki.vercel.app/`), and P2.2 second-annotator labels (`30` files in `data/annotations/janardhan/`) are complete. Remaining janardhan item: merge PR to `main` and verify full-mode `npm run eval` once `sameer` completes P4.1 prompt evaluation/tuning.
 
 ## Ready for others (function, file, how to call)
 - `reconcile(reply, items, claims)` in `src/server/pipeline/reconcile.ts` — verifies claims against `reply` (`source="reply"`), promotes `missing`/`unclear` items, flags conflicts without overwriting `user_set` or `confirmed`.
@@ -24,7 +24,7 @@ Janardhan backend, reliability, and P2.4 Vercel deployment (`https://brief-ready
 | 2026-12-10 | sameer | Implement `computeSpread` per D-2 (`labelSlots` already calls it and enforces the 0.25 `unclear` floor and `1` `missing` default). | Done (`014b4cf`) |
 
 ## Replies to requests addressed to me
-- `teja` (`2026-12-11`): `PROGRESS.md` has been regenerated via `npm run progress` and `HANDOFF.md` updated. `janardhan` will complete the P2.2 second independent annotation pass (`data/annotations/janardhan/`) without viewing `data/annotations/teja/`.
+- `teja` (`2026-12-11`): `PROGRESS.md` has been regenerated via `npm run progress`, `HANDOFF.md` updated, and all `30` P2.2 second-annotator files are committed in `data/annotations/janardhan/` (ready for `teja` to compute human–human `kappa` once merged).
 
 ## Known issues
 - None blocking (`computeSpread` is implemented and merged; live Vercel app is up at `https://brief-ready-akatsuki.vercel.app/`).
