@@ -13,3 +13,9 @@ Entry template:
 - Commits: `10dd579` [major] replace v0 placeholders with v1 slots for 5 project types; `6fdeb2f` [minor] align blocks and mergeGroup across website and other schemas
 - Next: P1.3 & P1.4 (collect, scrub PII, and format 40–60 real consented client requests into `data/corpus/`, then extend `data/lexicon/vague-terms.json` from real corpus wording).
 - Blocked on: Real client requests / public job posts from teja for `data/corpus/` (per rule: never invent research data).
+
+## 2026-12-11 12:24 | teja/feat-question-wording
+- Done: P2.1 updated `website.json` and `other.json` so every slot across all 7 `data/schemas/*.json` files has distinct, jargon-free `friendly` (conversational) and `formal` (structured) question wording.
+- Commits: `c8d31b0` [major] differentiate friendly and formal question wording across all schemas
+- Next: P2.2 (30-request annotation in `data/annotations/teja/` + second independent annotator), P2.3 (`data/eval/gold/` including edge cases), and P2.4 (real interviews 8–10 and survey 30+).
+- Blocked on: PR #13 (`teja/feat-corpus`) merge to `main` for `data/corpus/` baseline on `main`; second teammate annotator for P2.2; real user answers from teja for P2.4.
