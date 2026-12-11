@@ -34,6 +34,12 @@ Entry template:
 
 ## 2026-12-11 13:10 | teja/docs-handoff
 - Done: Prepared full resume documentation in `docs/research/README.md`, `docs/research/p2-survey-and-interview-guide.md`, `docs/research/p3-reply-leads.md` (preserving 6 real PII-scrubbed reply pairs), `docs/handoff/teja.md`, and `docs/progress/teja.md` so teammates and the next agent know the exact state and next steps.
-- Commits: see branch `teja/docs-handoff`
+- Commits: `345ff34` [minor] prepare handoff, progress, and resume guides for next agent
 - Next: Teammate Annotator 2 pass (`data/annotations/<name>/`) -> compute human–human κ -> P2.4 real survey/interview cleanup -> P3.1 reply test cases -> P4.1/P4.2.
 - Blocked on: Teammate second annotator for P2.2; real interview/survey responses from teja for P2.4.
+
+## 2026-12-11 19:47 | teja/docs-p2-kappa
+- Done: Computed P2.2 human–human Cohen's κ across all 30 paired requests (`399` slot pairs) between `data/annotations/teja/` and `data/annotations/janardhan/` using `cohensKappa` (`eval/metrics.ts`): `298/399` (`74.69%` agreement), `κ = 0.6180` (with only `1` `confirmed↔missing` disagreement); recorded full breakdown in `docs/research/README.md` and updated `docs/handoff/teja.md`.
+- Commits: see branch `teja/docs-p2-kappa`
+- Next: P2.4 real survey/interviews (once teja collects responses), P3.1 reply test cases, P4.1 usability sessions, P4.2 README/demo/report.
+- Blocked on: Real interview/survey responses from teja (P2.4); full-mode `npm run eval` numbers from `sameer` (P4.1).
