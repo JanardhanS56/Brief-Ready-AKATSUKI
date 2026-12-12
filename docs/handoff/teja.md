@@ -2,11 +2,10 @@
 Describes the current state. Rewrite as things change. Only teja writes here.
 
 ## Working now
-- **Phase 1–2 (`P1.1`–`P2.3` including `κ = 0.6180`)** merged on `main`.
-- **On `teja/docs-full-eval`:**
-  - **P2.4 scaffolds (`[AWAITING INPUT]`):** Created [p2.4-survey-responses.csv](../research/p2.4-survey-responses.csv), [p2.4-interviews.md](../research/p2.4-interviews.md), and [p2.4-summary.md](../research/p2.4-summary.md) with zero fabricated responses.
-  - **P3.1 reply fixtures (`data/eval/replies/`):** Converted all `7` real pairs from [p3-reply-leads.md](../research/p3-reply-leads.md) into `GoldCase`-compatible fixtures (`001`–`007` covering `full`, `partial`, `conflicting`, `off_topic`). Test wiring in `reconcile.test.ts` and `e2e/brief-flow.spec.ts` requested from owners below (files outside `teja`'s boundary).
-  - **Audit placeholders standardized:** Replaced all `[PENDING ...]` / `[INSERT ...]` markers in `docs/report/README.md`, `docs/user-testing/README.md`, and `docs/demo/README.md` with explicit `[AWAITING INPUT: ...]` references while preserving line anchors.
+- **Phase 1–2 (`P1.1`–`P2.3` including `κ = 0.6180`), P2.4 scaffolds, P3.1 reply fixtures (`data/eval/replies/`), and `[AWAITING INPUT]` standardization** merged on `main` (`783a13b`).
+- **On `teja/docs-session-scaffolds`:**
+  - Added 7-row source-anchor & slot index table in [data/eval/replies/README.md](../../data/eval/replies/README.md).
+  - Added per-session usability log template ([session-template.md](../user-testing/session-template.md)), individual session scaffolds ([sessions/session-P1.md](../user-testing/sessions/session-P1.md)..`session-P5.md`), and linked log table below line 24 in [docs/user-testing/README.md](../user-testing/README.md) (all `#L19-L24` anchors preserved).
 
 ## Ready for others (function, file, how to call)
 - `data/schemas/{landing_page,ecommerce,mobile_app,branding,content,website,other}.json` (`version: 1`) — distinct `friendly` / `formal` wording, loaded via `getSchema(projectType)` in `src/shared/data.ts`.

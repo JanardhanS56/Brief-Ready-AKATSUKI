@@ -52,6 +52,12 @@ Entry template:
 
 ## 2026-12-12 09:00 | teja/docs-full-eval
 - Done: Created `[AWAITING INPUT]` P2.4 scaffolds (`docs/research/p2.4-survey-responses.csv`, `p2.4-interviews.md`, `p2.4-summary.md`); converted all 7 real reply pairs into `GoldCase`-compatible P3.1 fixtures (`data/eval/replies/001..007.json` + `README.md`); requested `reconcile.test.ts` (`janardhan`) and `e2e/brief-flow.spec.ts` (`nikhil`) wiring in `docs/handoff/teja.md` (outside `teja`'s boundary); replaced all `PENDING`/`INSERT` placeholders across `docs/{report,user-testing,demo}/README.md` with `[AWAITING INPUT: ...]` preserving line anchors.
-- Commits: see branch `teja/docs-full-eval`
+- Commits: `502f066` [minor] standardize [AWAITING INPUT] markers and request reply test wiring
 - Next: Teammates wire `data/eval/replies/` & fix `client.ts`; teja supplies real P2.4 & P4.1 data to replace `[AWAITING INPUT]` placeholders.
+- Blocked on: `sameer` (`client.ts`), `janardhan` (`reconcile.test.ts`), `nikhil` (`e2e/brief-flow.spec.ts`), and real human P2.4/P4.1 inputs from teja.
+
+## 2026-12-12 10:04 | teja/docs-session-scaffolds
+- Done: Added 7-row index table to `data/eval/replies/README.md`; created P4.1 `docs/user-testing/session-template.md` and `docs/user-testing/sessions/session-P1.md`..`session-P5.md` (`[AWAITING INPUT]` scaffolds, preserving `#L19-L24` anchors in `docs/user-testing/README.md`).
+- Commits: see branch `teja/docs-session-scaffolds`
+- Next: Populate `sessions/session-P1..P5.md`, `docs/user-testing/README.md#L19-L24`, and P2.4 files once real human responses are collected; run full-mode `npm run eval` once `sameer` fixes `src/server/llm/client.ts`.
 - Blocked on: `sameer` (`client.ts`), `janardhan` (`reconcile.test.ts`), `nikhil` (`e2e/brief-flow.spec.ts`), and real human P2.4/P4.1 inputs from teja.

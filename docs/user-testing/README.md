@@ -22,3 +22,13 @@
 | P4 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` |
 | P5 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` |
 | **Aggregate** | — | **Median:** `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | **Overall:** `[AWAITING INPUT]` | — |
+
+## Individual Session Logs
+
+| Participant | Date | Paste → Copy time | Outcome | Blockers | Log file |
+|---|---|---|---|---|---|
+| P1 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT: pass/partial/fail]` | `[AWAITING INPUT]` | [session-P1.md](./sessions/session-P1.md) |
+| P2 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT: pass/partial/fail]` | `[AWAITING INPUT]` | [session-P2.md](./sessions/session-P2.md) |
+| P3 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT: pass/partial/fail]` | `[AWAITING INPUT]` | [session-P3.md](./sessions/session-P3.md) |
+| P4 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT: pass/partial/fail]` | `[AWAITING INPUT]` | [session-P4.md](./sessions/session-P4.md) |
+| P5 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT: pass/partial/fail]` | `[AWAITING INPUT]` | [session-P5.md](./sessions/session-P5.md) |
