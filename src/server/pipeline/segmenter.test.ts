@@ -58,4 +58,18 @@ describe("segment", () => {
       expect(input.slice(s.start, s.end)).toBe(s.text);
     }
   });
+
+  it("does not split when abbreviations follow opening brackets or quotes", () => {
+    const input =
+      'Build a landing page (e.g. Stripe style) [i.e. clean] with "approx. 5 sections". Launch soon!';
+    const result = segment(input);
+
+    expect(result.map((s) => s.text)).toEqual([
+      'Build a landing page (e.g. Stripe style) [i.e. clean] with "approx. 5 sections".',
+      "Launch soon!",
+    ]);
+    for (const s of result) {
+      expect(input.slice(s.start, s.end)).toBe(s.text);
+    }
+  });
 });

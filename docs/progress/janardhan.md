@@ -55,3 +55,9 @@ Entry template:
 - Commits: pending commit on `janardhan/docs-board-sync`
 - Next: Merge `janardhan/docs-board-sync` PR into `main` so `teja` can compute human–human `kappa`, and coordinate P4.1 full-mode `npm run eval` verification with `sameer`.
 - Blocked on: None
+
+## 2026-12-12 10:33 | janardhan/fix-segmenter-abbrev
+- Done: Fixed `isAbbreviationOrListPrefix` in `src/server/pipeline/segmenter.ts` to strip leading opening brackets/quotes before checking `ABBREVIATIONS` (prevents mid-sentence splits on `(e.g.`, `[i.e.`, `"approx.`) and added a unit test in `segmenter.test.ts`.
+- Commits: pending commit on `janardhan/fix-segmenter-abbrev`
+- Next: Wire Teja's `data/eval/replies/` fixtures into `reconcile.test.ts` and coordinate full-mode `npm run eval` once `sameer` fixes the token cap bug.
+- Blocked on: None
