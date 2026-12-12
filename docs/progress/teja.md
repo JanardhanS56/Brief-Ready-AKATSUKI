@@ -46,6 +46,12 @@ Entry template:
 
 ## 2026-12-12 08:53 | teja/docs-full-eval
 - Done: Attempted full-mode `eval/run.ts` against `data/eval/gold/` to resolve `[PENDING FULL-MODE EVAL]`; diagnosed Groq `400 json_validate_failed` (`DEFAULT_MAX_TOKENS = 1024` truncating `openai/gpt-oss-120b` in `runProbe`) and `404 model_not_found` on default `llama-3.3-70b-versatile`; filed `major` bug report in `docs/handoff/teja.md` for `sameer` (`src/server/llm/client.ts`).
-- Commits: see branch `teja/docs-full-eval`
+- Commits: `5a51eb8` [minor] file sameer bug report for full-mode eval token truncation
 - Next: Once `sameer` fixes `maxTokens`/model in `src/server/llm/client.ts`, re-run full-mode `npm run eval` and fill `[PENDING]` placeholders in `docs/report/README.md`, `docs/user-testing/README.md`, and `docs/demo/README.md` as real P2.4/P4.1 data arrives.
 - Blocked on: `sameer` fix in `src/server/llm/client.ts` for `[PENDING FULL-MODE EVAL]`; real human P2.4 & P4.1 data from teja for remaining `[PENDING]` fields.
+
+## 2026-12-12 09:00 | teja/docs-full-eval
+- Done: Created `[AWAITING INPUT]` P2.4 scaffolds (`docs/research/p2.4-survey-responses.csv`, `p2.4-interviews.md`, `p2.4-summary.md`); converted all 7 real reply pairs into `GoldCase`-compatible P3.1 fixtures (`data/eval/replies/001..007.json` + `README.md`); requested `reconcile.test.ts` (`janardhan`) and `e2e/brief-flow.spec.ts` (`nikhil`) wiring in `docs/handoff/teja.md` (outside `teja`'s boundary); replaced all `PENDING`/`INSERT` placeholders across `docs/{report,user-testing,demo}/README.md` with `[AWAITING INPUT: ...]` preserving line anchors.
+- Commits: see branch `teja/docs-full-eval`
+- Next: Teammates wire `data/eval/replies/` & fix `client.ts`; teja supplies real P2.4 & P4.1 data to replace `[AWAITING INPUT]` placeholders.
+- Blocked on: `sameer` (`client.ts`), `janardhan` (`reconcile.test.ts`), `nikhil` (`e2e/brief-flow.spec.ts`), and real human P2.4/P4.1 inputs from teja.
