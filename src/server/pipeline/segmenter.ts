@@ -37,7 +37,10 @@ function isAbbreviationOrListPrefix(text: string, segStart: number, dotIndex: nu
   while (tokenStart > segStart && !/\s/.test(text[tokenStart - 1])) {
     tokenStart--;
   }
-  const token = text.slice(tokenStart, dotIndex + 1).toLowerCase();
+  const token = text
+    .slice(tokenStart, dotIndex + 1)
+    .replace(/^[(\[{"'“‘]+/, "")
+    .toLowerCase();
   return ABBREVIATIONS.has(token);
 }
 
