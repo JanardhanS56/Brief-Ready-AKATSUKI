@@ -1,0 +1,25 @@
+{
+  "id": "007",
+  "slug": "reddit-freelancewriters-copy-2024",
+  "projectType": "content",
+  "category": "conflicting",
+  "text": "They need copy for 20 pages. They're aiming for the end of September which is doable. I'll fix the project at $16,500 or you can pay me on a day rate basis.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "missing",
+    "word_count": "missing",
+    "brand_tone": "missing",
+    "seo_keywords": "missing",
+    "content_owner": "missing",
+    "design_reference": "missing",
+    "publish_channel": "missing",
+    "deadline": "unclear",
+    "budget": "confirmed",
+    "revisions": "missing",
+    "acceptance": "missing"
+  },
+  "questionAsked": "Confirming project budget ($16,500) and timeline (end of September) for 20 pages of copy.",
+  "reply": "We're happy to proceed in one way or another and just need to discuss the budgets with you before proceeding. Oh, and we've got deadlines we agreed with our client. They're next Monday. We need at least 10 pages of copy by then. Our total budget for the project is $1,500 but this could be increased to $2,000.",
+  "expectedPromotedSlots": [],
+  "expectedConflictSlots": ["deliverable", "budget", "deadline"]
+}

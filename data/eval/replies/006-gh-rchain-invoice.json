@@ -1,0 +1,21 @@
+{
+  "id": "006",
+  "slug": "gh-rchain-invoice",
+  "projectType": "other",
+  "category": "off_topic",
+  "text": "### Description Contributor Goal: RAM can create an invoice by changing the month of payment Action: get invoice data from [Bounty App]([URL]) to Personal Gsheet. Budget: $1000 Deadline: 4/1/2018 Restriction: trustable person because of access to private data Repeated action for 75 collaborators with [RAMmain registration]([URL]) - duplicate TAB \"Temp\", rename \"Copy of Temp\" to \"T\" TAB \"Copy to\" and paste it in \"Or paste a web address here\" Press OK and go to next email address Can this be programmed in a Macro, Script ??",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "features": "confirmed",
+    "content_owner": "confirmed",
+    "deadline": "confirmed",
+    "budget": "confirmed",
+    "revisions": "missing",
+    "acceptance": "missing"
+  },
+  "questionAsked": "Is there any reason for Operations to do all this make-work for the RAMs at all? Why not just say to RAMs: \"grab the [InvoiceTemplate][1] and make a copy; fill in the green parts: name, ETH and postal address; when you fill in your github name, watch your rewards flow in from [URL] automatically; save as PDF and submit it.\"",
+  "reply": "Because these fields have also to be on the invoice: Pers Folder TempInvoice Tax form SoW And an already filled out form with name, postal address, ETH-address gives less errors. Probably you don't know how **bad** people are by filling out forms on their own. Wrong cells, Forgotten cells, Wrong input, etc. That gives me much more work. So I've chosen to do it like this. _p.s. I didn't mean to close this issue at all. Who is the genius who put the \"close and comment\" button right next to \"comment\" with no way to undo?_",
+  "expectedPromotedSlots": [],
+  "expectedConflictSlots": []
+}

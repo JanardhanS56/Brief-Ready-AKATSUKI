@@ -1,0 +1,27 @@
+{
+  "id": "003",
+  "slug": "gh-rchain-multilanguage",
+  "projectType": "website",
+  "category": "full",
+  "text": "Specific: we have a Wordpress instance running for content input. Measurable: the goal is to have the MVP site structure realized as defined in: [URL] Achievable: a few activists are working on it, but design and content input are needed. Realistic: end of the month is an appropriate deadline, but the KYC app is an unknown. Timely: improving onboarding is a top priority. Measure of Completion: MVP site is live Suggested Budget: $5000 (125 collective hours)",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "pages": "unclear",
+    "features": "unclear",
+    "content_owner": "unclear",
+    "visual_style": "missing",
+    "design_reference": "confirmed",
+    "platform": "confirmed",
+    "hosting": "missing",
+    "integrations": "unclear",
+    "deadline": "unclear",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "confirmed"
+  },
+  "questionAsked": "What multilanguage support do you plan to have? What do you think of Polylang plugin?",
+  "reply": "Hi [NAME], at this point we're working on a Minimal Viable Product of the member.site which doesn't include multi-language support. Personally I don't know anything about the Polylang plugin. Their issue tracker does not inspire confidence: [URL]",
+  "expectedPromotedSlots": ["features", "integrations"],
+  "expectedConflictSlots": []
+}
