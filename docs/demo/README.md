@@ -26,4 +26,4 @@
   - `52` anonymized real requests across `7` `v1` schemas (`46` corpus-grounded vague terms).
   - `P2.2` human–human agreement on `30` requests (`399` slot pairs): **`74.69%` (`298/399`), Cohen's `κ = 0.6180`** (only `1/399` crossed `confirmed↔missing`).
   - `20` gold eval cases (including `5` edge cases): **`0` crashes, `0%` unsupported Confirmed rate** (`rules_only` CI eval).
-  - Full-mode LLM eval & 5 usability session timings: `[INSERT REAL MEASURED VALUES BEFORE DEMO]`.
+  - Full-mode LLM eval & 5 usability session timings: `[AWAITING INPUT: full-mode npm run eval metrics + docs/user-testing/README.md#L24 Aggregate timings & % would send]`.

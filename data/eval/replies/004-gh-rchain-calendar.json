@@ -1,0 +1,27 @@
+{
+  "id": "004",
+  "slug": "gh-rchain-calendar",
+  "projectType": "website",
+  "category": "partial",
+  "text": "Specific: we have a Wordpress instance running for content input. Measurable: the goal is to have the MVP site structure realized as defined in: [URL] Achievable: a few activists are working on it, but design and content input are needed. Realistic: end of the month is an appropriate deadline, but the KYC app is an unknown. Timely: improving onboarding is a top priority. Measure of Completion: MVP site is live Suggested Budget: $5000 (125 collective hours)",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "pages": "unclear",
+    "features": "unclear",
+    "content_owner": "unclear",
+    "visual_style": "missing",
+    "design_reference": "confirmed",
+    "platform": "confirmed",
+    "hosting": "missing",
+    "integrations": "unclear",
+    "deadline": "unclear",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "confirmed"
+  },
+  "questionAsked": "Somebody tell me a story about the calendar? What does the world look like when it's working? Bonus points for telling the side of the story where material gets added to the calendar as well as when the calendar is read.",
+  "reply": "In the RAM meeting I got access to a 'main' (for lack of a better word) calendar, so I'll integrate it into the Calendar page. We also discussed getting the About section fleshed out. For nav purposes we may not want it go too deep, so we might make each sub-page a sort of SPA that contains all the content in sections.",
+  "expectedPromotedSlots": ["pages", "integrations"],
+  "expectedConflictSlots": []
+}

@@ -15,11 +15,11 @@ BriefReady targets **silent assumptions** in informal client requests by separat
 |---|---|---|---|
 | **Human–human agreement (P2.2)** | Baseline for tool κ | **`298 / 399` (`74.69%`), Cohen's `κ = 0.6180`** | `30` corpus requests (`teja` vs `janardhan`); `94/101` disagreements are adjacent `unclear` boundary calls, `1/399` crossed `confirmed↔missing`. |
 | **Unsupported Confirmed rate (rules-only CI)** | `0%` | **`0%` (`0` unsupported)** | `npm run eval` in `rules_only` mode on `20` `data/eval/gold/` cases (`0` crashes). |
-| **Full-mode LLM eval (`unsupportedConfirmedRate`, `missingRecall`, `κ`)** | `0%` / `>= 85%` / close to human `κ` | `[PENDING FULL-MODE EVAL]` | Run `npm run eval` with `GROQ_API_KEY` set against `data/eval/gold/` (`20` cases). |
+| **Full-mode LLM eval (`unsupportedConfirmedRate`, `missingRecall`, `κ`)** | `0%` / `>= 85%` / close to human `κ` | `[AWAITING INPUT: full-mode npm run eval output (blocked on src/server/llm/client.ts)]` | Run `npm run eval` with `GROQ_API_KEY` set against `data/eval/gold/` (`20` cases). |
 | **Automated test suite** | Passing CI | **`35` Vitest files (`129` tests) + `2` Playwright E2E** | `npm run check` & `npm run e2e` on `main`. |
-| **Usability: paste → copy time (P4.1)** | `< 2 min` | `[PENDING 5 REAL SESSIONS]` | See [docs/user-testing/README.md](../user-testing/README.md). |
-| **Usability: question "would send" rate (P4.1)** | `>= 70%` | `[PENDING 5 REAL SESSIONS]` | See [docs/user-testing/README.md](../user-testing/README.md). |
-| **Primary research (P2.4)** | `8–10` interviews, `30+` survey | `[PENDING REAL RESPONSES]` | See [p2-survey-and-interview-guide.md](../research/p2-survey-and-interview-guide.md). |
+| **Usability: paste → copy time (P4.1)** | `< 2 min` | `[AWAITING INPUT: docs/user-testing/README.md#L19-L24 median paste->copy time]` | See [docs/user-testing/README.md](../user-testing/README.md). |
+| **Usability: question "would send" rate (P4.1)** | `>= 70%` | `[AWAITING INPUT: docs/user-testing/README.md#L19-L24 overall % would send]` | See [docs/user-testing/README.md](../user-testing/README.md). |
+| **Primary research (P2.4)** | `8–10` interviews, `30+` survey | `[AWAITING INPUT: docs/research/p2.4-survey-responses.csv (30+ rows) & p2.4-interviews.md (I1-I10)]` | See [p2-survey-and-interview-guide.md](../research/p2-survey-and-interview-guide.md). |
 
 ## 3. Architecture, Privacy & AI Disclosure
 - **Runtime model:** Groq-hosted LLM (`structured json_schema` output) for slot extraction, Divergence Probe (`Reader A` vs `Reader B`), and reply claim extraction.
@@ -27,6 +27,6 @@ BriefReady targets **silent assumptions** in informal client requests by separat
 - **Libraries & AI coding disclosure:** Next.js, React, TypeScript, Tailwind CSS, TipTap (ProseMirror provenance), Zod, `chrono-node`, `groq-sdk`, Vitest, Playwright; AI coding assistance (Google Antigravity / Claude) disclosed in [README.md](../../README.md).
 
 ## 4. Known Limitations & Roadmap
-- **Pending live measurements:** Full-mode `npm run eval` metrics, `5` live usability sessions (`P4.1`), and `P2.4` primary survey/interview totals must be filled in before final Round submission.
+- **Awaiting live measurements:** Full-mode `npm run eval` metrics, `5` live usability sessions (`P4.1`), and `P2.4` primary survey/interview totals must be filled in before final Round submission.
 - **Boundary ambiguity (`κ = 0.6180`):** Nearly all human disagreements (`94/101`) sit on `confirmed↔unclear` or `missing↔unclear` boundaries, motivating cautious fallback toward `unclear`.
 - **Stretch goals (post-MVP):** Richer offline analysis beyond minimal `rules_only` fallback, mixed-language requests (Hindi/Kannada-English), and PDF export.

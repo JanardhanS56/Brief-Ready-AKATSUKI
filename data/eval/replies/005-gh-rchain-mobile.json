@@ -1,0 +1,28 @@
+{
+  "id": "005",
+  "slug": "gh-rchain-mobile",
+  "projectType": "mobile_app",
+  "category": "conflicting",
+  "text": "### Benefit to RChain Exploring bounties and staying up to date with them becomes way easier and accessible. ### Budget and Objective _Estimated Budget of Task:_ **$[1400]** _Estimated Timeline Required to Complete the Task:_ **[10th of October 2018]** _How will we measure completion?_ **[App available for download in the Apple App store and Google Play store]** The Github repository: [URL]",
+  "labels": {
+    "deliverable": "confirmed",
+    "platforms": "confirmed",
+    "purpose": "confirmed",
+    "screens": "missing",
+    "features": "unclear",
+    "backend_api": "missing",
+    "content_owner": "missing",
+    "visual_style": "missing",
+    "design_reference": "confirmed",
+    "integrations": "missing",
+    "store_release": "confirmed",
+    "deadline": "confirmed",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "confirmed"
+  },
+  "questionAsked": "Can this be done as a mobile-happy web site, please?",
+  "reply": "[NAME] Yep, sure can! I think the first step would be to build a general API for interacting with the bounties database as mentioned in #789.",
+  "expectedPromotedSlots": ["backend_api"],
+  "expectedConflictSlots": ["deliverable", "platforms", "store_release"]
+}

@@ -1,0 +1,2 @@
+respondent_id,role,vague_frequency_1_to_5,missing_details,clarification_time,unpaid_extra_work,mc_question_likelihood,worst_assumption_note
+# [AWAITING INPUT] Paste anonymized real Google Form CSV rows matching Q1-Q7 from docs/research/p2-survey-and-interview-guide.md (target: 30+ rows; no email/name/URL columns)

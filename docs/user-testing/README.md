@@ -16,9 +16,9 @@
 
 | Participant | Request used | Paste → Copy time | Would send | Would edit | Would delete | Total Qs | % Would send | Verbatim note |
 |---|---|---|---|---|---|---|---|---|
-| P1 | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| P2 | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| P3 | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| P4 | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| P5 | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| **Aggregate** | — | **Median:** `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | **Overall:** `[PENDING]` | — |
+| P1 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` |
+| P2 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` |
+| P3 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` |
+| P4 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` |
+| P5 | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` |
+| **Aggregate** | — | **Median:** `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | `[AWAITING INPUT]` | **Overall:** `[AWAITING INPUT]` | — |
