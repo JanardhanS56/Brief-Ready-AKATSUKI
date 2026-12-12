@@ -40,6 +40,12 @@ Entry template:
 
 ## 2026-12-11 19:47 | teja/docs-p2-kappa
 - Done: Computed P2.2 human–human Cohen's κ across all 30 paired requests (`399` slot pairs) between `data/annotations/teja/` and `data/annotations/janardhan/` using `cohensKappa` (`eval/metrics.ts`): `298/399` (`74.69%` agreement), `κ = 0.6180` (with only `1` `confirmed↔missing` disagreement); recorded full breakdown in `docs/research/README.md` and updated `docs/handoff/teja.md`.
-- Commits: see branch `teja/docs-p2-kappa`
+- Commits: `fba6bfc` [minor] record P2.2 human-human Cohen's kappa (0.6180)
 - Next: P2.4 real survey/interviews (once teja collects responses), P3.1 reply test cases, P4.1 usability sessions, P4.2 README/demo/report.
 - Blocked on: Real interview/survey responses from teja (P2.4); full-mode `npm run eval` numbers from `sameer` (P4.1).
+
+## 2026-12-12 08:53 | teja/docs-full-eval
+- Done: Attempted full-mode `eval/run.ts` against `data/eval/gold/` to resolve `[PENDING FULL-MODE EVAL]`; diagnosed Groq `400 json_validate_failed` (`DEFAULT_MAX_TOKENS = 1024` truncating `openai/gpt-oss-120b` in `runProbe`) and `404 model_not_found` on default `llama-3.3-70b-versatile`; filed `major` bug report in `docs/handoff/teja.md` for `sameer` (`src/server/llm/client.ts`).
+- Commits: see branch `teja/docs-full-eval`
+- Next: Once `sameer` fixes `maxTokens`/model in `src/server/llm/client.ts`, re-run full-mode `npm run eval` and fill `[PENDING]` placeholders in `docs/report/README.md`, `docs/user-testing/README.md`, and `docs/demo/README.md` as real P2.4/P4.1 data arrives.
+- Blocked on: `sameer` fix in `src/server/llm/client.ts` for `[PENDING FULL-MODE EVAL]`; real human P2.4 & P4.1 data from teja for remaining `[PENDING]` fields.
