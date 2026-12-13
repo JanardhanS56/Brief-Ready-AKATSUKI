@@ -48,4 +48,39 @@ describe("rate-limit", () => {
 
     expect(getClientIp(new Request("http://localhost/api/analyze"))).toBe("unknown");
   });
+
+  it("isolates rate limit budgets across route namespaces", () => {
+    const t0 = 2_000_000;
+    expect(
+      checkRateLimit("1.2.3.4", { namespace: "analyze", limit: 1, windowMs: 10_000, now: t0 })
+        .allowed,
+    ).toBe(true);
+    expect(
+      checkRateLimit("1.2.3.4", { namespace: "analyze", limit: 1, windowMs: 10_000, now: t0 + 100 })
+        .allowed,
+    ).toBe(false);
+    expect(
+      checkRateLimit("1.2.3.4", {
+        namespace: "reconcile",
+        limit: 1,
+        windowMs: 10_000,
+        now: t0 + 100,
+      }).allowed,
+    ).toBe(true);
+  });
+
+  it("prefers x-real-ip and rightmost non-private x-forwarded-for against spoofed leading IPs", () => {
+    const reqWithRealIp = new Request("http://localhost/api/analyze", {
+      headers: {
+        "x-forwarded-for": "9.9.9.9, 203.0.113.10",
+        "x-real-ip": "198.51.100.7",
+      },
+    });
+    expect(getClientIp(reqWithRealIp)).toBe("198.51.100.7");
+
+    const reqSpoofedLeading = new Request("http://localhost/api/analyze", {
+      headers: { "x-forwarded-for": "9.9.9.9, 203.0.113.10, 10.0.0.2" },
+    });
+    expect(getClientIp(reqSpoofedLeading)).toBe("203.0.113.10");
+  });
 });

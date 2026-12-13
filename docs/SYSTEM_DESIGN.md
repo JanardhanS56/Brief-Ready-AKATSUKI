@@ -14,7 +14,7 @@ Error body: `{ "error": string }`. Never echo request text in errors.
 
 ## Limits and failure
 - Input cap: 4000 characters (`MAX_INPUT_CHARS`).
-- Rate limit per IP. In-memory on serverless is per instance, so best effort only.
+- Rate limit per IP, namespaced per route (`analyze`, `reconcile`), preferring `x-real-ip` and rightmost non-private `x-forwarded-for`. In-memory on serverless is per instance (best effort; swap for an external store such as Upstash Redis if strict cross-instance enforcement is needed).
 - LLM: timeout, bounded retry on 400/429, then rules_only.
 - Extraction and probe run in parallel via `Promise.allSettled` (`runExtractAndProbe`): a `runProbe` failure keeps `extractClaims` output as `unclear`, while an `extractClaims` failure falls back to `rules_only`.
 - Groq structured outputs do not stream, so show stage or loading state (docs/DECISIONS.md D-4).

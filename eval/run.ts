@@ -7,7 +7,7 @@ import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
 import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
 import { segment } from "@/server/pipeline/segmenter";
 import { getLexicon, getSchema } from "@/shared/data";
-import { type CaseEvalResult, computeEvalSummary, GoldCase } from "./metrics";
+import { type CaseEvalResult, computeEvalSummary, formatSafeEvalError, GoldCase } from "./metrics";
 
 async function main() {
   const dir = "data/eval/gold";
@@ -24,6 +24,11 @@ async function main() {
 
   const lexicon = getLexicon();
   const useLlm = Boolean(process.env.GROQ_API_KEY?.trim());
+  if (!useLlm && existsSync(".env.local")) {
+    console.warn(
+      "eval: GROQ_API_KEY is unset; running in rules_only mode (use `npm run eval:full` to load .env.local).",
+    );
+  }
   const results: CaseEvalResult[] = [];
 
   for (const file of files) {
@@ -57,7 +62,8 @@ async function main() {
       });
 
       results.push({ id: gold.id, text: gold.text, items, labels: gold.labels });
-    } catch {
+    } catch (err) {
+      console.error(`eval case ${gold.id} crashed: ${formatSafeEvalError(err)}`);
       results.push({
         id: gold.id,
         text: gold.text,

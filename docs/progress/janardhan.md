@@ -73,3 +73,9 @@ Entry template:
 - Commits: `463a04d` [major] flag vague settled conflicts and gate promotion with probe/ambiguity checks; `4d8fd30` [major] cover vague settled conflicts, ambiguous phrases, and probe disagreement; `a903ed1` [minor] document reply probe gating and sync progress
 - Next: Open PR for Issue #30 and merge into `main`.
 - Blocked on: None
+
+## 2026-12-13 19:55 | janardhan/fix-eval-ratelimit
+- Done: Fixed Issue #31 across `eval/run.ts`, `eval/metrics.ts`, `package.json`, `src/server/pipeline/rate-limit.ts`, and `/api/analyze` + `/api/reconcile`: added safe crash error logging (`formatSafeEvalError` logging error name/status/code without request text or secrets), added `npm run eval:full` (`--env-file-if-exists=.env.local`) plus a `rules_only` warning when `.env.local` exists locally, namespaced `checkRateLimit` per route (`analyze`, `reconcile`), and hardened `getClientIp()` to prefer `x-real-ip` and the rightmost non-private `x-forwarded-for` IP; added 3 unit tests in `eval/metrics.test.ts` and `src/server/pipeline/rate-limit.test.ts`, and updated `docs/EVALUATION.md`, `docs/SYSTEM_DESIGN.md`, `docs/handoff/janardhan.md`, and `PROGRESS.md`.
+- Commits: fix(eval), fix(rate-limit), test(reliability), docs(reliability) on `janardhan/fix-eval-ratelimit`
+- Next: Push `janardhan/fix-eval-ratelimit` and open PR for Issue #31.
+- Blocked on: None

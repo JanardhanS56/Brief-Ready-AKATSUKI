@@ -10,7 +10,7 @@ import { compileQuestions } from "@/server/questions/compiler";
 import { getLexicon, getSchema } from "@/shared/data";
 
 export async function POST(req: Request) {
-  const rate = checkRateLimit(getClientIp(req));
+  const rate = checkRateLimit(getClientIp(req), { namespace: "analyze" });
   if (!rate.allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please wait and try again." },
