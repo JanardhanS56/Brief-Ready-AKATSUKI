@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LedgerItem } from "@/contracts";
-import { cohensKappa, computeEvalSummary, GoldCase } from "./metrics";
+import { cohensKappa, computeEvalSummary, formatSafeEvalError, GoldCase } from "./metrics";
 
 const item = (
   slot: string,
@@ -98,5 +98,17 @@ describe("computeEvalSummary", () => {
         labels: { deliverable: "confirmed", budget: "missing" },
       }),
     ).not.toThrow();
+  });
+
+  it("formats error name/status/code safely without leaking message text or secrets", () => {
+    const apiErr = Object.assign(new Error("SECRET_CLIENT_TEXT gsk_1234567890abcdef"), {
+      status: 400,
+      code: "json_validate_failed",
+    });
+    apiErr.name = "BadRequestError";
+    const formatted = formatSafeEvalError(apiErr);
+    expect(formatted).toBe("BadRequestError status=400 code=json_validate_failed");
+    expect(formatted).not.toContain("SECRET_CLIENT_TEXT");
+    expect(formatted).not.toContain("gsk_");
   });
 });
