@@ -1,4 +1,18 @@
-import type { AnalyzeResponse, Evidence, PiiMap } from "@/contracts";
+import type {
+  AnalyzeResponse,
+  Evidence,
+  LedgerItem,
+  PiiMap,
+  Question,
+  ReconcileResponse,
+} from "@/contracts";
+
+export type MaskOptions = {
+  /** Optional prefix for generated tokens, e.g. `"REPLY"` -> `[REPLY_EMAIL_1]`. */
+  prefix?: string;
+  /** Existing PII map whose tokens and counters should never be reused. */
+  existingMap?: PiiMap;
+};
 
 type CandidateSpan = {
   kind: "EMAIL" | "URL" | "PHONE" | "NAME";
@@ -15,6 +29,9 @@ type TokenSpan = {
 };
 
 const spanRegistry = new WeakMap<PiiMap, TokenSpan[]>();
+const entrySpanRegistry = new WeakMap<PiiMap[number], { tokens: string[]; spans: TokenSpan[] }>();
+
+const TOKEN_PARTS_RE = /^\[(?:([A-Z0-9_]+)_)?(EMAIL|URL|PHONE|NAME)_(\d+)\]$/;
 
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>()"']+/gi;
@@ -128,21 +145,66 @@ function collectCandidates(text: string): CandidateSpan[] {
   return spans.sort((a, b) => a.start - b.start || a.end - b.end);
 }
 
+function normalizePrefix(prefix?: string): string {
+  if (!prefix) return "";
+  const cleaned = prefix
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  return cleaned ? `${cleaned}_` : "";
+}
+
+function registerSpans(map: PiiMap, spans: TokenSpan[]): void {
+  spanRegistry.set(map, spans);
+  if (map.length > 0) {
+    entrySpanRegistry.set(map[0], { tokens: map.map((e) => e.token), spans });
+  }
+}
+
+function getSpans(map: PiiMap): TokenSpan[] | undefined {
+  const direct = spanRegistry.get(map);
+  if (direct) return direct;
+  if (map.length === 0) return [];
+  const byFirst = entrySpanRegistry.get(map[0]);
+  if (
+    byFirst &&
+    byFirst.tokens.length === map.length &&
+    byFirst.tokens.every((token, index) => map[index]?.token === token)
+  ) {
+    return byFirst.spans;
+  }
+  return undefined;
+}
+
 /** Runs in the browser before anything is sent. Masks emails, URLs, phones, and heuristic names (D-7). */
-export function maskPII(text: string): { masked: string; map: PiiMap } {
+export function maskPII(text: string, options: MaskOptions = {}): { masked: string; map: PiiMap } {
   const candidates = collectCandidates(text);
   const map: PiiMap = [];
   if (candidates.length === 0) {
-    spanRegistry.set(map, []);
+    registerSpans(map, []);
     return { masked: text, map };
   }
 
+  const tokenPrefix = normalizePrefix(options.prefix);
+  const usedTokens = new Set((options.existingMap ?? []).map((entry) => entry.token));
   const counters: Record<CandidateSpan["kind"], number> = {
     EMAIL: 0,
     URL: 0,
     PHONE: 0,
     NAME: 0,
   };
+  for (const entry of options.existingMap ?? []) {
+    const match = TOKEN_PARTS_RE.exec(entry.token);
+    if (!match) continue;
+    const entryPrefix = match[1] ? `${match[1]}_` : "";
+    const kind = match[2] as CandidateSpan["kind"];
+    const num = Number(match[3]);
+    if (entryPrefix === tokenPrefix && Number.isFinite(num) && num > counters[kind]) {
+      counters[kind] = num;
+    }
+  }
+
   const tokenByKey = new Map<string, string>();
   const tokenSpans: TokenSpan[] = [];
 
@@ -153,8 +215,11 @@ export function maskPII(text: string): { masked: string; map: PiiMap } {
     const key = `${span.kind}:${span.original}`;
     let token = tokenByKey.get(key);
     if (!token) {
-      counters[span.kind] += 1;
-      token = `[${span.kind}_${counters[span.kind]}]`;
+      do {
+        counters[span.kind] += 1;
+        token = `[${tokenPrefix}${span.kind}_${counters[span.kind]}]`;
+      } while (usedTokens.has(token));
+      usedTokens.add(token);
       tokenByKey.set(key, token);
       map.push({ token, original: span.original });
     }
@@ -173,18 +238,26 @@ export function maskPII(text: string): { masked: string; map: PiiMap } {
   }
 
   masked += text.slice(cursor);
-  spanRegistry.set(map, tokenSpans);
+  registerSpans(map, tokenSpans);
   return { masked, map };
 }
 
-function replaceTokens(value: string, map: PiiMap): string {
-  let out = value;
-  for (const entry of map) {
-    if (out.includes(entry.token)) {
-      out = out.split(entry.token).join(entry.original);
+function replaceTokensOrdered(value: string, maps: PiiMap[]): string {
+  const lookup = new Map<string, string>();
+  for (const map of maps) {
+    for (const entry of map) {
+      if (!lookup.has(entry.token)) {
+        lookup.set(entry.token, entry.original);
+      }
     }
   }
-  return out;
+  if (lookup.size === 0) return value;
+
+  const escaped = [...lookup.keys()]
+    .sort((a, b) => b.length - a.length)
+    .map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = new RegExp(escaped.join("|"), "g");
+  return value.replace(pattern, (match) => lookup.get(match) ?? match);
 }
 
 function mapOffset(pos: number, isEnd: boolean, spans: TokenSpan[] | undefined): number {
@@ -204,12 +277,13 @@ function mapOffset(pos: number, isEnd: boolean, spans: TokenSpan[] | undefined):
 
 function unmaskEvidence(
   evidence: Evidence | null,
-  map: PiiMap,
+  maps: PiiMap[],
   spans: TokenSpan[] | undefined,
+  shiftSource: Evidence["source"] | null = "request",
 ): Evidence | null {
   if (!evidence) return null;
-  const quote = replaceTokens(evidence.quote, map);
-  if (evidence.source !== "request") return { ...evidence, quote };
+  const quote = replaceTokensOrdered(evidence.quote, maps);
+  if (shiftSource === null || evidence.source !== shiftSource) return { ...evidence, quote };
   return {
     ...evidence,
     quote,
@@ -218,40 +292,89 @@ function unmaskEvidence(
   };
 }
 
+function unmaskReadings(readings: LedgerItem["readings"], maps: PiiMap[]): LedgerItem["readings"] {
+  if (!readings) return null;
+  return {
+    A: readings.A === null ? null : replaceTokensOrdered(readings.A, maps),
+    B: readings.B === null ? null : replaceTokensOrdered(readings.B, maps),
+  };
+}
+
+function unmaskQuestions(questions: Question[], maps: PiiMap[]): Question[] {
+  return questions.map((q) => ({
+    ...q,
+    text: {
+      friendly: replaceTokensOrdered(q.text.friendly, maps),
+      formal: replaceTokensOrdered(q.text.formal, maps),
+    },
+    options: q.options.map((opt) => replaceTokensOrdered(opt, maps)),
+  }));
+}
+
 /** Restore originals and shift evidence/vagueHit offsets back to the unmasked text. */
 export function unmaskResponse(response: AnalyzeResponse, map: PiiMap): AnalyzeResponse {
   if (map.length === 0) return response;
-  const spans = spanRegistry.get(map);
+  const spans = getSpans(map);
+  const maps = [map];
 
   return {
     ...response,
     items: response.items.map((item) => ({
       ...item,
-      value: item.value === null ? null : replaceTokens(item.value, map),
-      evidence: unmaskEvidence(item.evidence, map, spans),
-      readings: item.readings
-        ? {
-            A: item.readings.A === null ? null : replaceTokens(item.readings.A, map),
-            B: item.readings.B === null ? null : replaceTokens(item.readings.B, map),
-          }
-        : null,
+      value: item.value === null ? null : replaceTokensOrdered(item.value, maps),
+      evidence: unmaskEvidence(item.evidence, maps, spans),
+      readings: unmaskReadings(item.readings, maps),
     })),
     vagueHits: response.vagueHits.map((hit) => ({
       ...hit,
       start: mapOffset(hit.start, false, spans),
       end: mapOffset(hit.end, true, spans),
     })),
-    questions: response.questions.map((q) => ({
-      ...q,
-      text: {
-        friendly: replaceTokens(q.text.friendly, map),
-        formal: replaceTokens(q.text.formal, map),
-      },
-      options: q.options.map((opt) => replaceTokens(opt, map)),
-    })),
+    questions: unmaskQuestions(response.questions, maps),
     rejected: response.rejected.map((r) => ({
       ...r,
-      quote: replaceTokens(r.quote, map),
+      quote: replaceTokensOrdered(r.quote, maps),
     })),
+  };
+}
+
+/**
+ * Restores PII tokens and reply evidence offsets on a `ReconcileResponse`.
+ * Unmasks reply-sourced fields with `replyMap` before `requestMap` so any
+ * overlapping token names resolve to the reply's PII rather than the request's.
+ */
+export function unmaskReconcileResponse(
+  response: ReconcileResponse,
+  requestMap: PiiMap,
+  replyMap: PiiMap,
+): ReconcileResponse {
+  if (requestMap.length === 0 && replyMap.length === 0) return response;
+  const replySpans = getSpans(replyMap);
+  const replyFirst = [replyMap, requestMap];
+  const requestFirst = [requestMap, replyMap];
+
+  return {
+    items: response.items.map((item) => {
+      const fromReply = item.confirmedBy === "reply" || item.evidence?.source === "reply";
+      const orderedMaps = fromReply ? replyFirst : requestFirst;
+      return {
+        ...item,
+        value: item.value === null ? null : replaceTokensOrdered(item.value, orderedMaps),
+        evidence: unmaskEvidence(
+          item.evidence,
+          item.evidence?.source === "reply" ? replyFirst : requestFirst,
+          item.evidence?.source === "reply" ? replySpans : undefined,
+          "reply",
+        ),
+        readings: unmaskReadings(item.readings, orderedMaps),
+      };
+    }),
+    conflicts: response.conflicts.map((conflict) => ({
+      ...conflict,
+      existing: replaceTokensOrdered(conflict.existing, requestFirst),
+      incoming: replaceTokensOrdered(conflict.incoming, replyFirst),
+      evidence: unmaskEvidence(conflict.evidence, replyFirst, replySpans, "reply")!,
+    })),
+    questions: unmaskQuestions(response.questions, replyFirst),
   };
 }

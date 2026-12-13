@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { AnalyzeResponse } from "@/contracts";
+import type { AnalyzeResponse, ReconcileResponse } from "@/contracts";
 import { findVagueTerms } from "@/server/pipeline/rules";
 import { verifyQuote } from "@/server/pipeline/verifier";
 import { getLexicon } from "@/shared/data";
-import { maskPII, unmaskResponse } from "./mask";
+import { maskPII, unmaskReconcileResponse, unmaskResponse } from "./mask";
 
 describe("maskPII", () => {
   it("masks emails, URLs, phones, and heuristic names in greetings and sign-offs", () => {
@@ -41,6 +41,26 @@ describe("maskPII", () => {
 
     expect(masked).toBe(raw);
     expect(map).toEqual([]);
+  });
+
+  it("supports token prefixes and existingMap counter offsets to avoid collisions", () => {
+    const req = maskPII("Hi Alice, email alice@a.com.");
+    const prefixed = maskPII("Hi Bob, email bob@b.com.", {
+      prefix: "REPLY",
+      existingMap: req.map,
+    });
+    expect(prefixed.masked).toBe("Hi [REPLY_NAME_1], email [REPLY_EMAIL_1].");
+    expect(prefixed.map).toEqual([
+      { token: "[REPLY_NAME_1]", original: "Bob" },
+      { token: "[REPLY_EMAIL_1]", original: "bob@b.com" },
+    ]);
+
+    const offsetOnly = maskPII("Hi Bob, email bob@b.com.", { existingMap: req.map });
+    expect(offsetOnly.masked).toBe("Hi [NAME_2], email [EMAIL_2].");
+    expect(offsetOnly.map).toEqual([
+      { token: "[NAME_2]", original: "Bob" },
+      { token: "[EMAIL_2]", original: "bob@b.com" },
+    ]);
   });
 });
 
@@ -129,5 +149,110 @@ describe("unmaskResponse", () => {
     expect(unmasked.questions[0].text.friendly).toBe("Can Priya share https://bakery.com?");
     expect(unmasked.questions[0].options).toEqual(["use priya@bakery.com", "use Ravi"]);
     expect(unmasked.rejected[0].quote).toBe("quote from Ravi");
+  });
+
+  it("restores offsets accurately even when map is shallow-copied", () => {
+    const raw = "Email priya@bakery.com for a modern website.";
+    const { masked, map } = maskPII(raw);
+    const websiteEv = verifyQuote(masked, { quote: "website", start: 0, end: 0 }, "request")!;
+
+    const unmasked = unmaskResponse(
+      {
+        mode: "full",
+        projectType: "website",
+        items: [
+          {
+            slot: "deliverable",
+            label: "Deliverable type",
+            status: "confirmed",
+            confirmedBy: "request",
+            value: "website",
+            evidence: websiteEv,
+            readings: null,
+            spread: 0,
+          },
+        ],
+        vagueHits: [],
+        questions: [],
+        rejected: [],
+      },
+      [...map],
+    );
+
+    const ev = unmasked.items[0].evidence!;
+    expect(raw.slice(ev.start, ev.end)).toBe("website");
+  });
+});
+
+describe("unmaskReconcileResponse", () => {
+  it("unmasks reply fields with replyMap before requestMap even if tokens collide", () => {
+    const req = maskPII("Contact alice@a.com for the website.");
+    const replyRaw = "Send assets to bob@b.com instead.";
+    const reply = maskPII(replyRaw);
+
+    const reconciled: ReconcileResponse = {
+      items: [
+        {
+          slot: "content_owner",
+          label: "Content owner",
+          status: "confirmed",
+          confirmedBy: "request",
+          value: "[EMAIL_1]",
+          evidence: { quote: "[EMAIL_1]", start: 8, end: 17, source: "request" },
+          readings: null,
+          spread: 0,
+        },
+        {
+          slot: "design_reference",
+          label: "Design reference",
+          status: "confirmed",
+          confirmedBy: "reply",
+          value: "assets via [EMAIL_1]",
+          evidence: {
+            quote: "[EMAIL_1]",
+            start: reply.masked.indexOf("[EMAIL_1]"),
+            end: reply.masked.indexOf("[EMAIL_1]") + "[EMAIL_1]".length,
+            source: "reply",
+          },
+          readings: null,
+          spread: 0,
+        },
+      ],
+      conflicts: [
+        {
+          slot: "content_owner",
+          existing: "[EMAIL_1]",
+          incoming: "[EMAIL_1]",
+          evidence: {
+            quote: "[EMAIL_1]",
+            start: reply.masked.indexOf("[EMAIL_1]"),
+            end: reply.masked.indexOf("[EMAIL_1]") + "[EMAIL_1]".length,
+            source: "reply",
+          },
+        },
+      ],
+      questions: [],
+    };
+
+    const unmasked = unmaskReconcileResponse(reconciled, req.map, [...reply.map]);
+    expect(unmasked.items[0].value).toBe("alice@a.com");
+    expect(unmasked.items[1].value).toBe("assets via bob@b.com");
+    expect(unmasked.items[1].evidence).toEqual({
+      quote: "bob@b.com",
+      start: replyRaw.indexOf("bob@b.com"),
+      end: replyRaw.indexOf("bob@b.com") + "bob@b.com".length,
+      source: "reply",
+    });
+    expect(unmasked.conflicts[0]).toEqual({
+      slot: "content_owner",
+      existing: "alice@a.com",
+      incoming: "bob@b.com",
+      evidence: {
+        quote: "bob@b.com",
+        start: replyRaw.indexOf("bob@b.com"),
+        end: replyRaw.indexOf("bob@b.com") + "bob@b.com".length,
+        source: "reply",
+      },
+    });
   });
 });
