@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an improvement, new decision schema, or workflow enhancement
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What gap or friction does this address for freelancers, small teams, or clients?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected behavior and how it preserves BriefReady's grounding invariants.
+    validations:
+      required: true
