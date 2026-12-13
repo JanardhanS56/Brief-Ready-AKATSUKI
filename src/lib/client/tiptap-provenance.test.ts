@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fixture from "@/contracts/fixtures/bakery.json";
 import type { LedgerItem } from "@/contracts";
 import { TBC } from "@/shared/composer";
-import { buildBriefDocument } from "./tiptap-provenance";
+import { briefDocToMarkdown, buildBriefDocument } from "./tiptap-provenance";
 
 describe("buildBriefDocument", () => {
   it("builds TipTap JSONContent from composeBrief with provenance marks", () => {
@@ -82,5 +82,19 @@ describe("buildBriefDocument", () => {
         },
       ],
     });
+  });
+
+  it("serializes edited TipTap JSONContent back to Markdown", () => {
+    const doc = buildBriefDocument(fixture.response.items as LedgerItem[]);
+    // Simulate user editing the deliverable paragraph directly in TipTap
+    const firstPara = doc.content?.[1];
+    if (firstPara?.content?.[1]) {
+      firstPara.content[1].text = "custom bakery website";
+    }
+    const md = briefDocToMarkdown(doc);
+    expect(md).toContain("## Project Brief");
+    expect(md).toContain("- **Deliverable type:** custom bakery website");
+    expect(md).toContain("## Delivery Checklist");
+    expect(md).toContain("- [ ] Deliver website");
   });
 });

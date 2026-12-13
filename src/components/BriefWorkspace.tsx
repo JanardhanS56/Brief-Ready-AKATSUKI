@@ -8,6 +8,7 @@ import {
   clearDraft,
   loadDraft,
   readDraftOptIn,
+  restoreDraftPiiMap,
   saveDraft,
   writeDraftOptIn,
 } from "@/lib/client/draft-storage";
@@ -63,6 +64,7 @@ export function BriefWorkspace({
         setProjectType(saved.projectType);
         setAnalyzedText(saved.analyzedText);
         setAnalysis(saved.analysis);
+        setRequestPiiMap(restoreDraftPiiMap(saved.analyzedText));
         setLedgerHistory(saved.ledgerHistory);
         setDismissedQuestionIds(saved.dismissedQuestionIds);
       }
@@ -112,6 +114,7 @@ export function BriefWorkspace({
     setProjectType("");
     setAnalyzedText("");
     setAnalysis(null);
+    setRequestPiiMap([]);
     setLedgerHistory({});
     setDismissedQuestionIds([]);
     setError(null);
@@ -169,11 +172,15 @@ export function BriefWorkspace({
 
     try {
       const prevItems = analysis.items;
+      const effectiveRequestPiiMap =
+        requestPiiMap.length > 0 || !analyzedText
+          ? requestPiiMap
+          : restoreDraftPiiMap(analyzedText);
       const { response } = await reconcileRequest(
         replyText,
         analysis.projectType,
         prevItems,
-        requestPiiMap,
+        effectiveRequestPiiMap,
       );
       const changed = response.items.filter((item, idx) => {
         const before = prevItems[idx];

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { GroqLLMClient, toGroqStrictSchema } from "./client";
+import { DEFAULT_GROQ_MODEL, GROQ_MODEL, GroqLLMClient, toGroqStrictSchema } from "./client";
 
 describe("toGroqStrictSchema", () => {
   it("strips unsupported JSON Schema keywords while preserving structure", () => {
@@ -18,6 +18,13 @@ describe("toGroqStrictSchema", () => {
 });
 
 describe("GroqLLMClient", () => {
+  it("uses openai/gpt-oss-120b as the default fallback model", () => {
+    expect(DEFAULT_GROQ_MODEL).toBe("openai/gpt-oss-120b");
+    if (!process.env.GROQ_MODEL) {
+      expect(GROQ_MODEL).toBe("openai/gpt-oss-120b");
+    }
+  });
+
   it("throws if GROQ_API_KEY is missing", () => {
     const prev = process.env.GROQ_API_KEY;
     delete process.env.GROQ_API_KEY;

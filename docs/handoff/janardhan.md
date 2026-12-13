@@ -2,7 +2,7 @@
 Describes the current state. Rewrite as things change. Only janardhan writes here.
 
 ## Working now
-Janardhan backend, reliability, P2.4 Vercel deployment (`https://brief-ready-akatsuki.vercel.app/`), P2.2 second-annotator labels (`30` files in `data/annotations/janardhan/`), and `Promise.allSettled` probe-failure resilience in `/api/analyze` and `eval/run.ts` (Issue #27) are complete. Remaining janardhan item: verify full-mode `npm run eval` once `sameer` updates the fallback `GROQ_MODEL` in `src/server/llm/client.ts` and completes P4.1 prompt evaluation.
+Janardhan lead-takeover fixes on `integration/lead-takeover-fixes` are complete: updated fallback `GROQ_MODEL` to `"openai/gpt-oss-120b"` in `src/server/llm/client.ts` (Issue #27), wired `maskPII(..., { prefix: "REPLY", existingMap })` + `unmaskReconcileResponse` in `src/lib/client/api.ts` (Issue #28), synced `Copy brief (Markdown)` with manual TipTap edits (`briefDocToMarkdown`), restored `requestPiiMap` on opt-in draft reload (`restoreDraftPiiMap`), and wired all 7 P3.1 reply fixtures (`data/eval/replies/001..007.json`) into `src/server/pipeline/reconcile.test.ts`. Remaining: diagnose `npm run eval:full` crashes (`eval case 001 crashed: Error status=400`, `eval case 002 crashed: Error` against `.env.local` `openai/gpt-oss-120b`) and record measured full-mode eval metrics.
 
 ## Ready for others (function, file, how to call)
 - `reconcile(reply, items, claims, probe?)` in `src/server/pipeline/reconcile.ts` — verifies claims against `reply` (`source="reply"`), flags conflicts on `confirmed`/`user_set` items even when the reply quote is vague, checks non-lexicon ambiguous phrases and optional `runProbe` readings before promoting `missing`/`unclear` items to `confirmed`, and never overwrites `user_set`.
@@ -23,7 +23,7 @@ Janardhan backend, reliability, P2.4 Vercel deployment (`https://brief-ready-aka
 | Date | For | Request | Status |
 |---|---|---|---|
 | 2026-12-10 | sameer | Implement `computeSpread` per D-2 (`labelSlots` already calls it and enforces the 0.25 `unclear` floor and `1` `missing` default). | Done (`014b4cf`) |
-| 2026-12-13 | sameer | Update fallback `GROQ_MODEL` in `src/server/llm/client.ts` from `"llama-3.3-70b-versatile"` (returns `404 model_not_found` when `GROQ_MODEL` env var is unset) to an enabled model such as `"openai/gpt-oss-120b"` (Issue #27; `maxTokens: 4096` already merged in `5fd0f2a`). | Open |
+| 2026-12-13 | sameer | Update fallback `GROQ_MODEL` in `src/server/llm/client.ts` from `"llama-3.3-70b-versatile"` (returns `404 model_not_found` when `GROQ_MODEL` env var is unset) to an enabled model such as `"openai/gpt-oss-120b"` (Issue #27; `maxTokens: 4096` already merged in `5fd0f2a`). | Done (`9097f25`, lead takeover) |
 
 ## Replies to requests addressed to me
 - `teja` (`2026-12-11`): `PROGRESS.md` has been regenerated via `npm run progress`, `HANDOFF.md` updated, and all `30` P2.2 second-annotator files are committed in `data/annotations/janardhan/` (ready for `teja` to compute human–human `kappa` once merged).

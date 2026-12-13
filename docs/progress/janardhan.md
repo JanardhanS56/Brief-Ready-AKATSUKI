@@ -79,3 +79,9 @@ Entry template:
 - Commits: fix(eval), fix(rate-limit), test(reliability), docs(reliability) on `janardhan/fix-eval-ratelimit`
 - Next: Push `janardhan/fix-eval-ratelimit` and open PR for Issue #31.
 - Blocked on: None
+
+## 2026-12-13 20:26 | integration/lead-takeover-fixes
+- Done: Lead takeover fixes committed one-per-fix: updated fallback `GROQ_MODEL` to `"openai/gpt-oss-120b"` (`9097f25`, Issue #27), wired `maskPII(..., { prefix: "REPLY", existingMap })` and `unmaskReconcileResponse` in `src/lib/client/api.ts` (`ff061d4`, Issue #28), added `briefDocToMarkdown` so `Copy brief (Markdown)` exports edited TipTap content (`0d4a833`), restored `requestPiiMap` on opt-in draft reload via `restoreDraftPiiMap` (`e264a8b`), and wired all 7 P3.1 reply fixtures (`data/eval/replies/001..007.json`) into `reconcile.test.ts` (`361f42f`). Attempted `npm run eval:full` with `.env.local` — cancelled after 3m when `eval case 001 crashed: Error status=400` and `eval case 002 crashed: Error` surfaced against `openai/gpt-oss-120b`.
+- Commits: `9097f25` [critical], `ff061d4` [critical], `0d4a833` [minor], `e264a8b` [major], `361f42f` [major]
+- Next: Open PR for `integration/lead-takeover-fixes`, diagnose `eval:full` `400`/timeout on `openai/gpt-oss-120b`, and complete human P2.4/P4.1 data collection.
+- Blocked on: Live `eval:full` blocked by Groq `status=400`/timeout on `001`/`002`; live Chrome QA blocked until `chrome://inspect/#remote-debugging` is enabled.
