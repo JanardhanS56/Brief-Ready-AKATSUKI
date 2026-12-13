@@ -196,4 +196,23 @@ describe("compileQuestions", () => {
     const ownershipQ = questions.find((q) => q.id === "q_ownership");
     expect(ownershipQ?.slots).toEqual(["content_owner", "acceptance"]);
   });
+
+  it("quotes the client's concise unclear phrase in compiled questions when evidence is present", () => {
+    const items: LedgerItem[] = [
+      {
+        slot: "deadline",
+        label: "Deadline",
+        status: "unclear",
+        confirmedBy: null,
+        value: null,
+        evidence: { quote: "quickly", start: 22, end: 29, source: "request" },
+        readings: { A: "within 1 week", B: "within 1 month" },
+        spread: 1,
+      },
+    ];
+
+    const [q] = compileQuestions(items, WEBSITE_SCHEMA);
+    expect(q?.text.friendly).toBe('You mentioned "quickly" — When do you need it?');
+    expect(q?.text.formal).toBe('Regarding "quickly": Specify the target deadline.');
+  });
 });

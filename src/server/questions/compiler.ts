@@ -22,6 +22,18 @@ function resolveOptions(item: LedgerItem, slotDef: SlotDef): string[] {
   return slotDef.options;
 }
 
+function formatQuestionText(primary: Candidate): { friendly: string; formal: string } {
+  const quote = primary.item.evidence?.quote?.replace(/\s+/g, " ").trim();
+  if (primary.item.status === "unclear" && quote && quote.length >= 2 && quote.length <= 40) {
+    const cleanQuote = quote.replace(/"/g, "'");
+    return {
+      friendly: `You mentioned "${cleanQuote}" — ${primary.slotDef.question.friendly}`,
+      formal: `Regarding "${cleanQuote}": ${primary.slotDef.question.formal}`,
+    };
+  }
+  return primary.slotDef.question;
+}
+
 /**
  * Stage 7: Scores Unclear and Missing items, merges by mergeGroup,
  * normalizes priority, and returns the top 5-7 questions.
@@ -64,7 +76,7 @@ export function compileQuestions(items: LedgerItem[], schema: DecisionSchema): Q
     return {
       id: `q_${key}`,
       slots,
-      text: primary.slotDef.question,
+      text: formatQuestionText(primary),
       options: primary.options,
       score,
       mustAsk,
