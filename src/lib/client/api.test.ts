@@ -194,6 +194,8 @@ describe("reconcileRequest", () => {
       sentBody = String(init?.body ?? "");
       const parsed = JSON.parse(sentBody) as { reply: string; items: typeof existingItems };
       const fridayStart = parsed.reply.indexOf("Friday");
+      const replyEmailToken =
+        parsed.reply.match(/\[(?:REPLY_)?EMAIL_\d+\]/)?.[0] ?? "[REPLY_EMAIL_1]";
 
       const serverResponse: ReconcileResponse = {
         items: [
@@ -202,7 +204,7 @@ describe("reconcileRequest", () => {
             ...parsed.items[1],
             status: "confirmed",
             confirmedBy: "reply",
-            value: "Friday via [EMAIL_1]",
+            value: `Friday via ${replyEmailToken}`,
             evidence: {
               quote: "Friday",
               start: fridayStart,
@@ -216,11 +218,11 @@ describe("reconcileRequest", () => {
           {
             slot: "content_owner",
             existing: parsed.items[0].value ?? "",
-            incoming: "[EMAIL_1]",
+            incoming: replyEmailToken,
             evidence: {
-              quote: "[EMAIL_1]",
-              start: parsed.reply.indexOf("[EMAIL_1]"),
-              end: parsed.reply.indexOf("[EMAIL_1]") + "[EMAIL_1]".length,
+              quote: replyEmailToken,
+              start: parsed.reply.indexOf(replyEmailToken),
+              end: parsed.reply.indexOf(replyEmailToken) + replyEmailToken.length,
               source: "reply",
             },
           },
@@ -238,13 +240,14 @@ describe("reconcileRequest", () => {
       reply,
       "website",
       existingItems,
-      [{ token: "[EMAIL_REQ_1]", original: "priya@bakery.com" }],
+      [{ token: "[EMAIL_1]", original: "priya@bakery.com" }],
       { fetchImpl: mockFetch as typeof fetch },
     );
 
     expect(sentBody).not.toContain("assets@bakery.com");
     expect(sentBody).not.toContain("priya@bakery.com");
     expect(sentBody).not.toContain("Sam");
+    expect(sentBody).toContain("[REPLY_EMAIL_1]");
 
     const deadline = response.items[1];
     expect(deadline.confirmedBy).toBe("reply");

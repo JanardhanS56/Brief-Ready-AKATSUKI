@@ -2,7 +2,6 @@ import {
   AnalyzeRequest,
   AnalyzeResponse,
   ApiError,
-  type Conflict,
   type LedgerItem,
   MAX_INPUT_CHARS,
   type PiiMap,
@@ -10,7 +9,7 @@ import {
   ReconcileRequest,
   ReconcileResponse,
 } from "@/contracts";
-import { maskPII, unmaskResponse } from "@/lib/privacy/mask";
+import { maskPII, unmaskReconcileResponse, unmaskResponse } from "@/lib/privacy/mask";
 
 export class ClientApiError extends Error {
   readonly status?: number;
@@ -62,112 +61,6 @@ function maskLedgerItems(items: LedgerItem[], map: PiiMap): LedgerItem[] {
         }
       : null,
   }));
-}
-
-function unmaskReconcilePayload(
-  response: ReconcileResponse,
-  requestMap: PiiMap,
-  replyMap: PiiMap,
-): ReconcileResponse {
-  const combinedMap: PiiMap = [...requestMap, ...replyMap];
-
-  const requestSourcedPass = unmaskResponse(
-    {
-      mode: "full",
-      projectType: "website",
-      items: response.items.map((item) =>
-        item.evidence?.source === "reply" ? { ...item, evidence: null } : item,
-      ),
-      vagueHits: [],
-      questions: response.questions,
-      rejected: [],
-    },
-    combinedMap,
-  );
-
-  const replyEvidencePass = unmaskResponse(
-    {
-      mode: "full",
-      projectType: "website",
-      items: response.items.map((item) =>
-        item.evidence?.source === "reply"
-          ? { ...item, evidence: { ...item.evidence, source: "request" } }
-          : { ...item, evidence: null },
-      ),
-      vagueHits: [],
-      questions: [],
-      rejected: [],
-    },
-    replyMap,
-  );
-
-  const items: LedgerItem[] = requestSourcedPass.items.map((item, idx) => {
-    const orig = response.items[idx];
-    if (orig.evidence?.source !== "reply") return item;
-    const shifted = replyEvidencePass.items[idx]?.evidence;
-    const restoredQuote = shifted
-      ? applyUnmaskDirect(shifted.quote, requestMap)
-      : orig.evidence.quote;
-    return {
-      ...item,
-      evidence: shifted
-        ? { ...shifted, quote: restoredQuote, source: "reply" }
-        : { ...orig.evidence, quote: applyUnmaskDirect(orig.evidence.quote, combinedMap) },
-    };
-  });
-
-  const conflictPass = unmaskResponse(
-    {
-      mode: "full",
-      projectType: "website",
-      items: response.conflicts.map((c) => ({
-        slot: c.slot,
-        label: c.slot,
-        status: "confirmed",
-        confirmedBy: "reply",
-        value: c.incoming,
-        evidence: { ...c.evidence, source: "request" },
-        readings: null,
-        spread: 0,
-      })),
-      vagueHits: [],
-      questions: [],
-      rejected: [],
-    },
-    replyMap,
-  );
-
-  const conflicts: Conflict[] = response.conflicts.map((c, idx) => {
-    const shiftedEvidence = conflictPass.items[idx]?.evidence;
-    return {
-      slot: c.slot,
-      existing: applyUnmaskDirect(c.existing, combinedMap),
-      incoming: applyUnmaskDirect(c.incoming, combinedMap),
-      evidence: shiftedEvidence
-        ? {
-            ...shiftedEvidence,
-            quote: applyUnmaskDirect(shiftedEvidence.quote, requestMap),
-            source: "reply",
-          }
-        : { ...c.evidence, quote: applyUnmaskDirect(c.evidence.quote, combinedMap) },
-    };
-  });
-
-  return {
-    items,
-    conflicts,
-    questions: requestSourcedPass.questions,
-  };
-}
-
-function applyUnmaskDirect(value: string, map: PiiMap): string {
-  let out = value;
-  for (const entry of map) {
-    if (out.includes(entry.token)) {
-      out = out.split(entry.token).join(entry.original);
-    }
-  }
-  return out;
 }
 
 /**
@@ -248,9 +141,11 @@ export async function reconcileRequest(
     throw new ClientApiError(`Client reply exceeds the ${MAX_INPUT_CHARS}-character limit.`);
   }
 
-  const { masked: maskedReply, map: replyMap } = maskPII(reply);
-  const combinedMap: PiiMap = [...requestPiiMap, ...replyMap];
-  const maskedItems = maskLedgerItems(items, combinedMap);
+  const { masked: maskedReply, map: replyMap } = maskPII(reply, {
+    prefix: "REPLY",
+    existingMap: requestPiiMap,
+  });
+  const maskedItems = maskLedgerItems(items, [...requestPiiMap, ...replyMap]);
 
   const payload = ReconcileRequest.safeParse({
     reply: maskedReply,
@@ -295,7 +190,7 @@ export async function reconcileRequest(
   }
 
   return {
-    response: unmaskReconcilePayload(parsed.data, requestPiiMap, replyMap),
+    response: unmaskReconcileResponse(parsed.data, requestPiiMap, replyMap),
     replyPiiMap: replyMap,
   };
 }
