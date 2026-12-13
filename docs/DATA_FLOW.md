@@ -16,9 +16,9 @@
     userEdit(item) -> user_set -> composeBrief again.  revert -> previous item. No server call.
 
 ## Reconcile (Phase 3)
-    reply -> mask -> /api/reconcile {reply, projectType, items(masked)}
+    reply -> maskPII(reply, { prefix: "REPLY", existingMap }) -> /api/reconcile {reply, projectType, items(masked)}
      -> extractReplyClaims -> reconcile (verify against reply, source="reply")
-     -> promoted items, conflicts, new questions -> unmask -> UI
+     -> promoted items, conflicts, new questions -> unmaskReconcileResponse (replyMap before requestMap) -> UI
 Evidence with source "reply" has offsets into the reply, not the request.
 The browser masks items with the same map before sending them.
 

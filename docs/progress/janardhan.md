@@ -61,3 +61,9 @@ Entry template:
 - Commits: pending commit on `janardhan/fix-segmenter-abbrev`
 - Next: Wire Teja's `data/eval/replies/` fixtures into `reconcile.test.ts` and coordinate full-mode `npm run eval` once `sameer` fixes the token cap bug.
 - Blocked on: None
+
+## 2026-12-13 19:18 | janardhan/fix-mask-token-collision
+- Done: Fixed `src/lib/privacy/mask.ts` for Issue #28: added `MaskOptions` (`prefix`, `existingMap`) to `maskPII()` so reply tokens never collide with request tokens, preserved span offset restoration across shallow `PiiMap` copies (`[...map]`), and added `unmaskReconcileResponse(response, requestMap, replyMap)` (unmasking reply-derived fields with `replyMap` before `requestMap`); added 3 tests in `src/lib/privacy/mask.test.ts`, updated `docs/DATA_FLOW.md`, `docs/handoff/janardhan.md` (with a request to `nikhil` to wire `maskPII` options and `unmaskReconcileResponse` in `src/lib/client/api.ts`), and `PROGRESS.md`.
+- Commits: `ad726a6` [critical] prevent PII token collisions and preserve spans across shallow copies; pending test + docs commits
+- Next: Have `nikhil` wire the `src/lib/client/api.ts` side of Issue #28 and merge `janardhan/fix-mask-token-collision`.
+- Blocked on: None (`nikhil` edit requested in `docs/handoff/janardhan.md`)
