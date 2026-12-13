@@ -95,6 +95,28 @@ describe("POST /api/analyze", () => {
     expect(json.vagueHits.map((h) => h.term)).toEqual(["modern"]);
   });
 
+  it("preserves extractClaims as unclear in full mode when runProbe rejects", async () => {
+    process.env.GROQ_API_KEY = "test-key";
+    vi.spyOn(extractorModule, "extractClaims").mockResolvedValueOnce([
+      { slot: "deliverable", value: "website", quote: "website", start: 15, end: 22 },
+      { slot: "budget", value: "$5000", quote: "budget is $5000", start: 0, end: 15 },
+    ]);
+    vi.spyOn(probeModule, "runProbe").mockRejectedValueOnce(new Error("400 json_validate_failed"));
+
+    const res = await POST(makeRequest({ text: "Build a modern website quickly" }));
+    expect(res.status).toBe(200);
+
+    const json = AnalyzeResponse.parse(await res.json());
+    expect(json.mode).toBe("full");
+    expect(json.projectType).toBe("website");
+    const deliverable = json.items.find((i) => i.slot === "deliverable");
+    expect(deliverable?.status).toBe("unclear");
+    expect(deliverable?.evidence?.quote).toBe("website");
+    expect(deliverable?.spread).toBeGreaterThanOrEqual(0.25);
+    expect(json.rejected).toHaveLength(1);
+    expect(json.rejected[0].slot).toBe("budget");
+  });
+
   it("rejects payloads exceeding MAX_BODY_BYTES with 413", async () => {
     const oversized = JSON.stringify({ text: "x".repeat(MAX_BODY_BYTES + 100) });
     const res = await POST(

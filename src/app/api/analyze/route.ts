@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { AnalyzeRequest, AnalyzeResponse, type ProbeSlot, type RawClaim } from "@/contracts";
-import { extractClaims } from "@/server/llm/extractor";
-import { runProbe } from "@/server/llm/probe";
 import { classifyProject } from "@/server/pipeline/classifier";
 import { labelSlots } from "@/server/pipeline/labeler";
+import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
 import { checkRateLimit, getClientIp, MAX_BODY_BYTES } from "@/server/pipeline/rate-limit";
 import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
 import { segment } from "@/server/pipeline/segmenter";
@@ -58,14 +57,10 @@ export async function POST(req: Request) {
     let probe: ProbeSlot[] = [];
 
     if (process.env.GROQ_API_KEY?.trim()) {
-      try {
-        [claims, probe] = await Promise.all([extractClaims(text, schema), runProbe(text, schema)]);
-        mode = "full";
-      } catch {
-        claims = [];
-        probe = [];
-        mode = "rules_only";
-      }
+      const llm = await runExtractAndProbe(text, schema);
+      mode = llm.mode;
+      claims = llm.claims;
+      probe = llm.probe;
     }
 
     const { items, rejected } = labelSlots({

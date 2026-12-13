@@ -5,7 +5,7 @@
      -> maskPII -> {masked, map}                 map never leaves the browser
      -> POST /api/analyze {text: masked}
      -> segment, vague hits, entities, project type, schema
-     -> extractClaims + runProbe (parallel, Groq)
+     -> extractClaims + runProbe (parallel, Promise.allSettled, Groq)
      -> labelSlots (verifyQuote inside) -> items, rejected
      -> compileQuestions
      -> AnalyzeResponse
