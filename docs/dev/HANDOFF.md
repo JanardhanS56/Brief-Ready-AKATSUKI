@@ -1,5 +1,5 @@
 # HANDOFF (lead-owned team state)
-Per-member detail: `docs/handoff/<name>.md`. History: `docs/progress/<name>.md`, board: `PROGRESS.md`.
+Per-member detail: `docs/dev/handoff/<name>.md`. History: `docs/dev/progress/<name>.md`, board: `docs/dev/PROGRESS.md`.
 
 ## Current phase
 Code for all 4 engineering phases (`janardhan`, `sameer`, `nikhil`), P2.4 Vercel deploy (`https://brief-ready-akatsuki.vercel.app/`), `teja` P1–P2.3 + P3.1 reply fixtures + P4.1 session scaffolds, `janardhan` P2.2 second-annotator pass (`data/annotations/janardhan/`), lead-takeover fixes (`integration/lead-takeover-fixes`), and full-mode `npm run eval:full` (`20` cases, `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 0.864`, `kappa: 0.3279`) are complete. Remaining: P2.4 / P4.1–P4.2 research, usability sessions, and live browser QA (`teja` + `janardhan`).

@@ -19,7 +19,7 @@ const refs = git("branch", "-r", "--no-merged", "origin/main", "--format=%(refna
 for (const ref of refs) {
   const member = ref.replace("origin/", "").split("/")[0];
   console.log(`- ${ref}: ${tryGit("log", "-1", "--format=%s (%cr)", ref)}`);
-  const notes = tryGit("show", `${ref}:docs/progress/${member}.md`);
+  const notes = tryGit("show", `${ref}:docs/dev/progress/${member}.md`);
   const start = notes.lastIndexOf("\n## ");
   if (start >= 0) console.log(notes.slice(start).trim().replace(/^/gm, "    "));
 }

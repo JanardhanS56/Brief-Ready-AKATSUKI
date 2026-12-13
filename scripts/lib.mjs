@@ -23,8 +23,8 @@ export function isAllowed(file, member, config) {
   const own = config.members[member];
   if (!own) return false;
   const shared = [
-    `docs/progress/${member}.md`,
-    `docs/handoff/${member}.md`,
+    `docs/dev/progress/${member}.md`,
+    `docs/dev/handoff/${member}.md`,
     `data/annotations/${member}/`,
   ];
   return [...own.paths, ...shared].some((p) => (p.endsWith("/") ? file.startsWith(p) : file === p));

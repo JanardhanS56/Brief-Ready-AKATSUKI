@@ -8,5 +8,5 @@
 | D-5 | Score uses (1 + blocking) (Figure 6), not blocking (Figure 4). | Otherwise non-blocking slots score 0. |
 | D-6 | Minimal rules_only fallback is in the MVP; richer offline mode stays stretch. | Plan 13.3 needs it; 9.1 lists the mode as stretch. |
 | D-7 | Name masking is heuristic (greetings, sign-offs). State this in the UI privacy notice. | Reliable name detection needs NER. |
-| D-8 | Progress and handoff are one file per member; PROGRESS.md is generated. | One shared file would conflict on nearly every merge. |
+| D-8 | Progress and handoff are one file per member; `docs/dev/PROGRESS.md` is generated. | One shared file would conflict on nearly every merge. |
 New decisions: request them in your handoff file; janardhan records them.

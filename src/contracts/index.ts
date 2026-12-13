@@ -1,5 +1,5 @@
 // Shared contract between all four members. Owner: janardhan.
-// Change only through a request in docs/handoff/<you>.md. See docs/CONTRACTS.md.
+// Change only through a request in docs/dev/handoff/<you>.md. See docs/CONTRACTS.md.
 import { z } from "zod";
 
 export const MAX_INPUT_CHARS = 4000;
