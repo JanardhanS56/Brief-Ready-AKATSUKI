@@ -21,7 +21,12 @@ export type LabelInput = {
 };
 
 function normalizeValue(value: string | null): string {
-  return value ? value.trim().replace(/\s+/g, " ").toLowerCase() : "";
+  return value
+    ? value
+        .trim()
+        .replace(/[\s_]+/g, " ")
+        .toLowerCase()
+    : "";
 }
 
 function readersAgree(probeSlot: ProbeSlot | undefined): boolean {
@@ -29,6 +34,12 @@ function readersAgree(probeSlot: ProbeSlot | undefined): boolean {
   const a = normalizeValue(probeSlot.a.normalized);
   const b = normalizeValue(probeSlot.b.normalized);
   return a.length > 0 && b.length > 0 && a === b;
+}
+
+function claimMatchesProbe(claim: RawClaim, probeSlot: ProbeSlot | undefined): boolean {
+  if (!probeSlot || !readersAgree(probeSlot)) return false;
+  const claimValue = normalizeValue(claim.value);
+  return claimValue.length > 0 && claimValue === normalizeValue(probeSlot.a.normalized);
 }
 
 function quoteHasVagueTerm(evidence: Evidence, vagueHits: VagueHit[]): boolean {
@@ -67,6 +78,19 @@ function missingSpread(probeSlot: ProbeSlot | undefined): number {
   return computeSpread(probeSlot.a, probeSlot.b);
 }
 
+type VerifiedCandidate = {
+  claim: RawClaim;
+  evidence: Evidence;
+  vague: boolean;
+  groundedWithProbe: boolean;
+};
+
+function candidateRank(c: VerifiedCandidate): number {
+  if (!c.vague && c.groundedWithProbe) return 2;
+  if (!c.vague) return 1;
+  return 0;
+}
+
 /** Stage 6, docs/PIPELINE.md flowchart. Code decides every label; never the model. */
 export function labelSlots(input: LabelInput): { items: LedgerItem[]; rejected: RejectedClaim[] } {
   const claimsBySlot = new Map<string, RawClaim[]>();
@@ -88,7 +112,7 @@ export function labelSlots(input: LabelInput): { items: LedgerItem[]; rejected: 
     const probeSlot = probeBySlot.get(slotDef.id);
     const readings = formatReadings(probeSlot);
 
-    let verified: { claim: RawClaim; evidence: Evidence } | null = null;
+    let verified: VerifiedCandidate | null = null;
     for (const claim of slotClaims) {
       if (!claim.value.trim()) continue;
       const evidence = verifyQuote(input.text, claim, input.source);
@@ -100,11 +124,20 @@ export function labelSlots(input: LabelInput): { items: LedgerItem[]; rejected: 
         });
         continue;
       }
-      if (!verified) verified = { claim, evidence };
+      const vague = quoteHasVagueTerm(evidence, input.vagueHits);
+      const candidate: VerifiedCandidate = {
+        claim,
+        evidence,
+        vague,
+        groundedWithProbe: !vague && claimMatchesProbe(claim, probeSlot),
+      };
+      if (!verified || candidateRank(candidate) > candidateRank(verified)) {
+        verified = candidate;
+      }
     }
 
     if (verified) {
-      if (quoteHasVagueTerm(verified.evidence, input.vagueHits)) {
+      if (verified.vague) {
         return {
           slot: slotDef.id,
           label: slotDef.label,
@@ -117,7 +150,7 @@ export function labelSlots(input: LabelInput): { items: LedgerItem[]; rejected: 
         };
       }
 
-      if (readersAgree(probeSlot)) {
+      if (verified.groundedWithProbe) {
         return {
           slot: slotDef.id,
           label: slotDef.label,
