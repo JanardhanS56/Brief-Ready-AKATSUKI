@@ -9,14 +9,18 @@ export function formatQuestionsMessage(questions: Question[], tone: QuestionTone
 
   const intro =
     tone === "friendly"
-      ? "Hi! Thanks for reaching out — a few quick questions so I can quote accurately:"
-      : "Hello, thank you for sharing your project details. Please clarify the following points so we can prepare an accurate estimate:";
+      ? "Hi! Thanks for reaching out — a few quick questions to protect your budget and nail the first draft (takes under 2 min):"
+      : "Hello, thank you for sharing your project details. Please clarify the following points so we can protect your scope and prepare an accurate estimate:";
 
   const lines = [intro];
   questions.forEach((q, idx) => {
     const prompt = q.text[tone];
     if (q.options.length > 0) {
-      const formattedOptions = q.options
+      const hasOtherOption = q.options.some((opt) => /\bother\b|\bnot sure\b/i.test(opt));
+      const optionsWithFallback = hasOtherOption
+        ? q.options
+        : [...q.options, "Other / not sure yet"];
+      const formattedOptions = optionsWithFallback
         .map((opt, optIdx) => `(${OPTION_LETTERS[optIdx] ?? optIdx + 1}) ${opt}`)
         .join(" ");
       lines.push(`${idx + 1}. ${prompt} ${formattedOptions}`);

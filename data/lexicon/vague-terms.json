@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "terms": [
     {
       "term": "modern",
@@ -184,6 +184,42 @@
     {
       "term": "good offer",
       "category": "budget"
+    },
+    {
+      "term": "nothing too crazy",
+      "category": "scope"
+    },
+    {
+      "term": "nothing fancy",
+      "category": "scope"
+    },
+    {
+      "term": "anything fancy",
+      "category": "scope"
+    },
+    {
+      "term": "just like",
+      "category": "scope"
+    },
+    {
+      "term": "automatically",
+      "category": "scope"
+    },
+    {
+      "term": "offline-first",
+      "category": "scope"
+    },
+    {
+      "term": "cute",
+      "category": "style"
+    },
+    {
+      "term": "high-converting",
+      "category": "style"
+    },
+    {
+      "term": "like my competitor",
+      "category": "scope"
     }
   ]
 }

@@ -48,7 +48,12 @@
         "friendly": "What should visitors be able to do on the site?",
         "formal": "Which core interactive features or user actions must the website support?"
       },
-      "options": ["contact form", "booking", "online orders", "just read info"]
+      "options": [
+        "just info pages",
+        "contact form (emails you)",
+        "live booking / user portal",
+        "online orders / payments"
+      ]
     },
     {
       "id": "content_owner",
@@ -89,14 +94,14 @@
     {
       "id": "platform",
       "label": "Platform / CMS",
-      "criticality": 1,
-      "blocks": [],
+      "criticality": 2,
+      "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
         "friendly": "Do you need to edit the site yourself later?",
         "formal": "Will your team require a content management system to edit pages after launch?"
       },
-      "options": ["yes", "no"]
+      "options": ["static (dev updates only)", "CMS / admin panel for you to edit"]
     },
     {
       "id": "hosting",
@@ -108,19 +113,28 @@
         "friendly": "Do you already have a domain and hosting set up?",
         "formal": "Do you have an existing domain name and hosting environment ready?"
       },
-      "options": ["yes", "no"]
+      "options": [
+        "you provide domain & hosting",
+        "I set up (client pays host)",
+        "free / static hosting"
+      ]
     },
     {
       "id": "integrations",
       "label": "Integrations",
-      "criticality": 1,
-      "blocks": [],
+      "criticality": 2,
+      "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
         "friendly": "Should the site connect to any other tools or services?",
         "formal": "Which third-party services or integrations must be connected to the website?"
       },
-      "options": []
+      "options": [
+        "just contact emails",
+        "WhatsApp / calendar alerts",
+        "CRM, payments, or custom API",
+        "none needed"
+      ]
     },
     {
       "id": "deadline",
@@ -156,7 +170,7 @@
         "friendly": "How many rounds of changes do you expect?",
         "formal": "How many revision rounds should be included in the scope?"
       },
-      "options": []
+      "options": ["1 round", "2 rounds", "3+ rounds"]
     },
     {
       "id": "acceptance",
@@ -168,7 +182,7 @@
         "friendly": "What must be true for you to call the site finished?",
         "formal": "What are the acceptance criteria for final sign-off?"
       },
-      "options": []
+      "options": ["deployed live cleanly", "client lead sign-off", "all listed pages work"]
     }
   ]
 }
