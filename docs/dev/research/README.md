@@ -11,7 +11,7 @@
 | Phase 2 | P2.1 Friendly & formal question wording across all 7 schemas | Done & merged | `data/schemas/*.json` (`0` identical pairs) |
 | Phase 2 | P2.2 Two-annotator study (30 requests) | Done & merged (`κ = 0.6180`) | `data/annotations/teja/` vs `data/annotations/janardhan/` (`298/399`, `74.69%` agreement) |
 | Phase 2 | P2.3 Gold eval set + 5 edge cases | Done & merged | `data/eval/gold/001-*.json` .. `020-*.json` |
-| Phase 2 | P2.4 Interviews (8–10) & survey (30+), real answers only | Scaffolds ready; `[AWAITING INPUT]` | [p2.4-survey-responses.csv](./p2.4-survey-responses.csv), [p2.4-interviews.md](./p2.4-interviews.md), [p2.4-summary.md](./p2.4-summary.md) |
+| Phase 2 | P2.4 Interviews (`13` complete) & survey (`30+`), real answers only | `13` interviews done; survey `[AWAITING INPUT]` | [p2.4-survey-responses.csv](./p2.4-survey-responses.csv), [p2.4-interviews.md](./p2.4-interviews.md), [p2.4-summary.md](./p2.4-summary.md) |
 | Phase 3 | P3.1 Reply test cases (`full`, `partial`, `conflicting`, `off-topic`) | `7` fixtures ready (`data/eval/replies/`) | Converted to `GoldCase`-compatible JSONs (`001`–`007`); `reconcile.test.ts` & `e2e/brief-flow.spec.ts` wiring requested via handoff |
 | Phase 4 | P4.1 5 usability sessions (time to copy; would send / edit / delete) | Scorecard ready; `[AWAITING INPUT]` | `docs/dev/user-testing/README.md#L19-L24` |
 | Phase 4 | P4.2 README, disclosure, demo script, Round report (measured only) | Blueprint ready; `[AWAITING INPUT]` | `README.md`, `docs/dev/demo/README.md#L29`, `docs/dev/report/README.md#L18-L22` |
