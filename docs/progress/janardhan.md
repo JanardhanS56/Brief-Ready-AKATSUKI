@@ -61,3 +61,9 @@ Entry template:
 - Commits: pending commit on `janardhan/fix-segmenter-abbrev`
 - Next: Wire Teja's `data/eval/replies/` fixtures into `reconcile.test.ts` and coordinate full-mode `npm run eval` once `sameer` fixes the token cap bug.
 - Blocked on: None
+
+## 2026-12-13 19:13 | janardhan/fix-labeler-grounding
+- Done: Fixed Issue #29 in `src/server/pipeline/labeler.ts` so `labelSlots` normalizes whitespace/underscores and confirms only when `claim.value` matches the agreed Reader A/B normalized reading (falling back to `unclear` on mismatch) and prefers clean grounded claims over earlier vague verified claims for the same slot; added 3 unit tests in `src/server/pipeline/labeler.test.ts` and updated `docs/PIPELINE.md`, `docs/handoff/janardhan.md`, and `PROGRESS.md`.
+- Commits: `e675ba5` [critical] ground claim.value against agreed probe and prefer clean claims; pending test + docs commits
+- Next: Push `janardhan/fix-labeler-grounding` and open PR for Issue #29.
+- Blocked on: None
