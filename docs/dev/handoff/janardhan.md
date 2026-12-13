@@ -4,7 +4,7 @@ Describes the current state. Rewrite as things change. Only janardhan writes her
 
 ## Working now
 
-Janardhan lead-takeover fixes, full-mode `npm run eval:full` (`20` cases, `0` crashes, `0%` unsupported Confirmed, `86.4%` missing-slot recall, `κ = 0.3279`), P2.4 `13`-interview synthesis + schema/lexicon/question tuning (`version: 3` `54`-term lexicon, `integrations`/`platform` criticality upgrades, `"Other / not sure yet"` fallback, unclear phrase quoting, `36` Vitest files / `152` tests), repository organization (`docs/dev/`), GitHub community standards, product `README.md`, and `docs/Updated plan PDF for BriefReady.pdf` on `integration/lead-takeover-fixes` are complete. Remaining: merge `integration/lead-takeover-fixes` PR to `main` and collect P2.4 survey / P4.1 usability sessions if needed.
+Janardhan lead-takeover fixes, full-mode `npm run eval:full` (`20` cases, `0` crashes, `0%` unsupported Confirmed, `86.4%` missing-slot recall, `κ = 0.3279`), P2.4 `13`-interview & `25`-survey synthesis + schema/lexicon/question tuning (`version: 3` `55`-term lexicon, `integrations`/`platform` criticality upgrades, `hosting`/`revisions`/`acceptance` choices, `"Other / not sure yet"` fallback, unclear phrase quoting, `36` Vitest files / `152` tests), repository organization (`docs/dev/`), GitHub community standards, product `README.md`, and `docs/Updated plan PDF for BriefReady.pdf` on `integration/lead-takeover-fixes` are complete. Remaining: merge `integration/lead-takeover-fixes` PR to `main` and collect P4.1 usability sessions if needed.
 
 ## Ready for others (function, file, how to call)
 

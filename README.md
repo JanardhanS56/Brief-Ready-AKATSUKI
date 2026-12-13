@@ -19,7 +19,7 @@ Freelancers, small agencies, and student teams routinely receive short, ambiguou
 BriefReady prevents silent assumptions through three core mechanisms:
 
 1. **Decision Schemas (7 Project Types)** — Versioned JSON schemas (`website`, `landing_page`, `ecommerce`, `mobile_app`, `branding`, `content`, `other`) define required decision slots, criticality weights, dependency links (`blocks`), and `friendly`/`formal` question phrasing.
-2. **Grounding Verifier ("No quote, no Confirmed")** — Every extracted claim must map to an exact substring of the source text, contain no vague wording from the `54`-term lexicon, and match an agreed Probe reading before code labels it `Confirmed`. Ungrounded claims are rejected and logged.
+2. **Grounding Verifier ("No quote, no Confirmed")** — Every extracted claim must map to an exact substring of the source text, contain no vague wording from the `55`-term lexicon, and match an agreed Probe reading before code labels it `Confirmed`. Ungrounded claims are rejected and logged.
 3. **Divergence Probe (Reader A vs. Reader B)** — Measures ambiguity instead of guessing. Reader A captures the narrowest faithful scope and Reader B captures the widest faithful scope; when they diverge, the slot stays `Unclear` with visible A/B spread that directly drives question ranking and answer choices.
 
 ---
@@ -119,7 +119,7 @@ Open http://localhost:3000 in your browser.
 │   │   ├── pipeline/     # Segmenter, vague/entity rules, classifier, Grounding Verifier, labeler, reconcile, rate-limit
 │   │   └── questions/    # Priority question compiler
 │   └── shared/           # Template brief composer, state transitions, schema/lexicon loaders
-├── data/                 # 7 decision schemas, 54-term lexicon, 52 anonymized requests, annotations, gold & reply eval sets
+├── data/                 # 7 decision schemas, 55-term lexicon, 52 anonymized requests, annotations, gold & reply eval sets
 ├── eval/                 # Evaluation metrics (unsupported Confirmed, recall, Cohen's κ) and runner
 ├── e2e/                  # Playwright end-to-end test suite
 ├── docs/                 # Product architecture, pipeline, contracts, decisions, and plan PDF

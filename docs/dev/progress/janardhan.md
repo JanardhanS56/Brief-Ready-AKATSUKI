@@ -120,3 +120,10 @@ Entry template:
 - Commits: `99031c3` [major] record P2.4 interviews; `c4c2527` [major] tune schemas & lexicon; `38d06c2` [minor] compiler quote + clipboard framing; docs/PDF sync commits
 - Next: Push `integration/lead-takeover-fixes` and open/merge PR into `main`.
 - Blocked on: P2.4 Google Form survey CSV (`30+`) and P4.1 usability sessions remain open `[AWAITING INPUT]`.
+
+## 2026-12-13 22:18 | integration/lead-takeover-fixes
+
+- Done: Recorded all `25` anonymized P2.4 5-minute survey responses (`R1`–`R25`: `11` solo freelancers, `8` small agencies `2–10`, `6` student dev teams; `50%–100%` vagueness with median `80%` across `22` numeric + `3/3` qualitative "always" responses) in `docs/dev/research/p2.4-survey-responses.csv`, `p2.4-summary.md`, and `docs/dev/research/README.md`; added explicit hosting/API-cost, revision-round, and acceptance-criteria options in `data/schemas/{website,landing_page}.json`, added `"like my competitor"` (`55` terms total) in `data/lexicon/vague-terms.json`, updated `docs/dev/report/README.md`, `README.md`, `docs/dev/HANDOFF.md`, `docs/dev/handoff/janardhan.md`, and regenerated `docs/Updated plan PDF for BriefReady.pdf`.
+- Commits: `623a699` [major] record 25 P2.4 survey responses; `9e33b41` [minor] add hosting/revision/acceptance choices; docs/PDF sync commit
+- Next: Push `integration/lead-takeover-fixes` and open/merge PR into `main`.
+- Blocked on: P4.1 live usability sessions remain open `[AWAITING INPUT]`.
