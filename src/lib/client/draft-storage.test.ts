@@ -7,6 +7,7 @@ import {
   DRAFT_STORAGE_KEY,
   loadDraft,
   readDraftOptIn,
+  restoreDraftPiiMap,
   saveDraft,
   type StorageLike,
   writeDraftOptIn,
@@ -90,5 +91,14 @@ describe("draft-storage", () => {
       ),
     ).toBe(false);
     expect(clearDraft(throwingStore)).toBe(false);
+  });
+
+  it("rebuilds request PiiMap from stored analyzedText on draft restore", () => {
+    const map = restoreDraftPiiMap("Hi Priya, email priya@bakery.com about the site.");
+    expect(map).toEqual([
+      { token: "[NAME_1]", original: "Priya" },
+      { token: "[EMAIL_1]", original: "priya@bakery.com" },
+    ]);
+    expect(restoreDraftPiiMap("")).toEqual([]);
   });
 });

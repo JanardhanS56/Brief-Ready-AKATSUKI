@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { AnalyzeResponse, LedgerItem, ProjectType } from "@/contracts";
+import { AnalyzeResponse, LedgerItem, type PiiMap, ProjectType } from "@/contracts";
+import { maskPII } from "@/lib/privacy/mask";
 import type { LedgerHistory } from "./ledger-state";
 
 export const DRAFT_STORAGE_KEY = "briefready.draft.v1";
@@ -94,6 +95,10 @@ export function clearDraft(storage?: StorageLike): boolean {
   } catch {
     return false;
   }
+}
+
+export function restoreDraftPiiMap(analyzedText: string): PiiMap {
+  return analyzedText ? maskPII(analyzedText).map : [];
 }
 
 export function toStoredDraft(params: {
