@@ -25,7 +25,7 @@ const bad = files.filter((f) => !isAllowed(f, prefix, config));
 
 if (bad.length) {
   console.error(`${prefix} does not own:\n  ${bad.join("\n  ")}`);
-  console.error(`Undo these and add a request to docs/handoff/${prefix}.md`);
+  console.error(`Undo these and add a request to docs/dev/handoff/${prefix}.md`);
   process.exit(1);
 }
 console.log(`Boundaries OK (${files.length} files, ${prefix}).`);

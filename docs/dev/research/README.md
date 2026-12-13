@@ -13,15 +13,15 @@
 | Phase 2 | P2.3 Gold eval set + 5 edge cases | Done & merged | `data/eval/gold/001-*.json` .. `020-*.json` |
 | Phase 2 | P2.4 Interviews (8–10) & survey (30+), real answers only | Scaffolds ready; `[AWAITING INPUT]` | [p2.4-survey-responses.csv](./p2.4-survey-responses.csv), [p2.4-interviews.md](./p2.4-interviews.md), [p2.4-summary.md](./p2.4-summary.md) |
 | Phase 3 | P3.1 Reply test cases (`full`, `partial`, `conflicting`, `off-topic`) | `7` fixtures ready (`data/eval/replies/`) | Converted to `GoldCase`-compatible JSONs (`001`–`007`); `reconcile.test.ts` & `e2e/brief-flow.spec.ts` wiring requested via handoff |
-| Phase 4 | P4.1 5 usability sessions (time to copy; would send / edit / delete) | Scorecard ready; `[AWAITING INPUT]` | `docs/user-testing/README.md#L19-L24` |
-| Phase 4 | P4.2 README, disclosure, demo script, Round report (measured only) | Blueprint ready; `[AWAITING INPUT]` | `README.md`, `docs/demo/README.md#L29`, `docs/report/README.md#L18-L22` |
+| Phase 4 | P4.1 5 usability sessions (time to copy; would send / edit / delete) | Scorecard ready; `[AWAITING INPUT]` | `docs/dev/user-testing/README.md#L19-L24` |
+| Phase 4 | P4.2 README, disclosure, demo script, Round report (measured only) | Blueprint ready; `[AWAITING INPUT]` | `README.md`, `docs/dev/demo/README.md#L29`, `docs/dev/report/README.md#L18-L22` |
 
 ---
 
 ## Phase 1: Real Request Corpus (`data/corpus/`)
 - **Count:** 52 unique, PII-free public job requests (`001`–`052`), deduplicated from 53 raw entries (removed duplicate `donut-times-magazine`).
 - **Source & consent:** `"public job post"`, `"consent": true`.
-- **PII cleaning:** Personal names, emails, and URLs replaced with `[NAME]`, `[EMAIL]`, `[URL]`; `source_url` excluded from committed JSON files per [data/corpus/README.md](../../data/corpus/README.md).
+- **PII cleaning:** Personal names, emails, and URLs replaced with `[NAME]`, `[EMAIL]`, `[URL]`; `source_url` excluded from committed JSON files per [data/corpus/README.md](../../../data/corpus/README.md).
 - **Distribution across `ProjectType`:**
   - `website`: 9 (`001`–`009`)
   - `landing_page`: 8 (`010`–`017`, includes 1 French non-English post `017` for robustness coverage)
@@ -44,8 +44,8 @@
   - `content` (4): `041`, `042`, `045`, `046`
   - `other` (3): `049`, `050`, `052`
 - **P2.2 Annotator 2 (`janardhan`) & Measured Agreement:**
-  - `janardhan` independently labeled all 30 IDs in [data/annotations/janardhan/](../../data/annotations/janardhan).
-  - Measured via `cohensKappa` in [eval/metrics.ts](../../eval/metrics.ts) across `399` slot pairs (`30` requests):
+  - `janardhan` independently labeled all 30 IDs in [data/annotations/janardhan/](../../../data/annotations/janardhan).
+  - Measured via `cohensKappa` in [eval/metrics.ts](../../../eval/metrics.ts) across `399` slot pairs (`30` requests):
     - **Observed agreement:** `298 / 399` (`74.69%`)
     - **Human–human Cohen's κ:** `0.6180`
     - **Confusion matrix** (rows = `teja`, cols = `janardhan`):

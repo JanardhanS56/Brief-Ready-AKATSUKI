@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a bug, grounding error, PII masking issue, or UI defect
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Concise description of the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce (use anonymized text only)
+      description: Never paste real personal emails, phone numbers, or client PII.
+      placeholder: |
+        1. Paste "..."
+        2. Click Analyze / Reconcile
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - critical (grounding invariant, PII/privacy, crash)
+        - major (broken flow or incorrect output)
+        - minor (UI/docs polish)
+    validations:
+      required: true

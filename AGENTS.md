@@ -11,16 +11,16 @@ Recorded departures from the plan are in `docs/DECISIONS.md`.
    - On `main`: `git pull --ff-only`
    - On your branch and behind: commit first, then `git merge origin/main`
 4. Read in this order:
-   - `HANDOFF.md`
-   - `docs/handoff/<me>.md` and `docs/progress/<me>.md`
-   - the other `docs/handoff/*.md` (requests addressed to you, interfaces you consume)
-   - `team/<me>/TASKS.md`
+   - `docs/dev/HANDOFF.md`
+   - `docs/dev/handoff/<me>.md` and `docs/dev/progress/<me>.md`
+   - the other `docs/dev/handoff/*.md` (requests addressed to you, interfaces you consume)
+   - `docs/dev/team/<me>/TASKS.md`
    - the docs for the task: ARCHITECTURE, PIPELINE, DATA_FLOW, CONTRACTS, FEATURES
 5. Branch from current main: `git switch -c <me>/<feat|fix|perf|docs|chore>-<short-name>`. One feature or bug per branch.
 6. Tell the user your plan in 3-6 bullets, with the files you will touch.
 
 ## 2. Ownership
-- `ownership.json` is binding. Edit only your paths, plus `docs/progress/<me>.md`, `docs/handoff/<me>.md`, `data/annotations/<me>/`.
+- `ownership.json` is binding. Edit only your paths, plus `docs/dev/progress/<me>.md`, `docs/dev/handoff/<me>.md`, `data/annotations/<me>/`.
 - Need a change elsewhere? Add a row under "Requests" in your handoff file, push, and tell the user to ping the owner. Do not make the edit.
 - `src/contracts/` and `package.json` belong to janardhan. No new dependency or contract change without a request.
 
@@ -33,10 +33,10 @@ Recorded departures from the plan are in `docs/DECISIONS.md`.
 
 ## 4. Progress (mandatory)
 After every major or critical change, and before ending a session:
-1. Append an entry to `docs/progress/<me>.md` (template at the top of that file).
-2. Update `docs/handoff/<me>.md` so it describes the current state.
+1. Append an entry to `docs/dev/progress/<me>.md` (template at the top of that file).
+2. Update `docs/dev/handoff/<me>.md` so it describes the current state.
 3. Commit and `git push -u origin HEAD`. Unpushed notes are invisible to the team.
-Never edit `PROGRESS.md`; the lead generates it.
+Never edit `docs/dev/PROGRESS.md`; the lead generates it.
 
 ## 5. Finish
 1. `git fetch && git merge origin/main`, resolve conflicts only in your files. A conflict elsewhere: stop and ask the lead.

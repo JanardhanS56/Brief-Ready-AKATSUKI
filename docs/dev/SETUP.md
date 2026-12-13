@@ -24,4 +24,4 @@
 3. `git config user.name "<Your Name>"` and `git config user.email "<you>"`
 4. `npm run whoami -- <janardhan|sameer|nikhil|teja>`
 5. Copy `.env.example` to `.env.local`; add your own Groq key (sameer and janardhan need it).
-6. Open the folder in Antigravity. Paste `team/<you>/MASTER_PROMPT.md`.
+6. Open the folder in Antigravity. Paste `docs/dev/team/<you>/MASTER_PROMPT.md`.

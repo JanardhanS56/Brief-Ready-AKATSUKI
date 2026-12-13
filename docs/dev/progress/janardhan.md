@@ -85,3 +85,15 @@ Entry template:
 - Commits: `9097f25` [critical], `ff061d4` [critical], `0d4a833` [minor], `e264a8b` [major], `361f42f` [major]
 - Next: Open PR for `integration/lead-takeover-fixes`, diagnose `eval:full` `400`/timeout on `openai/gpt-oss-120b`, and complete human P2.4/P4.1 data collection.
 - Blocked on: Live `eval:full` blocked by Groq `status=400`/timeout on `001`/`002`; live Chrome QA blocked until `chrome://inspect/#remote-debugging` is enabled.
+
+## 2026-12-13 21:01 | integration/lead-takeover-fixes
+- Done: Diagnosed the `eval:full` `400`/timeout blocker on `openai/gpt-oss-120b` (default `medium` reasoning burned >4096 tokens / >15s counting character offsets in `extractClaims`); set `reasoning_effort: "low"` for reasoning models and `25_000` ms timeout in `src/server/llm/client.ts` (`6` tests pass in `client.test.ts`), added an offset-estimation hint (`PROMPT_VERSION` `1.2.1`) in `src/server/llm/prompts.ts`, re-ran `npm run eval:full` cleanly across all `20` gold cases (`mode: "full"`, `cases: 20`, `crashes: 0`, `unsupportedConfirmedRate: 0`, `missingRecall: 0.864`, `kappa: 0.3279`), and recorded the measured results in `docs/report/README.md`, `docs/demo/README.md`, `HANDOFF.md`, `docs/handoff/janardhan.md`, and `PROGRESS.md`.
+- Commits: `88aaa18` [critical] set reasoning_effort=low and 25s timeout for reasoning models; docs commit pending
+- Next: Merge `integration/lead-takeover-fixes` PR and verify `https://brief-ready-akatsuki.vercel.app/` once Chrome remote debugging is active.
+- Blocked on: Live Chrome QA blocked until `chrome://inspect/#remote-debugging` is enabled (P2.4/P4.1 human data dropped per user instruction).
+
+## 2026-12-13 21:25 | integration/lead-takeover-fixes
+- Done: Consolidated all internal teammate progress logs, handoffs, tasks (`team/`), workflow guides, research notes, usability sessions, and evaluation reports into `docs/dev/` (updating `scripts/*`, `ownership.json`, `AGENTS.md`, and internal links), added GitHub community standards files (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/*`, updated `.github/pull_request_template.md`), and rewrote `README.md` to present BriefReady as a ready-made product on GitHub.
+- Commits: `8f99f9a` [minor] consolidate into `docs/dev/`; `41ef5f1` [minor] add community files; `README.md` + progress sync commits
+- Next: Merge `integration/lead-takeover-fixes` PR into `main` for Vercel deployment.
+- Blocked on: None

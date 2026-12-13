@@ -5,7 +5,7 @@ Order within a phase: contracts -> teja -> janardhan -> sameer -> nikhil. Merge 
 1. CI green, only owner's files, notes updated.
 2. `gh pr merge <n> --merge --delete-branch`
 3. Announce: everyone runs `npm run sync`.
-4. On a new `janardhan/chore-board` branch: `npm run progress`, update HANDOFF.md, PR it.
+4. On a new `janardhan/chore-board` (or `integration/*`) branch: `npm run progress`, update `docs/dev/HANDOFF.md`, PR it.
 
 ## Conflict
     git fetch origin

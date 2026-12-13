@@ -1,6 +1,6 @@
 import type { DecisionSchema, LedgerItem } from "@/contracts";
 
-export const PROMPT_VERSION = "1.2.0";
+export const PROMPT_VERSION = "1.2.1";
 
 /**
  * Wraps untrusted user/client text in explicit delimiters so the model treats it
@@ -25,6 +25,7 @@ export function buildExtractClaimsPrompt(
     "Extract only claims that are explicitly supported by the text for the provided schema slots.",
     "Rules:",
     "- Each claim must have: slot (exact slot id), value (concise summary), quote (exact verbatim substring copied from <client_request> with exact casing and punctuation), start (0-indexed char offset), end (0-indexed char offset).",
+    "- Estimate start/end quickly without character-by-character counting (code verifies exact spans from `quote`).",
     "- Never invent quotes or paraphrase inside `quote`.",
     "- If a slot is not mentioned, omit it.",
   ].join("\n");
@@ -89,6 +90,7 @@ export function buildReplyClaimsPrompt(
     "Extract claims from the client's reply for open (unclear/missing) slots or slots where the reply conflicts with a current value.",
     "Rules:",
     "- Each claim must have: slot (exact slot id), value (concise summary), quote (exact verbatim substring copied from <client_request> with exact casing and punctuation), start (0-indexed char offset), end (0-indexed char offset).",
+    "- Estimate start/end quickly without character-by-character counting (code verifies exact spans from `quote`).",
     "- Quotes must come from the reply inside <client_request> only.",
     "- If a slot is not addressed in the reply, omit it.",
   ].join("\n");
