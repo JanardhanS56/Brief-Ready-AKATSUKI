@@ -2,8 +2,8 @@
 
 Seven anonymized real request + client-reply pairs formatted as `GoldCase`-compatible fixtures (`{ id, projectType, text, labels }`) with Phase 3 reply fields (`slug`, `category`, `questionAsked`, `reply`, `expectedPromotedSlots`, `expectedConflictSlots`).
 
-| #   | File                                         | Source anchor                             | Category      | Promoted slots             | Conflict slots                              | Status |
-| --- | -------------------------------------------- | ----------------------------------------- | ------------- | -------------------------- | ------------------------------------------- | ------ |
+| #   | File                                         | Source anchor                                 | Category      | Promoted slots             | Conflict slots                              | Status |
+| --- | -------------------------------------------- | --------------------------------------------- | ------------- | -------------------------- | ------------------------------------------- | ------ |
 | 01  | `001-pph-logo-color.json`                    | `docs/dev/research/p3-reply-leads.md#L18-L21` | `partial`     | `visual_style`             | —                                           | Ready  |
 | 02  | `002-pph-logo-budget.json`                   | `docs/dev/research/p3-reply-leads.md#L23-L26` | `partial`     | —                          | —                                           | Ready  |
 | 03  | `003-gh-rchain-multilanguage.json`           | `docs/dev/research/p3-reply-leads.md#L28-L31` | `full`        | `features`, `integrations` | —                                           | Ready  |
