@@ -15,3 +15,5 @@ Read `docs/SETUP.md`, then `AGENTS.md`.
 ## Disclosure
 AI coding agents used during the build: Google Antigravity. AI assistance was also used to draft the plan and generate this repo scaffold (Claude).
 Runtime model: Groq-hosted LLM. Libraries: see `package.json`.
+
+LIVE LINK: https://brief-ready-akatsuki.vercel.app

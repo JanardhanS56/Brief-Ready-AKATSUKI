@@ -2,9 +2,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ProbeSlot, RawClaim } from "@/contracts";
-import { extractClaims } from "@/server/llm/extractor";
-import { runProbe } from "@/server/llm/probe";
 import { labelSlots } from "@/server/pipeline/labeler";
+import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
 import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
 import { segment } from "@/server/pipeline/segmenter";
 import { getLexicon, getSchema } from "@/shared/data";
@@ -40,10 +39,12 @@ async function main() {
       let claims: RawClaim[] = [];
       let probe: ProbeSlot[] = [];
       if (useLlm) {
-        [claims, probe] = await Promise.all([
-          extractClaims(gold.text, schema),
-          runProbe(gold.text, schema),
-        ]);
+        const llm = await runExtractAndProbe(gold.text, schema);
+        if (llm.mode !== "full") {
+          throw llm.extractError;
+        }
+        claims = llm.claims;
+        probe = llm.probe;
       }
 
       const { items } = labelSlots({

@@ -368,4 +368,104 @@ describe("labelSlots", () => {
       expect(bySlot[slot].status).toBe("missing");
     }
   });
+
+  it("marks unclear when claim.value contradicts agreed probe normalized reading", () => {
+    const text = "Budget: $500 for a landing page";
+    const schema = makeSchema(["budget"]);
+    const claims: RawClaim[] = [
+      { slot: "budget", value: "$10,000", quote: "Budget: $500", start: 0, end: 12 },
+    ];
+    const probe: ProbeSlot[] = [
+      {
+        slot: "budget",
+        a: { value: "$500", normalized: "$500", effort: 1, quote: "Budget: $500" },
+        b: { value: "$500", normalized: "$500", effort: 1, quote: "Budget: $500" },
+      },
+    ];
+
+    const { items } = labelSlots({
+      text,
+      source: "request",
+      schema,
+      claims,
+      probe,
+      vagueHits: [],
+    });
+
+    expect(items[0]).toMatchObject({
+      slot: "budget",
+      status: "unclear",
+      confirmedBy: null,
+      value: null,
+      evidence: { quote: "Budget: $500", start: 0, end: 12, source: "request" },
+    });
+    expect(items[0].spread).toBeGreaterThanOrEqual(0.25);
+  });
+
+  it("normalizes underscores in probe readings when matching claim.value", () => {
+    const text = "We need 5 pages.";
+    const schema = makeSchema(["pages"]);
+    const claims: RawClaim[] = [
+      { slot: "pages", value: "5 pages", quote: "5 pages", start: 8, end: 15 },
+    ];
+    const probe: ProbeSlot[] = [
+      {
+        slot: "pages",
+        a: { value: "5 pages", normalized: "5_pages", effort: 2, quote: "5 pages" },
+        b: { value: "5 pages", normalized: "5_pages", effort: 2, quote: "5 pages" },
+      },
+    ];
+
+    const { items } = labelSlots({
+      text,
+      source: "request",
+      schema,
+      claims,
+      probe,
+      vagueHits: [],
+    });
+
+    expect(items[0]).toMatchObject({
+      slot: "pages",
+      status: "confirmed",
+      confirmedBy: "request",
+      value: "5 pages",
+      spread: 0,
+    });
+  });
+
+  it("prefers a clean grounded claim over an earlier vague verified claim", () => {
+    const text = "Need a cheap site; Budget: $500";
+    const schema = makeSchema(["budget"]);
+    const claims: RawClaim[] = [
+      { slot: "budget", value: "cheap", quote: "cheap", start: 7, end: 12 },
+      { slot: "budget", value: "$500", quote: "Budget: $500", start: 19, end: 31 },
+    ];
+    const probe: ProbeSlot[] = [
+      {
+        slot: "budget",
+        a: { value: "$500", normalized: "$500", effort: 1, quote: "Budget: $500" },
+        b: { value: "$500", normalized: "$500", effort: 1, quote: "Budget: $500" },
+      },
+    ];
+    const vagueHits: VagueHit[] = [{ term: "cheap", start: 7, end: 12 }];
+
+    const { items } = labelSlots({
+      text,
+      source: "request",
+      schema,
+      claims,
+      probe,
+      vagueHits,
+    });
+
+    expect(items[0]).toMatchObject({
+      slot: "budget",
+      status: "confirmed",
+      confirmedBy: "request",
+      value: "$500",
+      evidence: { quote: "Budget: $500", start: 19, end: 31, source: "request" },
+      spread: 0,
+    });
+  });
 });

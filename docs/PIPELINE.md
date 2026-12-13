@@ -16,12 +16,13 @@
     claim exists?
       yes -> quote verified?
                no  -> reject and log, then treat as "no claim"
-               yes -> quote contains vague term? yes -> UNCLEAR
-                      A and B agree?             no  -> UNCLEAR
-                      otherwise                         CONFIRMED
+               yes -> prefer clean grounded claim over vague/mismatched claims:
+                      quote contains vague term?   yes -> UNCLEAR
+                      A & B agree and match value? no  -> UNCLEAR
+                      otherwise                          CONFIRMED
       no  -> either reader has a verified textual hint? yes -> UNCLEAR
                                                         no  -> MISSING
-Missing probe data counts as disagreement. Reader quotes go through the same verifier.
+Missing probe data or `claim.value` mismatches against agreed Reader A/B normalized readings count as disagreement. Reader quotes go through the same verifier.
 
 ## Questions (Figure 6)
     candidates = Unclear + Missing

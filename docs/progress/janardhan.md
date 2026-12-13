@@ -62,8 +62,14 @@ Entry template:
 - Next: Wire Teja's `data/eval/replies/` fixtures into `reconcile.test.ts` and coordinate full-mode `npm run eval` once `sameer` fixes the token cap bug.
 - Blocked on: None
 
+## 2026-12-13 19:03 | janardhan/fix-analyze-allsettled
+- Done: Resolved the `Promise.all` resilience and documentation side of Issue #27: extracted `runExtractAndProbe()` (`Promise.allSettled`) in `src/server/pipeline/llm-stages.ts`, wired it into `src/app/api/analyze/route.ts` and `eval/run.ts` so `extractClaims` survives a `runProbe` failure (marked `unclear` by `labelSlots`) while `extractClaims` failures fall back cleanly, added 4 unit tests across `llm-stages.test.ts` and `route.test.ts`, and updated `docs/SYSTEM_DESIGN.md`, `docs/DATA_FLOW.md`, `HANDOFF.md`, `docs/handoff/janardhan.md` (with a request to `sameer` for the fallback `GROQ_MODEL` in `src/server/llm/client.ts`), and `PROGRESS.md`.
+- Commits: `eb70c54` [critical] survive runProbe failure via Promise.allSettled; `cf6ef56` [major] cover runProbe failure survival and rules_only fallback
+- Next: Have `sameer` update the fallback `GROQ_MODEL` default in `src/server/llm/client.ts`, verify full-mode `npm run eval`, and wire `data/eval/replies/` fixtures into `reconcile.test.ts`.
+- Blocked on: None (PR ready for Issue #27)
+
 ## 2026-12-13 19:31 | janardhan/fix-reconcile-ambiguity
 - Done: Fixed Issue #30 in `src/server/pipeline/reconcile.ts` and `src/app/api/reconcile/route.ts`: settled (`confirmed`/`user_set`) items now flag conflicts on contradicting reply claims regardless of vagueness (carrying the vague quote in `Conflict.evidence`), `reconcile()` checks non-lexicon ambiguous phrases and optional `ProbeSlot[]` agreement before promoting `missing`/`unclear` slots to `confirmed`, and `/api/reconcile` runs `extractReplyClaims` + `runProbe` via `Promise.allSettled`; added 3 new unit tests across `reconcile.test.ts` and `src/app/api/reconcile/route.test.ts`, and updated `docs/DATA_FLOW.md`, `HANDOFF.md`, `docs/handoff/janardhan.md`, and `PROGRESS.md`.
-- Commits: fix + test + docs commits on `janardhan/fix-reconcile-ambiguity`
+- Commits: `463a04d` [major] flag vague settled conflicts and gate promotion with probe/ambiguity checks; `4d8fd30` [major] cover vague settled conflicts, ambiguous phrases, and probe disagreement; `a903ed1` [minor] document reply probe gating and sync progress
 - Next: Open PR for Issue #30 and merge into `main`.
 - Blocked on: None
