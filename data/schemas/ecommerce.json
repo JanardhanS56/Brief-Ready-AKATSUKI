@@ -77,7 +77,12 @@
         "friendly": "Which payment methods should customers be able to use at checkout?",
         "formal": "Which payment gateways and checkout methods must be supported?"
       },
-      "options": ["Stripe / Razorpay / UPI", "WhatsApp / UPI screenshot", "PayPal", "COD / bank transfer"]
+      "options": [
+        "Stripe / Razorpay / UPI",
+        "WhatsApp / UPI screenshot",
+        "PayPal",
+        "COD / bank transfer"
+      ]
     },
     {
       "id": "shipping_tax",
@@ -137,7 +142,12 @@
         "friendly": "Does the store need to sync with any shipping, accounting, or email tools?",
         "formal": "Which external inventory, fulfillment, or marketing integrations are needed?"
       },
-      "options": ["email / WhatsApp orders only", "courier / shipping API", "CRM, accounting, or ERP sync", "none needed"]
+      "options": [
+        "email / WhatsApp orders only",
+        "courier / shipping API",
+        "CRM, accounting, or ERP sync",
+        "none needed"
+      ]
     },
     {
       "id": "deadline",

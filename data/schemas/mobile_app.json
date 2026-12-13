@@ -60,7 +60,12 @@
         "friendly": "What key features must the first version include?",
         "formal": "Which core functional requirements must be included in the initial release?"
       },
-      "options": ["login / accounts", "push & WhatsApp/email alerts", "payments / receipts", "offline mode & sync"]
+      "options": [
+        "login / accounts",
+        "push & WhatsApp/email alerts",
+        "payments / receipts",
+        "offline mode & sync"
+      ]
     },
     {
       "id": "backend_api",
@@ -120,7 +125,12 @@
         "friendly": "Should the app connect to any external tools like Maps, Stripe, or Firebase?",
         "formal": "Which third-party APIs or SDK integrations are required?"
       },
-      "options": ["Firebase / auth & push", "Maps, camera, or payments", "custom third-party APIs", "none needed"]
+      "options": [
+        "Firebase / auth & push",
+        "Maps, camera, or payments",
+        "custom third-party APIs",
+        "none needed"
+      ]
     },
     {
       "id": "store_release",

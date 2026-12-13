@@ -48,7 +48,12 @@
         "friendly": "What should visitors be able to do on the site?",
         "formal": "Which core interactive features or user actions must the website support?"
       },
-      "options": ["just info pages", "contact form (emails you)", "live booking / user portal", "online orders / payments"]
+      "options": [
+        "just info pages",
+        "contact form (emails you)",
+        "live booking / user portal",
+        "online orders / payments"
+      ]
     },
     {
       "id": "content_owner",
@@ -120,7 +125,12 @@
         "friendly": "Should the site connect to any other tools or services?",
         "formal": "Which third-party services or integrations must be connected to the website?"
       },
-      "options": ["just contact emails", "WhatsApp / calendar alerts", "CRM, payments, or custom API", "none needed"]
+      "options": [
+        "just contact emails",
+        "WhatsApp / calendar alerts",
+        "CRM, payments, or custom API",
+        "none needed"
+      ]
     },
     {
       "id": "deadline",
