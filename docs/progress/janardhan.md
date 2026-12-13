@@ -61,3 +61,9 @@ Entry template:
 - Commits: pending commit on `janardhan/fix-segmenter-abbrev`
 - Next: Wire Teja's `data/eval/replies/` fixtures into `reconcile.test.ts` and coordinate full-mode `npm run eval` once `sameer` fixes the token cap bug.
 - Blocked on: None
+
+## 2026-12-13 19:31 | janardhan/fix-reconcile-ambiguity
+- Done: Fixed Issue #30 in `src/server/pipeline/reconcile.ts` and `src/app/api/reconcile/route.ts`: settled (`confirmed`/`user_set`) items now flag conflicts on contradicting reply claims regardless of vagueness (carrying the vague quote in `Conflict.evidence`), `reconcile()` checks non-lexicon ambiguous phrases and optional `ProbeSlot[]` agreement before promoting `missing`/`unclear` slots to `confirmed`, and `/api/reconcile` runs `extractReplyClaims` + `runProbe` via `Promise.allSettled`; added 3 new unit tests across `reconcile.test.ts` and `src/app/api/reconcile/route.test.ts`, and updated `docs/DATA_FLOW.md`, `HANDOFF.md`, `docs/handoff/janardhan.md`, and `PROGRESS.md`.
+- Commits: fix + test + docs commits on `janardhan/fix-reconcile-ambiguity`
+- Next: Open PR for Issue #30 and merge into `main`.
+- Blocked on: None

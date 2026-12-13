@@ -17,7 +17,8 @@
 
 ## Reconcile (Phase 3)
     reply -> mask -> /api/reconcile {reply, projectType, items(masked)}
-     -> extractReplyClaims -> reconcile (verify against reply, source="reply")
+     -> extractReplyClaims + runProbe (parallel, Promise.allSettled, Groq)
+     -> reconcile (verify against reply, source="reply"; probe + ambiguity checks; settled conflicts)
      -> promoted items, conflicts, new questions -> unmask -> UI
 Evidence with source "reply" has offsets into the reply, not the request.
 The browser masks items with the same map before sending them.
