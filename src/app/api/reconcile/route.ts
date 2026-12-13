@@ -10,7 +10,7 @@ import { getSchema } from "@/shared/data";
 const MAX_BODY_BYTES = 65_536;
 
 export async function POST(req: Request) {
-  const rate = checkRateLimit(getClientIp(req));
+  const rate = checkRateLimit(getClientIp(req), { namespace: "reconcile" });
   if (!rate.allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please wait and try again." },
