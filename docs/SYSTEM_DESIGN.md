@@ -8,15 +8,15 @@
 Error body: `{ "error": string }`. Never echo request text in errors.
 
 ## Modes
-- full: LLM stages succeeded.
-- rules_only: LLM failed or no key. Vague terms, Missing slots, template questions. Nothing Confirmed.
+- full: `extractClaims` succeeded (if `runProbe` fails, extracted claims survive and missing probe data marks them `unclear`).
+- rules_only: `extractClaims` failed or no key. Vague terms, Missing slots, template questions. Nothing Confirmed.
 - fixture: scaffold only. Remove once the route is wired.
 
 ## Limits and failure
 - Input cap: 4000 characters (`MAX_INPUT_CHARS`).
 - Rate limit per IP. In-memory on serverless is per instance, so best effort only.
 - LLM: timeout, bounded retry on 400/429, then rules_only.
-- Extraction and probe run in parallel.
+- Extraction and probe run in parallel via `Promise.allSettled` (`runExtractAndProbe`): a `runProbe` failure keeps `extractClaims` output as `unclear`, while an `extractClaims` failure falls back to `rules_only`.
 - Groq structured outputs do not stream, so show stage or loading state (docs/DECISIONS.md D-4).
 
 ## Security and privacy (plan section 11)
