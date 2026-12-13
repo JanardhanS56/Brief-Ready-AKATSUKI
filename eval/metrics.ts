@@ -69,6 +69,21 @@ export function cohensKappa(pairs: Array<{ gold: EvalLabel; pred: EvalLabel }>):
   return (observed - expected) / (1 - expected);
 }
 
+/** Formats error name/status/code safely without echoing request text or API keys. */
+export function formatSafeEvalError(err: unknown): string {
+  const name = err instanceof Error ? err.name : typeof err;
+  const parts = [name];
+  if (err && typeof err === "object") {
+    if ("status" in err && typeof err.status === "number") {
+      parts.push(`status=${err.status}`);
+    }
+    if ("code" in err && typeof err.code === "string" && err.code) {
+      parts.push(`code=${err.code}`);
+    }
+  }
+  return parts.join(" ");
+}
+
 export function computeEvalSummary(results: CaseEvalResult[]): EvalSummary {
   let crashes = 0;
   let confirmedTotal = 0;
