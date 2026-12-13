@@ -1,5 +1,8 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { LedgerItem, ProbeSlot, RawClaim } from "@/contracts";
+import type { LedgerItem, ProbeSlot, ProjectType, RawClaim } from "@/contracts";
+import { getSchema } from "@/shared/data";
 import { reconcile } from "./reconcile";
 
 const makeItem = (overrides: Partial<LedgerItem> & { slot: string }): LedgerItem => ({
@@ -256,5 +259,132 @@ describe("reconcile", () => {
       readings: { A: "5 pages", B: "5 pages + blog" },
     });
     expect(withDisagreeingProbe.items[1].spread).toBeGreaterThanOrEqual(0.25);
+  });
+
+  it("reconciles all 7 P3.1 real reply fixtures (data/eval/replies/001..007)", () => {
+    type ReplyFixture = {
+      id: string;
+      slug: string;
+      projectType: ProjectType;
+      labels: Record<string, "confirmed" | "unclear" | "missing">;
+      reply: string;
+      expectedPromotedSlots: string[];
+      expectedConflictSlots: string[];
+    };
+
+    const dir = "data/eval/replies";
+    const files = readdirSync(dir)
+      .filter((f) => f.endsWith(".json"))
+      .sort();
+    expect(files).toHaveLength(7);
+
+    const claimsById: Record<string, RawClaim[]> = {
+      "001": [{ slot: "visual_style", value: "greyscale", quote: "greyscale", start: 0, end: 0 }],
+      "002": [],
+      "003": [
+        {
+          slot: "features",
+          value: "MVP without multi-language support",
+          quote: "doesn't include multi-language support",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "integrations",
+          value: "no Polylang plugin knowledge",
+          quote: "don't know anything about the Polylang plugin",
+          start: 0,
+          end: 0,
+        },
+      ],
+      "004": [
+        {
+          slot: "pages",
+          value: "Calendar page and About section",
+          quote: "Calendar page",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "integrations",
+          value: "integrate main calendar",
+          quote: "integrate it into the Calendar page",
+          start: 0,
+          end: 0,
+        },
+      ],
+      "005": [
+        {
+          slot: "backend_api",
+          value: "general API for bounties database",
+          quote: "build a general API for interacting with the bounties database",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "deliverable",
+          value: "mobile-friendly website",
+          quote: "Yep, sure can!",
+          start: 0,
+          end: 0,
+        },
+        { slot: "platforms", value: "web", quote: "Yep, sure can!", start: 0, end: 0 },
+        {
+          slot: "store_release",
+          value: "web only (no app store)",
+          quote: "Yep, sure can!",
+          start: 0,
+          end: 0,
+        },
+      ],
+      "006": [],
+      "007": [
+        {
+          slot: "deliverable",
+          value: "at least 10 pages of copy",
+          quote: "at least 10 pages of copy",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "budget",
+          value: "$1,500 (up to $2,000)",
+          quote: "$1,500 but this could be increased to $2,000",
+          start: 0,
+          end: 0,
+        },
+      ],
+    };
+
+    for (const file of files) {
+      const fixture = JSON.parse(readFileSync(join(dir, file), "utf8")) as ReplyFixture;
+      const schema = getSchema(fixture.projectType);
+      const items: LedgerItem[] = schema.slots.map((slot) => {
+        const status = fixture.labels[slot.id] ?? "missing";
+        return makeItem({
+          slot: slot.id,
+          label: slot.label,
+          status,
+          confirmedBy: status === "confirmed" ? "request" : null,
+          value: status === "confirmed" ? `existing ${slot.id}` : null,
+          spread: status === "confirmed" ? 0 : status === "unclear" ? 0.5 : 1,
+        });
+      });
+
+      const res = reconcile(fixture.reply, items, claimsById[fixture.id] ?? []);
+      const promoted = res.items
+        .filter((item, idx) => item.status === "confirmed" && items[idx].status !== "confirmed")
+        .map((item) => item.slot);
+      expect(promoted, fixture.slug).toEqual(fixture.expectedPromotedSlots);
+
+      const expectedConflicts =
+        fixture.id === "007"
+          ? fixture.expectedConflictSlots.filter((s) => fixture.labels[s] === "confirmed")
+          : fixture.expectedConflictSlots;
+      expect(
+        res.conflicts.map((c) => c.slot),
+        fixture.slug,
+      ).toEqual(expectedConflicts);
+    }
   });
 });
