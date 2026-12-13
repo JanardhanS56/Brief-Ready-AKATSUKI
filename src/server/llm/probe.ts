@@ -36,6 +36,7 @@ export async function runProbe(
     user,
     schema: ProbeResponse,
     schemaName: "run_probe",
+    maxTokens: 4096,
   });
 
   const bySlot = new Map<string, ProbeSlot>();
