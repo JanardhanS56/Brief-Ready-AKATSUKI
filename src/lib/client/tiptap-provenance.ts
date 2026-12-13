@@ -141,3 +141,70 @@ export function buildBriefDocument(items: LedgerItem[]): JSONContent {
 
   return { type: "doc", content };
 }
+
+function renderInlineMarkdown(nodes: JSONContent[] | undefined): string {
+  if (!nodes) return "";
+  return nodes
+    .map((node) => {
+      if (node.type === "hardBreak") return "\n";
+      const text = node.text ?? renderInlineMarkdown(node.content);
+      if (!text) return "";
+      const marks = node.marks ?? [];
+      if (marks.some((m) => m.type === "code")) return `\`${text}\``;
+      const hasBold = marks.some((m) => m.type === "bold");
+      const hasItalic = marks.some((m) => m.type === "italic");
+      if (!hasBold && !hasItalic) return text;
+      const leading = text.match(/^\s*/)?.[0] ?? "";
+      const trailing = text.match(/\s*$/)?.[0] ?? "";
+      const core = text.slice(leading.length, text.length - trailing.length);
+      if (!core) return text;
+      let out = core;
+      if (hasBold) out = `**${out}**`;
+      if (hasItalic) out = `*${out}*`;
+      return `${leading}${out}${trailing}`;
+    })
+    .join("");
+}
+
+/** Converts an edited TipTap `JSONContent` brief document back into Markdown. */
+export function briefDocToMarkdown(doc: JSONContent): string {
+  const lines: string[] = [];
+  let inChecklist = false;
+
+  for (const node of doc.content ?? []) {
+    if (node.type === "heading") {
+      const text = renderInlineMarkdown(node.content).trim();
+      const level = Number(node.attrs?.level ?? 2);
+      const hashes = "#".repeat(Math.min(6, Math.max(1, level <= 3 ? 2 : level)));
+      inChecklist = text.toLowerCase().includes("checklist");
+      if (lines.length > 0) lines.push("");
+      lines.push(`${hashes} ${text}`, "");
+      continue;
+    }
+
+    if (node.type === "paragraph") {
+      const text = renderInlineMarkdown(node.content).trim();
+      if (!text) continue;
+      if (text.startsWith("**") && text.includes(":**")) {
+        lines.push(`- ${text}`);
+      } else {
+        lines.push(text);
+      }
+      continue;
+    }
+
+    if (node.type === "bulletList" || node.type === "orderedList") {
+      (node.content ?? []).forEach((li, idx) => {
+        const text = (li.content ?? [])
+          .map((child) => renderInlineMarkdown(child.content).trim())
+          .filter(Boolean)
+          .join(" ");
+        if (!text) return;
+        const prefix = node.type === "orderedList" ? `${idx + 1}. ` : inChecklist ? "- [ ] " : "- ";
+        lines.push(`${prefix}${text}`);
+      });
+    }
+  }
+
+  return lines.join("\n").trim();
+}

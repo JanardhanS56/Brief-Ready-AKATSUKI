@@ -9,7 +9,11 @@ import {
   formatQuestionsMessage,
   type QuestionTone,
 } from "@/lib/client/clipboard";
-import { buildBriefDocument, ProvenanceMark } from "@/lib/client/tiptap-provenance";
+import {
+  briefDocToMarkdown,
+  buildBriefDocument,
+  ProvenanceMark,
+} from "@/lib/client/tiptap-provenance";
 import { composeBrief, formatBriefMarkdown, formatBriefPlain, TBC } from "@/shared/composer";
 
 export interface BriefEditorPaneProps {
@@ -72,7 +76,10 @@ export function BriefEditorPane({
   async function handleCopy(kind: Exclude<CopyNotice, null | "failed">) {
     let textToCopy = "";
     if (kind === "markdown") {
-      textToCopy = formatBriefMarkdown(brief);
+      textToCopy =
+        editorModified && editor
+          ? briefDocToMarkdown(editor.getJSON())
+          : formatBriefMarkdown(brief);
     } else if (kind === "plain") {
       textToCopy =
         editorModified && editor
