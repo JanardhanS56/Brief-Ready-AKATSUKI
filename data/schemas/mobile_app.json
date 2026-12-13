@@ -60,7 +60,7 @@
         "friendly": "What key features must the first version include?",
         "formal": "Which core functional requirements must be included in the initial release?"
       },
-      "options": ["login / accounts", "push notifications", "payments", "offline mode"]
+      "options": ["login / accounts", "push & WhatsApp/email alerts", "payments / receipts", "offline mode & sync"]
     },
     {
       "id": "backend_api",
@@ -113,14 +113,14 @@
     {
       "id": "integrations",
       "label": "Third-party SDKs / APIs",
-      "criticality": 1,
-      "blocks": [],
+      "criticality": 2,
+      "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
         "friendly": "Should the app connect to any external tools like Maps, Stripe, or Firebase?",
         "formal": "Which third-party APIs or SDK integrations are required?"
       },
-      "options": []
+      "options": ["Firebase / auth & push", "Maps, camera, or payments", "custom third-party APIs", "none needed"]
     },
     {
       "id": "store_release",

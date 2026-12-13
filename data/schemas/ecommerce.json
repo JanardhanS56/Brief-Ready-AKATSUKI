@@ -60,7 +60,12 @@
         "friendly": "Beyond cart and checkout, what store features do you need?",
         "formal": "Which core storefront and checkout capabilities are required?"
       },
-      "options": ["cart & checkout", "customer accounts", "discounts / coupons", "subscriptions"]
+      "options": [
+        "standard cart & checkout",
+        "custom product variants / bundles",
+        "customer accounts & order history",
+        "subscriptions / recurring orders"
+      ]
     },
     {
       "id": "payments",
@@ -72,7 +77,7 @@
         "friendly": "Which payment methods should customers be able to use at checkout?",
         "formal": "Which payment gateways and checkout methods must be supported?"
       },
-      "options": ["Stripe / Razorpay", "PayPal", "COD / bank transfer"]
+      "options": ["Stripe / Razorpay / UPI", "WhatsApp / UPI screenshot", "PayPal", "COD / bank transfer"]
     },
     {
       "id": "shipping_tax",
@@ -125,14 +130,14 @@
     {
       "id": "integrations",
       "label": "Inventory / shipping / marketing integrations",
-      "criticality": 1,
-      "blocks": [],
+      "criticality": 2,
+      "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
         "friendly": "Does the store need to sync with any shipping, accounting, or email tools?",
         "formal": "Which external inventory, fulfillment, or marketing integrations are needed?"
       },
-      "options": []
+      "options": ["email / WhatsApp orders only", "courier / shipping API", "CRM, accounting, or ERP sync", "none needed"]
     },
     {
       "id": "deadline",

@@ -60,7 +60,7 @@
         "friendly": "Does the page need any interactive parts like forms, pricing toggles, or video?",
         "formal": "Which interactive elements or embeds are required on the page?"
       },
-      "options": ["contact / signup form", "calendar embed", "pricing toggle", "video / animations"]
+      "options": ["contact / signup form", "calendar embed", "interactive pricing / estimator", "video / animations"]
     },
     {
       "id": "content_owner",
@@ -101,14 +101,14 @@
     {
       "id": "integrations",
       "label": "Analytics & email tools",
-      "criticality": 1,
-      "blocks": [],
+      "criticality": 2,
+      "blocks": ["budget", "deadline"],
       "mergeGroup": null,
       "question": {
         "friendly": "Should leads or events connect to an email tool or analytics pixel?",
         "formal": "Which analytics or email marketing integrations are required?"
       },
-      "options": ["Google Analytics / pixel", "Mailchimp / HubSpot", "none needed"]
+      "options": ["simple email alerts", "Mailchimp / HubSpot CRM sync", "Google Analytics / pixel", "none needed"]
     },
     {
       "id": "hosting",
