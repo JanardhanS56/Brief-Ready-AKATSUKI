@@ -113,7 +113,11 @@
         "friendly": "Do you already have a domain and hosting set up?",
         "formal": "Do you have an existing domain name and hosting environment ready?"
       },
-      "options": ["yes", "no"]
+      "options": [
+        "you provide domain & hosting",
+        "I set up (client pays host)",
+        "free / static hosting"
+      ]
     },
     {
       "id": "integrations",
@@ -166,7 +170,7 @@
         "friendly": "How many rounds of changes do you expect?",
         "formal": "How many revision rounds should be included in the scope?"
       },
-      "options": []
+      "options": ["1 round", "2 rounds", "3+ rounds"]
     },
     {
       "id": "acceptance",
@@ -178,7 +182,7 @@
         "friendly": "What must be true for you to call the site finished?",
         "formal": "What are the acceptance criteria for final sign-off?"
       },
-      "options": []
+      "options": ["deployed live cleanly", "client lead sign-off", "all listed pages work"]
     }
   ]
 }

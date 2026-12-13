@@ -130,7 +130,11 @@
         "friendly": "Do you already have a domain and hosting ready?",
         "formal": "Do you have an existing domain and hosting environment?"
       },
-      "options": ["yes, ready", "no, need setup"]
+      "options": [
+        "you provide domain & hosting",
+        "I set up (client pays host)",
+        "free static hosting"
+      ]
     },
     {
       "id": "deadline",

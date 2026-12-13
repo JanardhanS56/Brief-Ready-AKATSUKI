@@ -216,6 +216,10 @@
     {
       "term": "high-converting",
       "category": "style"
+    },
+    {
+      "term": "like my competitor",
+      "category": "scope"
     }
   ]
 }
