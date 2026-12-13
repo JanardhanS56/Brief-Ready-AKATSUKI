@@ -59,14 +59,23 @@ For detailed technical specifications, see:
 
 Measured on the repository's `20`-case gold benchmark (`data/eval/gold/`, spanning `7` project types plus edge cases for empty-ish, very long, non-English, prompt-injection, and complete requests) and `30`-request human annotation study:
 
-| Benchmark                                        | Result                                               | Scope                                                                     |
-| ------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------- |
-| **Unsupported Confirmed rate (full LLM)**        | **`0%` (`0` unsupported)**                           | `npm run eval:full` (`20` gold cases, `0` crashes, `openai/gpt-oss-120b`) |
-| **Missing-slot recall (full LLM)**               | **`86.4%` (`0.864`)**                                | `npm run eval:full` (`20` gold cases, target `>= 85%`)                    |
-| **Tool vs. gold Cohen's κ (full LLM)**           | **`0.3279`**                                         | `npm run eval:full` (`20` gold cases)                                     |
-| **Unsupported Confirmed rate (`rules_only` CI)** | **`0%` (`0` unsupported)**                           | `npm run eval` (`20` gold cases, `0` crashes)                             |
-| **Human–human annotation agreement**             | **`74.69%` (`298/399`), `κ = 0.6180`**               | `30` corpus requests independently labeled across `7` schemas             |
-| **Automated test suite**                         | **`36` Vitest files (`152` tests) + Playwright E2E** | `npm run check` & `npm run e2e`                                           |
+| Benchmark                                        | Result                                               | Scope                                                                                                                 |
+| ------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Unsupported Confirmed rate (full LLM)**        | **`0%` (`0` unsupported)**                           | `npm run eval:full` (`20` gold cases, `0` crashes, `openai/gpt-oss-120b`)                                             |
+| **Missing-slot recall (full LLM)**               | **`86.4%` (`0.864`)**                                | `npm run eval:full` (`20` gold cases, target `>= 85%`)                                                                |
+| **Tool vs. gold Cohen's κ (full LLM)**           | **`0.3279`**                                         | `npm run eval:full` (`20` gold cases)                                                                                 |
+| **Unsupported Confirmed rate (`rules_only` CI)** | **`0%` (`0` unsupported)**                           | `npm run eval` (`20` gold cases, `0` crashes)                                                                         |
+| **Human–human annotation agreement**             | **`74.69%` (`298/399`), `κ = 0.6180`**               | `30` corpus requests independently labeled across `7` schemas                                                         |
+| **Primary interviews (P2.4)**                    | **`13/13` positive on `5–7` MC**                     | `5` solo freelancers, `4` agencies, `4` student teams ([summary](./docs/dev/research/p2.4-summary.md))                |
+| **Practitioner survey (P2.4)**                   | **`50%–100%` vague (`80%` median)**                  | `25` responses (`22` numeric + `3/3` "always"; `25/30+` target, [CSV](./docs/dev/research/p2.4-survey-responses.csv)) |
+| **Automated test suite**                         | **`36` Vitest files (`152` tests) + Playwright E2E** | `npm run check` & `npm run e2e`                                                                                       |
+
+### Current Scope & Limitations
+
+- **Export & editor sync:** The Draft Brief exports as **Markdown** and **plain text** only (no PDF/DOCX export yet). Typing manual free-form edits inside the TipTap editor pauses automatic updates from the Decision Ledger until `Reset from ledger` is clicked, and those custom TipTap prose edits (along with unresolved reply conflict banners) are not persisted across reloads by the opt-in `localStorage` draft toggle.
+- **Language coverage:** Request classification (`7` project types) and the `55`-term vague lexicon target English requests; non-English or code-mixed inputs do not crash, but fall back to the generic `other` schema unless overridden manually.
+- **Fallback & privacy boundaries:** When `GROQ_API_KEY` is unavailable or Groq fails, `/api/analyze` switches to deterministic `rules_only` mode (showing vague terms and schema questions, without semantic slot confirmation or reply extraction). Client-side PII masking handles emails, URLs, and phones deterministically, while person names rely on greeting/sign-off heuristics rather than full NER (`D-7`).
+- **Rate limiting & human testing:** The `20 req/min` per-IP limit uses in-memory serverless state (best-effort per instance without Redis). Timed `5`-session live website usability benchmarks (`P4.1`) remain open.
 
 ---
 
