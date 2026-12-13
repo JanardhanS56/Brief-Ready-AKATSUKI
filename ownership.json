@@ -13,6 +13,7 @@
         "docs/ARCHITECTURE.md", "docs/SYSTEM_DESIGN.md", "docs/PIPELINE.md", "docs/DATA_FLOW.md",
         "docs/WORKING.md", "docs/FEATURES.md", "docs/CONTRACTS.md",
         "docs/DECISIONS.md", "docs/EVALUATION.md", "docs/BriefReady_Plan.pdf",
+        "docs/Updated plan PDF for BriefReady.pdf",
         "package.json", "package-lock.json", "tsconfig.json", "next.config.ts", "postcss.config.mjs",
         "vitest.config.ts", ".prettierrc", ".prettierignore", ".editorconfig", ".gitattributes",
         ".gitignore", ".env.example"
