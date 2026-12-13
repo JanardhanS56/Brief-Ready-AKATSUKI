@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { LedgerItem, RawClaim } from "@/contracts";
+import type { LedgerItem, ProbeSlot, RawClaim } from "@/contracts";
 import { reconcile } from "./reconcile";
 
 const makeItem = (overrides: Partial<LedgerItem> & { slot: string }): LedgerItem => ({
@@ -158,5 +158,103 @@ describe("reconcile", () => {
         evidence: { quote: "10 pages", start: 8, end: 16, source: "reply" },
       },
     ]);
+  });
+
+  it("flags conflicts when a vague reply contradicts a confirmed or user_set slot", () => {
+    const reply = "Actually let's make the launch date flexible / soon.";
+    const items: LedgerItem[] = [
+      makeItem({
+        slot: "deadline",
+        status: "confirmed",
+        confirmedBy: "request",
+        value: "May 20",
+        evidence: { quote: "May 20", start: 0, end: 6, source: "request" },
+        spread: 0,
+      }),
+      makeItem({
+        slot: "budget",
+        status: "user_set",
+        confirmedBy: null,
+        value: "$2000",
+        spread: 0,
+      }),
+    ];
+    const claims: RawClaim[] = [
+      {
+        slot: "deadline",
+        value: "flexible / soon",
+        quote: "flexible / soon",
+        start: 36,
+        end: 51,
+      },
+      {
+        slot: "budget",
+        value: "soon",
+        quote: "soon",
+        start: 47,
+        end: 51,
+      },
+    ];
+
+    const result = reconcile(reply, items, claims);
+    expect(result.items[0]).toMatchObject({ status: "confirmed", value: "May 20" });
+    expect(result.items[1]).toMatchObject({ status: "user_set", value: "$2000" });
+    expect(result.conflicts).toEqual([
+      {
+        slot: "deadline",
+        existing: "May 20",
+        incoming: "flexible / soon",
+        evidence: { quote: "flexible / soon", start: 36, end: 51, source: "reply" },
+      },
+      {
+        slot: "budget",
+        existing: "$2000",
+        incoming: "soon",
+        evidence: { quote: "soon", start: 47, end: 51, source: "reply" },
+      },
+    ]);
+  });
+
+  it("marks missing/unclear as unclear for non-lexicon ambiguous phrases or probe disagreement", () => {
+    const reply = "Launch in May or June with 1-2 weeks of prep and 5 pages.";
+    const items: LedgerItem[] = [
+      makeItem({ slot: "deadline", status: "missing" }),
+      makeItem({ slot: "pages", status: "missing" }),
+    ];
+    const claims: RawClaim[] = [
+      { slot: "deadline", value: "May or June", quote: "May or June", start: 10, end: 21 },
+      { slot: "pages", value: "5 pages", quote: "5 pages", start: 49, end: 56 },
+    ];
+
+    const withoutProbe = reconcile(reply, items, claims);
+    expect(withoutProbe.items[0]).toMatchObject({
+      slot: "deadline",
+      status: "unclear",
+      confirmedBy: null,
+      value: null,
+    });
+    expect(withoutProbe.items[1]).toMatchObject({
+      slot: "pages",
+      status: "confirmed",
+      confirmedBy: "reply",
+      value: "5 pages",
+    });
+
+    const probe: ProbeSlot[] = [
+      {
+        slot: "pages",
+        a: { value: "5 pages", normalized: "5_pages", effort: 2, quote: "5 pages" },
+        b: { value: "5 pages + blog", normalized: "6_pages", effort: 3, quote: "5 pages" },
+      },
+    ];
+    const withDisagreeingProbe = reconcile(reply, items, claims, probe);
+    expect(withDisagreeingProbe.items[1]).toMatchObject({
+      slot: "pages",
+      status: "unclear",
+      confirmedBy: null,
+      value: null,
+      readings: { A: "5 pages", B: "5 pages + blog" },
+    });
+    expect(withDisagreeingProbe.items[1].spread).toBeGreaterThanOrEqual(0.25);
   });
 });

@@ -7,7 +7,7 @@ Code for all 4 engineering phases (`janardhan`, `sameer`, `nikhil`), P2.4 Vercel
 ## What works today
 - Live app deployed at `https://brief-ready-akatsuki.vercel.app/` and `npm run dev` serves the full three-pane workspace (`BriefWorkspace` with TipTap provenance editor, Builder edits/revert, friendly/formal copy, opt-in localStorage drafts, reply reconciliation, a11y, and loading/error/`rules_only` states).
 - `POST /api/analyze` runs Stages 0-7 (`segment`, `findVagueTerms`, `parseEntities`, `classifyProject`, `runExtractAndProbe` via `Promise.allSettled([extractClaims, runProbe])` with Groq `json_schema`, probe-failure survival as `unclear`, and `rules_only` fallback on extraction failure/missing key, `labelSlots`, `compileQuestions`), per-IP rate limiting, `32 KiB` body cap, and safe errors.
-- `POST /api/reconcile` runs `extractReplyClaims`, `reconcile` (`source="reply"`, preserves `user_set`, flags conflicts), and `compileQuestions` with per-IP rate limiting.
+- `POST /api/reconcile` runs `extractReplyClaims` + `runProbe` (`Promise.allSettled`), `reconcile` (`source="reply"`, preserves `user_set`, flags conflicts even on vague reply contradictions, checks non-lexicon ambiguity and probe agreement before promoting), and `compileQuestions` with per-IP rate limiting.
 - `maskPII` / `unmaskResponse`, `composeBrief` (checklist + `(Builder decision)`), `userEdit`, `revert`, and `eval` harness metrics + Cohen's kappa are implemented and tested (`npm run check` passes 35 test files / 129 tests; `npm run eval` runs 20 gold cases in `data/eval/gold/`).
 - All 7 schemas (`version: 1`, distinct `friendly`/`formal` questions), `52` anonymized corpus requests, `46`-term vague lexicon, `30` `teja` annotations, and `20` gold eval cases are merged on `main`.
 
