@@ -26,4 +26,5 @@
   - `52` anonymized real requests across `7` `v1` schemas (`46` corpus-grounded vague terms).
   - `P2.2` human–human agreement on `30` requests (`399` slot pairs): **`74.69%` (`298/399`), Cohen's `κ = 0.6180`** (only `1/399` crossed `confirmed↔missing`).
   - `20` gold eval cases (including `5` edge cases): **`0` crashes, `0%` unsupported Confirmed rate** (`rules_only` CI eval).
-  - Full-mode LLM eval & 5 usability session timings: `[AWAITING INPUT: full-mode npm run eval metrics + docs/user-testing/README.md#L24 Aggregate timings & % would send]`.
+  - `20` gold eval cases (`npm run eval:full` on `openai/gpt-oss-120b`): **`0` crashes, `0%` unsupported Confirmed rate, `86.4%` missing-slot recall (`0.864`), `κ = 0.3279`**.
+  - `5` usability session timings: `[AWAITING INPUT: docs/user-testing/README.md#L24 Aggregate timings & % would send]`.
