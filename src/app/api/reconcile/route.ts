@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { type RawClaim, ReconcileRequest, ReconcileResponse } from "@/contracts";
+import { type ProbeSlot, type RawClaim, ReconcileRequest, ReconcileResponse } from "@/contracts";
+import { runProbe } from "@/server/llm/probe";
 import { extractReplyClaims } from "@/server/llm/reply-extractor";
 import { checkRateLimit, getClientIp } from "@/server/pipeline/rate-limit";
 import { reconcile } from "@/server/pipeline/reconcile";
@@ -47,15 +48,17 @@ export async function POST(req: Request) {
     const schema = getSchema(projectType);
 
     let claims: RawClaim[] = [];
+    let probe: ProbeSlot[] | undefined;
     if (process.env.GROQ_API_KEY?.trim()) {
-      try {
-        claims = await extractReplyClaims(reply, schema, items);
-      } catch {
-        claims = [];
-      }
+      const [claimsRes, probeRes] = await Promise.allSettled([
+        extractReplyClaims(reply, schema, items),
+        runProbe(reply, schema),
+      ]);
+      claims = claimsRes.status === "fulfilled" ? claimsRes.value : [];
+      probe = probeRes.status === "fulfilled" ? probeRes.value : [];
     }
 
-    const { items: nextItems, conflicts } = reconcile(reply, items, claims);
+    const { items: nextItems, conflicts } = reconcile(reply, items, claims, probe);
     const questions = compileQuestions(nextItems, schema);
 
     const payload = ReconcileResponse.parse({
