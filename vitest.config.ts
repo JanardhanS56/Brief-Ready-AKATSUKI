@@ -9,6 +9,8 @@ export default defineConfig({
     },
   },
   test: {
+    pool: "threads",
+    isolate: true,
     include: [
       "src/**/*.test.ts",
       "data/**/*.test.ts",
