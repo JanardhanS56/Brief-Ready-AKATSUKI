@@ -3,14 +3,14 @@ import { AnalyzeRequest, AnalyzeResponse, type ProbeSlot, type RawClaim } from "
 import { classifyProject } from "@/server/pipeline/classifier";
 import { labelSlots } from "@/server/pipeline/labeler";
 import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
-import { checkRateLimit, getClientIp, MAX_BODY_BYTES } from "@/server/pipeline/rate-limit";
+import { checkRateLimitAsync, getClientIp, MAX_BODY_BYTES } from "@/server/pipeline/rate-limit";
 import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
 import { segment } from "@/server/pipeline/segmenter";
 import { compileQuestions } from "@/server/questions/compiler";
 import { getLexicon, getSchema } from "@/shared/data";
 
 export async function POST(req: Request) {
-  const rate = checkRateLimit(getClientIp(req), { namespace: "analyze" });
+  const rate = await checkRateLimitAsync(getClientIp(req), { namespace: "analyze" });
   if (!rate.allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please wait and try again." },

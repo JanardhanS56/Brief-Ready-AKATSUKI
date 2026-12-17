@@ -387,4 +387,182 @@ describe("reconcile", () => {
       ).toEqual(expectedConflicts);
     }
   });
+
+  it("flags conflicts without overwriting user_set when structured tap-to-answer lines contradict it", () => {
+    const reply = [
+      "Client answers:",
+      "- Budget: $1,500",
+      "- Deadline: June 30, 2027",
+      "- Pages: 5 pages",
+    ].join("\n");
+    const items: LedgerItem[] = [
+      makeItem({
+        slot: "budget",
+        status: "user_set",
+        confirmedBy: null,
+        value: "$3,000",
+        spread: 0,
+      }),
+      makeItem({
+        slot: "deadline",
+        status: "user_set",
+        confirmedBy: null,
+        value: "June 30 2027",
+        spread: 0,
+      }),
+      makeItem({ slot: "pages", status: "missing" }),
+    ];
+    const claims: RawClaim[] = [
+      { slot: "budget", value: "$1,500", quote: "- Budget: $1,500", start: 0, end: 0 },
+      { slot: "deadline", value: "June 30, 2027", quote: "June 30, 2027", start: 0, end: 0 },
+      { slot: "pages", value: "5 pages", quote: "5 pages", start: 0, end: 0 },
+    ];
+    const probe: ProbeSlot[] = [
+      {
+        slot: "pages",
+        a: { value: "5 pages", normalized: "5_pages", effort: 2, quote: "5 pages" },
+        b: { value: "5 pages", normalized: "5 pages", effort: 2, quote: "5 pages" },
+      },
+    ];
+
+    const res = reconcile(reply, items, claims, probe);
+
+    expect(res.items[0]).toMatchObject({ slot: "budget", status: "user_set", value: "$3,000" });
+    expect(res.items[1]).toMatchObject({
+      slot: "deadline",
+      status: "user_set",
+      value: "June 30 2027",
+    });
+    expect(res.items[2]).toMatchObject({
+      slot: "pages",
+      status: "confirmed",
+      confirmedBy: "reply",
+      value: "5 pages",
+      evidence: { quote: "5 pages", source: "reply" },
+    });
+    expect(res.conflicts).toHaveLength(1);
+    expect(res.conflicts[0]).toMatchObject({
+      slot: "budget",
+      existing: "$3,000",
+      incoming: "$1,500",
+      evidence: { quote: "- Budget: $1,500", source: "reply" },
+    });
+    expect(reply.slice(res.conflicts[0].evidence.start, res.conflicts[0].evidence.end)).toBe(
+      "- Budget: $1,500",
+    );
+  });
+
+  it("adds integrations and features in multi-point follow-ups alongside a confirmed scope slot", () => {
+    const reply =
+      "Confirmed on the online store scope. Please add Stripe checkout for integrations and wishlist tracking for features.";
+    const items: LedgerItem[] = [
+      makeItem({
+        slot: "deliverable",
+        status: "confirmed",
+        confirmedBy: "request",
+        value: "online store",
+        evidence: { quote: "online store", start: 0, end: 12, source: "request" },
+        spread: 0,
+      }),
+      makeItem({ slot: "integrations", status: "missing" }),
+      makeItem({ slot: "features", status: "unclear", spread: 0.5 }),
+    ];
+    const claims: RawClaim[] = [
+      { slot: "deliverable", value: "online store", quote: "online store", start: 0, end: 0 },
+      {
+        slot: "integrations",
+        value: "Stripe checkout",
+        quote: "Stripe checkout",
+        start: 0,
+        end: 0,
+      },
+      {
+        slot: "features",
+        value: "wishlist tracking",
+        quote: "wishlist tracking",
+        start: 0,
+        end: 0,
+      },
+    ];
+    const probe: ProbeSlot[] = [
+      {
+        slot: "integrations",
+        a: {
+          value: "Stripe checkout",
+          normalized: "stripe_checkout",
+          effort: 2,
+          quote: "Stripe checkout",
+        },
+        b: {
+          value: "Stripe checkout",
+          normalized: "stripe checkout",
+          effort: 2,
+          quote: "Stripe checkout",
+        },
+      },
+      {
+        slot: "features",
+        a: {
+          value: "wishlist tracking",
+          normalized: "wishlist_tracking",
+          effort: 2,
+          quote: "wishlist tracking",
+        },
+        b: {
+          value: "wishlist tracking",
+          normalized: "wishlist tracking",
+          effort: 2,
+          quote: "wishlist tracking",
+        },
+      },
+    ];
+
+    const turn1 = reconcile(reply, items, claims, probe);
+    expect(turn1.conflicts).toEqual([]);
+    expect(turn1.items[0]).toMatchObject({
+      slot: "deliverable",
+      status: "confirmed",
+      confirmedBy: "request",
+      value: "online store",
+    });
+    expect(turn1.items[1]).toMatchObject({
+      slot: "integrations",
+      status: "confirmed",
+      confirmedBy: "reply",
+      value: "Stripe checkout",
+      evidence: { quote: "Stripe checkout", source: "reply" },
+    });
+    expect(turn1.items[2]).toMatchObject({
+      slot: "features",
+      status: "confirmed",
+      confirmedBy: "reply",
+      value: "wishlist tracking",
+      evidence: { quote: "wishlist tracking", source: "reply" },
+    });
+
+    // Sequential follow-up contradicting a newly confirmed feature must flag Conflict without overwriting.
+    const followUp = "Actually replace wishlist tracking with order tracking only.";
+    const turn2 = reconcile(followUp, turn1.items, [
+      {
+        slot: "features",
+        value: "order tracking only",
+        quote: "order tracking only",
+        start: 0,
+        end: 0,
+      },
+    ]);
+    expect(turn2.items[2]).toMatchObject({
+      slot: "features",
+      status: "confirmed",
+      confirmedBy: "reply",
+      value: "wishlist tracking",
+    });
+    expect(turn2.conflicts).toHaveLength(1);
+    expect(turn2.conflicts[0]).toMatchObject({
+      slot: "features",
+      existing: "wishlist tracking",
+      incoming: "order tracking only",
+      evidence: { quote: "order tracking only", source: "reply" },
+    });
+  });
 });

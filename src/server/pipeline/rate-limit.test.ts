@@ -1,9 +1,17 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { checkRateLimit, getClientIp, resetRateLimit } from "./rate-limit";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { checkRateLimit, checkRateLimitAsync, getClientIp, resetRateLimit } from "./rate-limit";
 
 describe("rate-limit", () => {
+  const originalUrl = process.env.UPSTASH_REDIS_REST_URL;
+  const originalToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+
   afterEach(() => {
+    vi.restoreAllMocks();
     resetRateLimit();
+    if (originalUrl === undefined) delete process.env.UPSTASH_REDIS_REST_URL;
+    else process.env.UPSTASH_REDIS_REST_URL = originalUrl;
+    if (originalToken === undefined) delete process.env.UPSTASH_REDIS_REST_TOKEN;
+    else process.env.UPSTASH_REDIS_REST_TOKEN = originalToken;
   });
 
   it("allows up to the limit per IP and blocks subsequent requests until window expires", () => {
@@ -82,5 +90,73 @@ describe("rate-limit", () => {
       headers: { "x-forwarded-for": "9.9.9.9, 203.0.113.10, 10.0.0.2" },
     });
     expect(getClientIp(reqSpoofedLeading)).toBe("203.0.113.10");
+  });
+
+  it("uses Upstash Redis REST pipeline when configured, hashing the IP key", async () => {
+    process.env.UPSTASH_REDIS_REST_URL = "https://example.upstash.io/";
+    process.env.UPSTASH_REDIS_REST_TOKEN = "secret-token";
+
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([{ result: 1 }, { result: -1 }]), { status: 200 }),
+      )
+      .mockResolvedValueOnce(new Response(JSON.stringify([{ result: 1 }]), { status: 200 }))
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify([{ result: 3 }, { result: 14_200 }]), { status: 200 }),
+      );
+
+    const first = await checkRateLimitAsync("203.0.113.99", {
+      namespace: "analyze",
+      limit: 2,
+      windowMs: 60_000,
+      now: 1_800_000,
+    });
+    expect(first).toEqual({ allowed: true, remaining: 1, retryAfterSeconds: 0 });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(fetchSpy.mock.calls[0]?.[0]).toBe("https://example.upstash.io/pipeline");
+    const firstBody = String(fetchSpy.mock.calls[0]?.[1]?.body ?? "");
+    expect(firstBody).not.toContain("203.0.113.99");
+    expect(firstBody).toContain('"rl:');
+
+    const blocked = await checkRateLimitAsync("203.0.113.99", {
+      namespace: "analyze",
+      limit: 2,
+      windowMs: 60_000,
+      now: 1_805_000,
+    });
+    expect(blocked).toEqual({ allowed: false, remaining: 0, retryAfterSeconds: 15 });
+  });
+
+  it("falls back silently to the in-memory Map when Upstash env is unset or unreachable", async () => {
+    delete process.env.UPSTASH_REDIS_REST_URL;
+    delete process.env.UPSTASH_REDIS_REST_TOKEN;
+
+    const noEnv = await checkRateLimitAsync("198.51.100.5", {
+      limit: 2,
+      windowMs: 10_000,
+      now: 3_000_000,
+    });
+    expect(noEnv).toEqual({ allowed: true, remaining: 1, retryAfterSeconds: 0 });
+
+    process.env.UPSTASH_REDIS_REST_URL = "https://example.upstash.io";
+    process.env.UPSTASH_REDIS_REST_TOKEN = "secret-token";
+    vi.spyOn(globalThis, "fetch").mockRejectedValueOnce(new Error("network down"));
+
+    const fallback = await checkRateLimitAsync("198.51.100.5", {
+      limit: 2,
+      windowMs: 10_000,
+      now: 3_001_000,
+    });
+    expect(fallback).toEqual({ allowed: true, remaining: 0, retryAfterSeconds: 0 });
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response("err", { status: 503 }));
+    const blockedFallback = await checkRateLimitAsync("198.51.100.5", {
+      limit: 2,
+      windowMs: 10_000,
+      now: 3_002_000,
+    });
+    expect(blockedFallback.allowed).toBe(false);
+    expect(blockedFallback.retryAfterSeconds).toBe(8);
   });
 });

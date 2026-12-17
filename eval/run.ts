@@ -7,9 +7,18 @@ import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
 import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
 import { segment } from "@/server/pipeline/segmenter";
 import { getLexicon, getSchema } from "@/shared/data";
-import { type CaseEvalResult, computeEvalSummary, formatSafeEvalError, GoldCase } from "./metrics";
+import {
+  type CaseEvalResult,
+  computeEvalSummary,
+  formatSafeEvalError,
+  GoldCase,
+  matchesOnlyCase,
+  parseEvalArgs,
+} from "./metrics";
 
 async function main() {
+  const startedAt = Date.now();
+  const { only } = parseEvalArgs(process.argv.slice(2));
   const dir = "data/eval/gold";
   const files = existsSync(dir)
     ? readdirSync(dir)
@@ -22,6 +31,21 @@ async function main() {
     return;
   }
 
+  const cases: Array<{ file: string; gold: GoldCase }> = [];
+  for (const file of files) {
+    const raw = JSON.parse(readFileSync(join(dir, file), "utf8"));
+    const gold = GoldCase.parse(raw);
+    if (!only || matchesOnlyCase(file, gold.id, only)) {
+      cases.push({ file, gold });
+    }
+  }
+
+  if (cases.length === 0) {
+    console.error(`eval: no gold case matched --only ${only}`);
+    process.exitCode = 1;
+    return;
+  }
+
   const lexicon = getLexicon();
   const useLlm = Boolean(process.env.GROQ_API_KEY?.trim());
   if (!useLlm && existsSync(".env.local")) {
@@ -31,10 +55,7 @@ async function main() {
   }
   const results: CaseEvalResult[] = [];
 
-  for (const file of files) {
-    const raw = JSON.parse(readFileSync(join(dir, file), "utf8"));
-    const gold = GoldCase.parse(raw);
-
+  for (const { gold } of cases) {
     try {
       segment(gold.text);
       const vagueHits = findVagueTerms(gold.text, lexicon);
@@ -84,6 +105,7 @@ async function main() {
         unsupportedConfirmedRate: Number(summary.unsupportedConfirmedRate.toFixed(4)),
         missingRecall: Number(summary.missingRecall.toFixed(4)),
         kappa: Number(summary.kappa.toFixed(4)),
+        durationMs: Math.max(0, Date.now() - startedAt),
       },
       null,
       2,
