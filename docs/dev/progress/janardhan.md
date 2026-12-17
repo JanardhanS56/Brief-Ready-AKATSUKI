@@ -127,3 +127,10 @@ Entry template:
 - Commits: `623a699` [major] record 25 P2.4 survey responses; `9e33b41` [minor] add hosting/revision/acceptance choices; docs/PDF sync commit
 - Next: Push `integration/lead-takeover-fixes` and open/merge PR into `main`.
 - Blocked on: P4.1 live usability sessions remain open `[AWAITING INPUT]`.
+
+## 2026-12-17 19:08 | janardhan/feat-round3-phase1
+
+- Done: Completed Round 3 Phase 1 deterministic pipeline & privacy hardening: added cautious French/Spanish/Hinglish keyword patterns in `src/server/pipeline/classifier.ts` (`classifier.test.ts`), refined canonical `normalizeValue()` in `src/server/pipeline/labeler.ts` (shared by `src/server/pipeline/reconcile.ts`) to unify NFKC/case, outer quotes/trailing punctuation, thousands commas, `.00`, dashes/underscores, and equivalent currency symbols/codes + currency `k`/`m` shorthand while holding `D-3` (`unsupportedConfirmedRate: 0`), fixed UTF-16 surrogate-pair offset indexing after emojis in `src/server/pipeline/verifier.ts` (`verifier.test.ts`), hardened international/spaced/bidi/WhatsApp phone, `wa.me/` URL, and hyphenated/accented Unicode name masking in `src/lib/privacy/mask.ts` (`mask.test.ts`), and updated `docs/DECISIONS.md` (`D-3`). Verified `npm run boundaries`, `npm run check` (`36` Vitest files / `158` tests, Prettier, Next build), `npm run eval`, and `npm run eval:full` (`20` cases, `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 0.904`, `kappa: 0.3357` vs baseline `0.3279`).
+- Commits: `9abbaee` [major] multilingual classifier cues; `3438a99` [critical] canonicalize `normalizeValue` (`D-3`); `093e78b` [critical] fix UTF-16 offset indexing after emojis in `verifier.ts`; `95c9fff` [critical] harden international, WhatsApp, and Unicode name masking
+- Next: Round 3 Phase 2 (`rate-limit.ts` optional Upstash REST backing, `reconcile.ts` multi-turn/tap-reply adversarial tests, and `eval/run.ts` timing/`--only` enhancements).
+- Blocked on: None
