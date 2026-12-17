@@ -34,13 +34,19 @@ const entrySpanRegistry = new WeakMap<PiiMap[number], { tokens: string[]; spans:
 const TOKEN_PARTS_RE = /^\[(?:([A-Z0-9_]+)_)?(EMAIL|URL|PHONE|NAME)_(\d+)\]$/;
 
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>()"']+/gi;
+const URL_RE = /\b(?:https?:\/\/|www\.|wa\.me\/)[^\s<>()"']+/gi;
 const PHONE_PATTERNS = [
-  /(?<![\p{L}\p{N}_])\+\d[\d\s().-]{6,18}\d(?![\p{L}\p{N}_])/gu,
+  /\(\+\d{1,3}\)\s?\d[\d\s().-]{5,16}\d(?![\p{L}\p{N}_])/gu,
+  /(?<![\p{L}\p{N}_(])\+[\s\u200B-\u200F]*\d[\d\s().\-\u200B-\u200F]{6,18}\d(?![\p{L}\p{N}_])/gu,
+  /(?<![\p{L}\p{N}_-])00\s?\d{1,3}[\s.-]\d[\d\s().-]{5,15}\d(?![\p{L}\p{N}_-])/gu,
   /\(\d{3}\)\s?\d{3}[\s.-]?\d{4}(?![\p{L}\p{N}_])/gu,
+  /(?<![\p{L}\p{N}_-])0[1-9](?:[\s.-]\d{2}){4}(?![\p{L}\p{N}_-])/gu,
   /(?<![\p{L}\p{N}_-])\d{3}[-.\s]\d{3}[-.\s]\d{4}(?![\p{L}\p{N}_-])/gu,
   /(?<![\p{L}\p{N}_-])\d{5}[-.\s]\d{5}(?![\p{L}\p{N}_-])/gu,
-  /(?<![\p{L}\p{N}_$£€₹.,])\d{10}(?![\p{L}\p{N}_.,])/gu,
+  /(?<![\p{L}\p{N}_$£€₹.,-])0\d{4}[\s.-]?\d{6}(?![\p{L}\p{N}_-]|[.,]\d)/gu,
+  /(?<![\p{L}\p{N}_$£€₹.,-])0\d{5}[\s.-]\d{5}(?![\p{L}\p{N}_-]|[.,]\d)/gu,
+  /(?<![\p{L}\p{N}_$£€₹.,])\d{10}(?![\p{L}\p{N}_]|[.,]\d)/gu,
+  /(?<![\p{L}\p{N}_])(?:whatsapp|wa|tel|t[eé]l[eé]phone|phone|call|mob(?:ile)?)\s*[:#-]?\s*((?:\+[\s\u200B-\u200F]*\d|00\d|\(?\d)[\d\s().\-\u200B-\u200F]{6,18}\d)(?![\p{L}\p{N}_])/giu,
 ];
 
 const NON_NAME_WORDS = new Set([
@@ -65,15 +71,34 @@ const NON_NAME_WORDS = new Set([
   "sorry",
   "ready",
   "available",
+  "tous",
+  "todos",
+  "amigos",
+  "équipe",
+  "equipe",
+  "equipo",
+  "mundo",
 ]);
 
+const NAME_PART = "\\p{Lu}[\\p{Ll}'’]{1,24}(?:-\\p{Lu}?[\\p{Ll}'’]{1,24})?";
+const NAME_PATTERN = `(${NAME_PART}(?:\\s+${NAME_PART}){0,2})`;
+
 const GREETING_PATTERNS = [
-  /\b(?:Hi|Hello|Hey|Dear)\s+([A-Z][a-z]{1,24}(?:\s+[A-Z][a-z]{1,24}){0,2})(?=\s*[,!\n\r—-])/g,
-  /\b(?:My name is|I am|I'm|This is)\s+([A-Z][a-z]{1,24}(?:\s+[A-Z][a-z]{1,24}){0,2})(?=\s*(?:[,.\n\r!]|$))/g,
+  new RegExp(
+    `(?<![\\p{L}\\p{N}_])(?:Hi|Hello|Hey|Dear|Bonjour|Salut|Hola)\\s+${NAME_PATTERN}(?=\\s*[,!\\n\\r—-])`,
+    "gu",
+  ),
+  new RegExp(
+    `(?<![\\p{L}\\p{N}_])(?:My name is|I am|I'm|This is|Je m'appelle|Me llamo|Soy)\\s+${NAME_PATTERN}(?=\\s*(?:[,\\.\\n\\r!]|$))`,
+    "gu",
+  ),
 ];
 
 const SIGNOFF_PATTERNS = [
-  /\b(?:Thanks|Thank you|Best regards|Kind regards|Warm regards|Regards|Best|Sincerely|Cheers|Yours)[,!]?(?:[ \t]*\r?\n[ \t]*|[ \t]*,[ \t]+)([A-Z][a-z]{1,24}(?:\s+[A-Z][a-z]{1,24}){0,2})(?=\s*(?:$|\r?\n|[,.!]))/g,
+  new RegExp(
+    `(?<![\\p{L}\\p{N}_])(?:Thanks|Thank you|Best regards|Kind regards|Warm regards|Regards|Best|Sincerely|Cheers|Yours|Cordialement|Merci|Saludos|Gracias)[,!]?(?:[ \\t]*\\r?\\n[ \\t]*|[ \\t]*,[ \\t]+)${NAME_PATTERN}(?=\\s*(?:$|\\r?\\n|[,.!]))`,
+    "gu",
+  ),
 ];
 
 function trimUrlTrailingPunct(url: string): string {
@@ -114,8 +139,11 @@ function collectCandidates(text: string): CandidateSpan[] {
 
   for (const re of PHONE_PATTERNS) {
     for (const match of text.matchAll(re)) {
-      const start = match.index ?? 0;
-      const original = match[0];
+      const original = match[1] ?? match[0];
+      const fullStart = match.index ?? 0;
+      const offsetInMatch = match[1] ? match[0].lastIndexOf(original) : 0;
+      if (offsetInMatch < 0) continue;
+      const start = fullStart + offsetInMatch;
       const digits = original.replace(/\D/g, "");
       if (
         digits.length >= 7 &&
