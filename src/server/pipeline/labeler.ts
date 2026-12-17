@@ -20,13 +20,63 @@ export type LabelInput = {
   vagueHits: VagueHit[];
 };
 
-function normalizeValue(value: string | null): string {
+const CURRENCY_EXPAND_RE = /\b(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)\s+(\d+(?:\.\d+)?)\s*([km])\b/g;
+const CURRENCY_SUFFIX_EXPAND_RE =
+  /\b(\d+(?:\.\d+)?)\s*([km])\s+(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)\b/g;
+
+function expandCurrencyShorthand(numText: string, suffix: string): string {
+  const num = Number(numText);
+  if (!Number.isFinite(num)) return `${numText}${suffix}`;
+  const multiplier = suffix === "m" ? 1_000_000 : 1_000;
+  return String(Math.round(num * multiplier * 100) / 100);
+}
+
+/**
+ * Canonicalizes benign formatting differences (case, outer quotes/trailing punctuation,
+ * thousands commas, underscores/dashes, and equivalent currency symbols/codes)
+ * while preserving numbers, ranges, units, and distinct currencies (D-3).
+ */
+export function normalizeValue(value: string | null): string {
+  if (!value) return "";
   return value
-    ? value
-        .trim()
-        .replace(/[\s_]+/g, " ")
-        .toLowerCase()
-    : "";
+    .normalize("NFKC")
+    .trim()
+    .toLowerCase()
+    .replace(/^["'“”‘’]+|["'“”‘’]+$/g, "")
+    .replace(/[.,;:!?]+$/g, "")
+    .replace(/(?<=\d),(?=\d{3}(?:,\d{3})*(?!\d))/g, "")
+    .replace(/(?<=\d),(?=\d{2},\d{3}(?!\d))/g, "")
+    .replace(/(?<=\d)\.00(?![.\d])/g, "")
+    .replace(/,(?!\d)|(?<!\d),/g, " ")
+    .replace(/[\s_\u2010-\u2015\u2212-]+/g, " ")
+    .replace(/\$\s*(\d+(?:\.\d+)?(?:\s*[km])?)\s+(cad|aud|nzd|sgd|hkd)\b/g, "$1 $2")
+    .replace(/\b(?:us|usd)\s*\$/g, " usd ")
+    .replace(/\b(?:ca|cad|c)\s*\$/g, " cad ")
+    .replace(/\b(?:au|aud|a)\s*\$/g, " aud ")
+    .replace(/\b(?:nz|nzd)\s*\$/g, " nzd ")
+    .replace(/\b(?:sg|sgd)\s*\$/g, " sgd ")
+    .replace(/\b(?:hk|hkd)\s*\$/g, " hkd ")
+    .replace(/\$/g, " usd ")
+    .replace(/€/g, " eur ")
+    .replace(/£/g, " gbp ")
+    .replace(/₹/g, " inr ")
+    .replace(/(?:\brs\.?(?=\s*\d)|(?<=\d\s*)rs(?:\.(?=\s|$)|\b))/g, " inr ")
+    .replace(/\b(?:us\s+)?dollars?\b/g, " usd ")
+    .replace(/\beuros?\b/g, " eur ")
+    .replace(/\bpounds?\b/g, " gbp ")
+    .replace(/\brupees?\b/g, " inr ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)\s+\1\b/g, "$1")
+    .replace(CURRENCY_EXPAND_RE, (_, cur: string, num: string, suf: string) => {
+      return `${expandCurrencyShorthand(num, suf)} ${cur}`;
+    })
+    .replace(CURRENCY_SUFFIX_EXPAND_RE, (_, num: string, suf: string, cur: string) => {
+      return `${expandCurrencyShorthand(num, suf)} ${cur}`;
+    })
+    .replace(/\b(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)\s+(\d+(?:\.\d+)?)\b/g, "$2 $1")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function readersAgree(probeSlot: ProbeSlot | undefined): boolean {

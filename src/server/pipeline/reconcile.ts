@@ -1,6 +1,7 @@
 import type { Conflict, Evidence, LedgerItem, ProbeSlot, RawClaim, VagueHit } from "@/contracts";
 import { computeSpread } from "@/server/llm/probe";
 import { getLexicon } from "@/shared/data";
+import { normalizeValue } from "./labeler";
 import { findVagueTerms } from "./rules";
 import { verifyQuote } from "./verifier";
 
@@ -13,15 +14,6 @@ const AMBIGUOUS_CUE_PATTERNS = [
 ];
 
 const NUMERIC_RANGE_RE = /\b[$€£₹]?\d[\d,.]*\s*(?:-|–|\bto\b|\bor\b)\s*[$€£₹]?\d[\d,.]*\b/i;
-
-function normalizeValue(value: string | null): string {
-  return value
-    ? value
-        .trim()
-        .replace(/[\s_]+/g, " ")
-        .toLowerCase()
-    : "";
-}
 
 function hasVagueOverlap(start: number, end: number, vagueHits: VagueHit[]): boolean {
   return vagueHits.some((hit) => hit.start < end && hit.end > start);

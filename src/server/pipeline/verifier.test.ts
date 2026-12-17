@@ -79,4 +79,20 @@ describe("verifyQuote", () => {
     const firstFallback = verifyQuote(text, { quote: "website", start: 0, end: 0 }, "request");
     expect(firstFallback).toEqual({ quote: "website", start: 8, end: 15, source: "request" });
   });
+
+  it("keeps UTF-16 offsets exact after emojis and surrogate pairs", () => {
+    const text = "Hola 🚀 Presupuesto ₹1,50,000 confirmado;";
+    const ev = verifyQuote(
+      text,
+      { quote: "Presupuesto ₹1,50,000 confirmado", start: 0, end: 0 },
+      "reply",
+    );
+    expect(ev).toEqual({
+      quote: "Presupuesto ₹1,50,000 confirmado",
+      start: 8,
+      end: 40,
+      source: "reply",
+    });
+    expect(text.slice(ev!.start, ev!.end)).toBe(ev!.quote);
+  });
 });

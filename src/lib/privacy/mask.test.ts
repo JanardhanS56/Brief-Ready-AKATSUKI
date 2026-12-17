@@ -255,4 +255,96 @@ describe("unmaskReconcileResponse", () => {
       },
     });
   });
+
+  it("masks international/WhatsApp phones and accented names without offset drift across REPLY_ turns", () => {
+    const req = maskPII("Bonjour Zoë,\nBudget €2,500. Call (+91) 98765 43210.");
+    expect(req.masked).toBe("Bonjour [NAME_1],\nBudget €2,500. Call [PHONE_1].");
+
+    const replyRaw =
+      "Hola José García! 🚀 Presupuesto ₹1,50,000 confirmado; WhatsApp: 612 345 678 o wa.me/919876543210 y 06 12 34 56 78.\nCordialement,\nJean-Luc";
+    const reply = maskPII(replyRaw, { prefix: "REPLY", existingMap: req.map });
+
+    expect(reply.masked).not.toContain("José García");
+    expect(reply.masked).not.toContain("612 345 678");
+    expect(reply.masked).not.toContain("wa.me/919876543210");
+    expect(reply.masked).not.toContain("06 12 34 56 78");
+    expect(reply.masked).not.toContain("Jean-Luc");
+    expect(reply.masked).toContain("[REPLY_NAME_1]");
+    expect(reply.masked).toContain("[REPLY_PHONE_1]");
+    expect(reply.masked).toContain("[REPLY_URL_1]");
+    expect(reply.masked).toContain("[REPLY_PHONE_2]");
+    expect(reply.masked).toContain("[REPLY_NAME_2]");
+
+    const budgetEv = verifyQuote(
+      reply.masked,
+      { quote: "Presupuesto ₹1,50,000 confirmado", start: 0, end: 0 },
+      "reply",
+    )!;
+    const phoneEv = verifyQuote(
+      reply.masked,
+      { quote: "WhatsApp: [REPLY_PHONE_1] o [REPLY_URL_1] y [REPLY_PHONE_2]", start: 0, end: 0 },
+      "reply",
+    )!;
+    expect(budgetEv).not.toBeNull();
+    expect(phoneEv).not.toBeNull();
+
+    const reconciled: ReconcileResponse = {
+      items: [
+        {
+          slot: "budget",
+          label: "Budget",
+          status: "confirmed",
+          confirmedBy: "reply",
+          value: "₹1,50,000 via [REPLY_PHONE_1]",
+          evidence: budgetEv,
+          readings: null,
+          spread: 0,
+        },
+        {
+          slot: "content_owner",
+          label: "Content owner",
+          status: "confirmed",
+          confirmedBy: "reply",
+          value: "[REPLY_NAME_1] / [REPLY_NAME_2]",
+          evidence: phoneEv,
+          readings: null,
+          spread: 0,
+        },
+      ],
+      conflicts: [
+        {
+          slot: "budget",
+          existing: "[PHONE_1]",
+          incoming: "[REPLY_PHONE_2]",
+          evidence: phoneEv,
+        },
+      ],
+      questions: [],
+    };
+
+    const unmasked = unmaskReconcileResponse(reconciled, req.map, reply.map);
+    for (const item of unmasked.items) {
+      if (item.evidence) {
+        expect(replyRaw.slice(item.evidence.start, item.evidence.end)).toBe(item.evidence.quote);
+      }
+    }
+    expect(
+      replyRaw.slice(unmasked.conflicts[0].evidence.start, unmasked.conflicts[0].evidence.end),
+    ).toBe(unmasked.conflicts[0].evidence.quote);
+    expect(unmasked.items[0].value).toBe("₹1,50,000 via 612 345 678");
+    expect(unmasked.items[1].value).toBe("José García / Jean-Luc");
+    expect(unmasked.conflicts[0].existing).toBe("(+91) 98765 43210");
+    expect(unmasked.conflicts[0].incoming).toBe("06 12 34 56 78");
+  });
+
+  it("masks bidi-wrapped international numbers and 0-prefixed mobile numbers without touching dates/prices", () => {
+    const raw =
+      "WA \u202A+91 98765 43210\u202C or 09876543210, 00 33 6 12 34 56 78. Budget $5,000.";
+    const { masked, map } = maskPII(raw);
+    expect(masked).toContain("[PHONE_1]");
+    expect(masked).toContain("[PHONE_2]");
+    expect(masked).toContain("[PHONE_3]");
+    expect(masked).toContain("$5,000");
+    expect(map).toHaveLength(3);
+  });
 });
