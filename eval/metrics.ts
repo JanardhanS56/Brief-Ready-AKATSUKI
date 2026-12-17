@@ -84,6 +84,34 @@ export function formatSafeEvalError(err: unknown): string {
   return parts.join(" ");
 }
 
+export function parseEvalArgs(argv: string[]): { only?: string } {
+  let only: string | undefined;
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--") continue;
+    if (arg === "--only") {
+      const next = argv[i + 1]?.trim();
+      if (!next || next.startsWith("--")) {
+        throw new Error("Missing case id after --only");
+      }
+      only = next;
+      i += 1;
+    } else if (arg.startsWith("--only=")) {
+      const value = arg.slice("--only=".length).trim();
+      if (!value) {
+        throw new Error("Missing case id after --only=");
+      }
+      only = value;
+    }
+  }
+  return { only };
+}
+
+export function matchesOnlyCase(file: string, caseId: string, only: string): boolean {
+  const stem = file.replace(/\.json$/i, "");
+  return caseId === only || file === only || stem === only || stem.startsWith(`${only}-`);
+}
+
 export function computeEvalSummary(results: CaseEvalResult[]): EvalSummary {
   let crashes = 0;
   let confirmedTotal = 0;
