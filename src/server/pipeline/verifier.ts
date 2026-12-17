@@ -60,8 +60,8 @@ function buildNormalizedMap(original: string): NormalizedMap {
       }
     } else {
       const lower = ch.toLowerCase();
-      for (const unit of lower) {
-        norm += unit;
+      for (let j = 0; j < lower.length; j++) {
+        norm += lower[j];
         starts.push(i);
         ends.push(i + step);
       }
