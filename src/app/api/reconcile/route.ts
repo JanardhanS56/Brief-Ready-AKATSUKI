@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { type ProbeSlot, type RawClaim, ReconcileRequest, ReconcileResponse } from "@/contracts";
 import { runProbe } from "@/server/llm/probe";
 import { extractReplyClaims } from "@/server/llm/reply-extractor";
-import { checkRateLimit, getClientIp } from "@/server/pipeline/rate-limit";
+import { checkRateLimitAsync, getClientIp } from "@/server/pipeline/rate-limit";
 import { reconcile } from "@/server/pipeline/reconcile";
 import { compileQuestions } from "@/server/questions/compiler";
 import { getSchema } from "@/shared/data";
@@ -10,7 +10,7 @@ import { getSchema } from "@/shared/data";
 const MAX_BODY_BYTES = 65_536;
 
 export async function POST(req: Request) {
-  const rate = checkRateLimit(getClientIp(req), { namespace: "reconcile" });
+  const rate = await checkRateLimitAsync(getClientIp(req), { namespace: "reconcile" });
   if (!rate.allowed) {
     return NextResponse.json(
       { error: "Too many requests. Please wait and try again." },
