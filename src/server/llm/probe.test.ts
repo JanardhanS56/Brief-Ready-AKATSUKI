@@ -78,4 +78,28 @@ describe("runProbe", () => {
     expect(canonicalizeNormalized("   ")).toBeNull();
     expect(canonicalizeNormalized(null)).toBeNull();
   });
+
+  it("keeps non-English quotes verbatim while normalizing English readings", async () => {
+    const client: LLMClient = {
+      completeJSON: vi.fn().mockResolvedValue({
+        slots: [
+          {
+            slot: "deliverable",
+            a: { value: "website", normalized: "website", effort: 2, quote: "site web" },
+            b: { value: "website", normalized: "website", effort: 2, quote: "site web" },
+          },
+          {
+            slot: "deadline",
+            a: { value: "1 week", normalized: "1_week", effort: 2, quote: "jaldi" },
+            b: { value: "2 weeks", normalized: "2_weeks", effort: 3, quote: "jaldi" },
+          },
+        ],
+      }),
+    };
+
+    const result = await runProbe("site web jaldi chahiye", TEST_SCHEMA, client);
+    expect(result[0]?.a.quote).toBe("site web");
+    expect(result[0]?.a.normalized).toBe("website");
+    expect(result[1]?.a.quote).toBe("jaldi");
+  });
 });

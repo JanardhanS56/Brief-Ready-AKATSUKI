@@ -61,4 +61,33 @@ describe("extractClaims", () => {
     expect(result).toHaveLength(1);
     expect(result[0]?.slot).toBe("deliverable");
   });
+
+  it("preserves verbatim Hinglish and French quotes with English values", async () => {
+    const client: LLMClient = {
+      completeJSON: vi.fn().mockResolvedValue({
+        claims: [
+          {
+            slot: "deliverable",
+            value: "website",
+            quote: "ek site chahiye",
+            start: 0,
+            end: 15,
+          },
+          {
+            slot: "deadline",
+            value: "2 weeks",
+            quote: "dans deux semaines",
+            start: 17,
+            end: 35,
+          },
+        ],
+      }),
+    };
+
+    const result = await extractClaims("ek site chahiye, dans deux semaines", TEST_SCHEMA, client);
+    expect(result[0]?.quote).toBe("ek site chahiye");
+    expect(result[0]?.value).toBe("website");
+    expect(result[1]?.quote).toBe("dans deux semaines");
+    expect(result[1]?.value).toBe("2 weeks");
+  });
 });
