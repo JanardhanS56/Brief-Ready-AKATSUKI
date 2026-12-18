@@ -1,5 +1,6 @@
 "use client";
 
+import example from "@/contracts/fixtures/bakery.json";
 import { useEffect, useRef, useState } from "react";
 import type { AnalyzeResponse, Conflict, PiiMap, ProjectType } from "@/contracts";
 import { analyzeRequest, ClientApiError, reconcileRequest } from "@/lib/client/api";
@@ -303,10 +304,10 @@ export function BriefWorkspace({
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto max-w-[1440px] px-4 pt-4 pb-12 sm:px-6 sm:pt-5 lg:px-[clamp(32px,4vw,72px)] lg:pb-16"
+        className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-6 sm:pt-3 lg:px-[clamp(32px,4vw,72px)] lg:pb-16"
       >
         {!inWorkspace ? (
-          <div className="mx-auto max-w-[1240px]">
+          <div className="mx-auto max-w-[1320px]">
             {editingRequest && analysis && (
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-2.5 text-sm">
                 <span className="font-medium text-[var(--text-secondary)]">
@@ -322,7 +323,23 @@ export function BriefWorkspace({
               </div>
             )}
 
-            {!editingRequest && <RequestHero />}
+            {!editingRequest && (
+              <RequestHero
+                onPreview={
+                  text || projectType || loading || analysis
+                    ? undefined
+                    : () => {
+                        setAnalysis(example.response as AnalyzeResponse);
+                        setText(example.text);
+                        setAnalyzedText(example.text);
+                        setRequestPiiMap([]);
+                        setError(null);
+                        setActiveTab("review");
+                        window.requestAnimationFrame(() => workspaceHeadingRef.current?.focus());
+                      }
+                }
+              />
+            )}
 
             <div className={editingRequest ? "mt-2" : "mt-4 sm:mt-5"}>
               <RequestInput
@@ -421,7 +438,7 @@ export function BriefWorkspace({
                       )}
                       {analysis.mode === "fixture" && (
                         <span className="rounded-[6px] border border-[var(--border)] bg-[var(--surface-secondary)] px-2 py-0.5 text-[11px] font-semibold text-[var(--primary-text)]">
-                          Sample fixture
+                          Example brief
                         </span>
                       )}
                     </div>
@@ -564,7 +581,7 @@ export function BriefWorkspace({
       >
         <ol className="space-y-2.5">
           {[
-            "Paste a raw client request (or load the sample request).",
+            "Paste a request or click the teal folder to view an example brief.",
             "Analyze confirmed, unclear, and missing details against exact quotes.",
             "Review Reader A and Reader B interpretations where wording is vague.",
             "Copy prioritized client questions in a Friendly or Formal tone.",
