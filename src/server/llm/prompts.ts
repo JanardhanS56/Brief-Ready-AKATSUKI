@@ -1,6 +1,6 @@
 import type { DecisionSchema, LedgerItem } from "@/contracts";
 
-export const PROMPT_VERSION = "1.4.0";
+export const PROMPT_VERSION = "1.4.1";
 
 /**
  * Wraps untrusted user/client text in explicit delimiters so the model treats it
@@ -94,6 +94,7 @@ export function buildReplyClaimsPrompt(
     "- Each claim must have: slot (exact slot id), value (concise summary), quote (exact verbatim substring copied from <client_request> with exact casing and punctuation), start (0-indexed char offset), end (0-indexed char offset).",
     "- Estimate start/end quickly without character-by-character counting (code verifies exact spans from `quote`).",
     "- Quotes must come from the reply inside <client_request> only.",
+    "- Numbered/tap-selected replies (e.g., '1) 5 pages  2) Budget ~25k' or '1. B (CMS panel)'): extract each answered item as its own claim with the exact item substring as `quote`.",
     "- Multilingual/code-mixed replies: ALWAYS copy `quote` verbatim in the original language/script (never translate `quote`), while writing `value` in concise English.",
     "- If a slot is not addressed in the reply, omit it.",
   ].join("\n");
