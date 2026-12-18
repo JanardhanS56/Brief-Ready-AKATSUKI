@@ -1,19 +1,19 @@
 import { HeroArtwork } from "./HeroArtwork";
 
-export function RequestHero() {
+export function RequestHero({ onPreview }: { onPreview?: () => void }) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="grid grid-cols-1 items-center gap-6 pt-3 pb-1 md:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] md:gap-4 lg:pt-5 lg:pb-2"
+      className="grid grid-cols-1 items-center gap-2 pt-3 pb-1 md:grid-cols-[minmax(0,1.01fr)_minmax(0,1fr)] md:gap-4 lg:pt-0 lg:pb-0"
     >
       <div className="animate-hero-enter min-w-0">
         <h1
           id="hero-heading"
-          className="text-[clamp(42px,5.3vw,76px)] leading-[0.98] font-extrabold tracking-[-0.052em] text-[var(--heading)]"
+          className="text-[clamp(42px,5.55vw,80px)] leading-[0.98] font-extrabold tracking-[-0.052em] text-[var(--heading)]"
         >
           <span className="block">Messy request.</span>
           <span className="relative mt-0.5 inline-block pb-2.5 sm:pb-3">
-            <span className="font-editorial text-[clamp(46px,5.8vw,84px)] leading-[0.98] font-normal tracking-[-0.025em] text-[var(--primary)] italic">
+            <span className="font-editorial text-[clamp(46px,6.1vw,88px)] leading-[0.98] font-normal tracking-[-0.025em] text-[var(--primary)] italic">
               Clear brief.
             </span>
             <svg
@@ -21,17 +21,17 @@ export function RequestHero() {
               viewBox="0 0 360 22"
               fill="none"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute right-[2%] -bottom-0.5 left-0 h-[12px] w-[96%] sm:h-[15px]"
+              className="pointer-events-none absolute right-[2%] -bottom-0.5 left-0 h-[12px] w-[84%] sm:h-[15px]"
             >
               <path
-                d="M3 12.5C68 15.8 148 16.5 224 11.2C274 7.8 318 6.8 357 8.4"
+                d="M4 16Q153 -4 355 13"
                 stroke="#00796F"
-                strokeWidth="3.2"
+                strokeWidth="5"
                 strokeLinecap="round"
                 className="animate-underline-draw"
               />
               <path
-                d="M28 15.8C110 18.2 198 16.9 332 10.6"
+                d="M12 17Q147 -1 330 10"
                 stroke="#00796F"
                 strokeWidth="1.4"
                 strokeLinecap="round"
@@ -49,7 +49,7 @@ export function RequestHero() {
       </div>
 
       <div className="min-w-0">
-        <HeroArtwork />
+        <HeroArtwork onPreview={onPreview} />
       </div>
     </section>
   );
