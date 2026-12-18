@@ -22,8 +22,8 @@ export function BriefHeader({
   onNewRequest,
 }: BriefHeaderProps) {
   return (
-    <header className="w-full border-b border-[var(--divider)] bg-[var(--background)]">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-[clamp(32px,4vw,72px)]">
+    <header className="w-full bg-[var(--background)]">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 border-b border-[#859e99] px-4 sm:h-[72px] sm:px-6 lg:px-[clamp(32px,4vw,72px)]">
         <div className="flex min-w-0 items-center gap-3">
           <BriefReadyLogo />
           {inWorkspace && mode === "rules_only" && (
@@ -33,7 +33,7 @@ export function BriefHeader({
           )}
           {inWorkspace && mode === "fixture" && (
             <span className="hidden rounded-[6px] border border-[var(--border)] bg-[var(--surface-secondary)] px-2 py-0.5 text-[11px] font-semibold text-[var(--primary-text)] sm:inline-flex">
-              Sample fixture
+              Example brief
             </span>
           )}
         </div>

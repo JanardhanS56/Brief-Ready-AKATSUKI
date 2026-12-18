@@ -39,12 +39,12 @@ export function RequestInput({
   return (
     <section
       aria-labelledby={`${textareaId}-heading`}
-      className="stationery-card p-5 sm:p-6 lg:px-7 lg:py-6"
+      className="stationery-card p-4 sm:p-5 lg:px-6 lg:py-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
           id={`${textareaId}-heading`}
-          className="text-[20px] leading-tight font-extrabold tracking-[-0.025em] text-[var(--heading)] sm:text-[22px]"
+          className="text-[20px] leading-tight font-extrabold tracking-[-0.025em] text-[var(--heading)] sm:text-[25px]"
         >
           Client request
         </h2>
