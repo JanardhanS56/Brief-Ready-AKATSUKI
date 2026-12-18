@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { DecisionSchema, Reading } from "@/contracts";
 import type { LLMClient } from "./client";
-import { computeSpread, runProbe } from "./probe";
+import { canonicalizeNormalized, computeSpread, runProbe } from "./probe";
 
 const TEST_SCHEMA: DecisionSchema = {
   projectType: "website",
@@ -70,5 +70,12 @@ describe("runProbe", () => {
       a: { value: null, normalized: null, effort: null, quote: null },
       b: { value: null, normalized: null, effort: null, quote: null },
     });
+  });
+
+  it("canonicalizes normalized tokens across Reader A and Reader B", () => {
+    expect(canonicalizeNormalized("within 1 week")).toBe("1_week");
+    expect(canonicalizeNormalized(" 1-Week ")).toBe("1_week");
+    expect(canonicalizeNormalized("   ")).toBeNull();
+    expect(canonicalizeNormalized(null)).toBeNull();
   });
 });

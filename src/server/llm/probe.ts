@@ -15,6 +15,28 @@ const EMPTY_READING: Reading = {
 };
 
 /**
+ * Canonicalizes a reading's `normalized` token (lowercase snake_case, stripping
+ * filler prefixes like `within_` / `about_` / `around_`) so minor formatting
+ * differences between Reader A and Reader B do not cause false disagreement.
+ */
+export function canonicalizeNormalized(value: string | null): string | null {
+  if (value === null) return null;
+  const cleaned = value
+    .trim()
+    .toLowerCase()
+    .replace(/[\s-]+/g, "_")
+    .replace(/^(within|about|around|approx|approximately)_+/, "");
+  return cleaned.length > 0 ? cleaned : null;
+}
+
+function normalizeReading(reading: Reading): Reading {
+  return {
+    ...reading,
+    normalized: canonicalizeNormalized(reading.normalized),
+  };
+}
+
+/**
  * Stage 4: Runs Reader A (strictest) and Reader B (broadest) across every schema slot.
  */
 export async function runProbe(
@@ -42,7 +64,11 @@ export async function runProbe(
   const bySlot = new Map<string, ProbeSlot>();
   for (const item of response.slots) {
     if (!bySlot.has(item.slot)) {
-      bySlot.set(item.slot, item);
+      bySlot.set(item.slot, {
+        slot: item.slot,
+        a: normalizeReading(item.a),
+        b: normalizeReading(item.b),
+      });
     }
   }
 
