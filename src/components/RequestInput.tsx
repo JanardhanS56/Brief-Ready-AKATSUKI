@@ -3,8 +3,10 @@
 import { useId } from "react";
 import { MAX_INPUT_CHARS, ProjectType } from "@/contracts";
 import { PROJECT_TYPE_LABELS } from "@/lib/client/labels";
+import { ArrowRightIcon, ChevronDownIcon, DiceIcon, LayersIcon } from "./Icons";
 
-export const SAMPLE_REQUEST_TEXT = "Build a modern website quickly";
+export const SAMPLE_REQUEST_TEXT =
+  "Build a modern website quickly. It should be 3D and interactive.";
 
 export interface RequestInputProps {
   text: string;
@@ -29,39 +31,37 @@ export function RequestInput({
 }: RequestInputProps) {
   const textareaId = useId();
   const selectId = useId();
-  const hintId = useId();
   const charCount = text.length;
   const isEmpty = text.trim().length === 0;
   const isOverLimit = charCount > MAX_INPUT_CHARS;
+  const isNearLimit = charCount >= Math.floor(MAX_INPUT_CHARS * 0.9);
 
   return (
     <section
       aria-labelledby={`${textareaId}-heading`}
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+      className="stationery-card p-5 sm:p-6 lg:px-7 lg:py-6"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 id={`${textareaId}-heading`} className="text-base font-semibold text-slate-900">
-            Paste client request
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Paste a raw message or email body. BriefReady surfaces what is proven, vague, or missing
-            without inventing details.
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2
+          id={`${textareaId}-heading`}
+          className="text-[20px] leading-tight font-extrabold tracking-[-0.025em] text-[var(--heading)] sm:text-[22px]"
+        >
+          Client request
+        </h2>
 
         <button
           type="button"
           onClick={() => (onLoadSample ? onLoadSample() : onTextChange(SAMPLE_REQUEST_TEXT))}
           disabled={loading}
-          className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-[8px] px-2 py-1 text-sm font-semibold text-[var(--primary-text)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--primary-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Try sample request
+          <DiceIcon className="h-[18px] w-[18px]" />
+          <span>Try sample request</span>
         </button>
       </div>
 
       <form
-        className="mt-4 space-y-4"
+        className="mt-3"
         onSubmit={(e) => {
           e.preventDefault();
           if (!loading && !isEmpty && !isOverLimit) {
@@ -69,86 +69,99 @@ export function RequestInput({
           }
         }}
       >
-        <div>
-          <div className="flex items-center justify-between gap-2">
-            <label htmlFor={textareaId} className="text-sm font-medium text-slate-800">
-              Client message
-            </label>
-            <span
-              className={`text-xs font-medium tabular-nums ${
-                isOverLimit ? "text-rose-700" : "text-slate-600"
-              }`}
-              aria-live="polite"
-            >
-              {charCount} / {MAX_INPUT_CHARS}
-            </span>
-          </div>
+        <div className="rounded-[10px] transition focus-within:ring-2 focus-within:ring-[var(--focus-ring)]/20">
+          <label htmlFor={textareaId} className="sr-only">
+            Client message
+          </label>
           <textarea
             id={textareaId}
             rows={5}
             maxLength={MAX_INPUT_CHARS}
             value={text}
             onChange={(e) => onTextChange(e.target.value)}
-            aria-describedby={hintId}
             aria-invalid={isOverLimit || undefined}
-            placeholder="e.g. Build a modern website quickly"
-            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-500 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/15 focus:outline-none"
+            placeholder="Paste your client’s message here..."
+            className="block min-h-[118px] w-full resize-y rounded-[10px] border-0 bg-transparent px-1 pt-1 pb-2 text-[15px] leading-[1.6] text-[var(--text)] placeholder:text-[var(--text-placeholder)] focus:outline-none sm:min-h-[132px] sm:text-[16px]"
           />
-        </div>
-
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-[200px]">
-            <label htmlFor={selectId} className="block text-sm font-medium text-slate-800">
-              Project type <span className="font-normal text-slate-600">(optional)</span>
-            </label>
-            <select
-              id={selectId}
-              value={projectType}
-              onChange={(e) => onProjectTypeChange(e.target.value as ProjectType | "")}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/15 focus:outline-none"
+          <div className="flex justify-end px-1 pt-0.5 pb-1">
+            <span
+              className={`text-xs font-medium tabular-nums ${
+                isOverLimit
+                  ? "text-[var(--missing)]"
+                  : isNearLimit
+                    ? "text-[var(--unclear)]"
+                    : "text-[var(--text-muted)]"
+              }`}
+              aria-live="polite"
             >
-              <option value="">Auto-detect from request</option>
-              {ProjectType.options.map((pt) => (
-                <option key={pt} value={pt}>
-                  {PROJECT_TYPE_LABELS[pt]}
-                </option>
-              ))}
-            </select>
+              {charCount} / {MAX_INPUT_CHARS}
+            </span>
           </div>
-
-          <button
-            type="submit"
-            disabled={loading || isEmpty || isOverLimit}
-            aria-busy={loading}
-            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:bg-slate-600 disabled:text-slate-100"
-          >
-            {loading ? "Analyzing request…" : "Analyze request"}
-          </button>
         </div>
 
-        <div
-          id={hintId}
-          className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700"
-        >
-          <span className="font-semibold text-slate-900">Privacy notice:</span> Before anything
-          leaves your browser, emails, URLs, phone numbers, and greeting/sign-off names (heuristic
-          match) are masked into tokens like <code className="font-mono">[EMAIL_1]</code> and
-          restored locally on return. Only the masked request text and optional project type are
-          sent to <code className="font-mono">/api/analyze</code>. The server is stateless and never
-          stores or logs request text.
+        <div className="mt-3 border-t border-[var(--divider)] pt-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <LayersIcon className="h-[18px] w-[18px] shrink-0 text-[var(--heading)]" />
+              <label
+                htmlFor={selectId}
+                className="text-sm font-semibold whitespace-nowrap text-[var(--heading)]"
+              >
+                Project type
+              </label>
+              <div className="relative min-w-[164px] flex-1 sm:flex-initial">
+                <select
+                  id={selectId}
+                  value={projectType}
+                  onChange={(e) => onProjectTypeChange(e.target.value as ProjectType | "")}
+                  className="h-10 w-full appearance-none rounded-[8px] border border-[var(--border)] bg-[var(--surface)] pr-9 pl-3 text-sm font-medium text-[var(--text)] transition hover:border-[var(--border-strong)] focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 focus:outline-none"
+                >
+                  <option value="">Auto-detect</option>
+                  {ProjectType.options.map((pt) => (
+                    <option key={pt} value={pt}>
+                      {PROJECT_TYPE_LABELS[pt]}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading || isEmpty || isOverLimit}
+              aria-busy={loading}
+              className="group inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-[9px] bg-[var(--primary)] px-6 text-[15px] font-bold text-[var(--text-inverse)] shadow-[0_1px_2px_rgb(var(--shadow-color)/0.14)] transition duration-150 hover:bg-[var(--primary-hover)] active:translate-y-[0.5px] active:bg-[var(--primary-active)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] disabled:cursor-not-allowed disabled:bg-[#5c8d87] disabled:text-white/95 sm:w-auto sm:min-w-[216px]"
+            >
+              {loading ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white"
+                  />
+                  <span>Analyzing…</span>
+                </>
+              ) : (
+                <>
+                  <span>Analyze request</span>
+                  <ArrowRightIcon className="h-[18px] w-[18px] transition-transform duration-150 group-hover:translate-x-0.5" />
+                </>
+              )}
+            </button>
+          </div>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-900"
+            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--missing-border)] bg-[var(--missing-bg)] px-4 py-3 text-sm text-[var(--missing)]"
           >
-            <span>{error}</span>
+            <span className="font-medium">{error}</span>
             {!loading && !isEmpty && !isOverLimit && (
               <button
                 type="button"
                 onClick={onSubmit}
-                className="rounded-md border border-rose-300 bg-white px-2.5 py-1 text-xs font-medium text-rose-900 hover:bg-rose-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-rose-900"
+                className="rounded-[7px] border border-[var(--missing-border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--missing)] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--missing)]"
               >
                 Retry
               </button>

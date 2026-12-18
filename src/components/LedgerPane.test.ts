@@ -6,15 +6,18 @@ import type { LedgerItem, RejectedClaim } from "@/contracts";
 import { LedgerPane } from "./LedgerPane";
 
 describe("LedgerPane", () => {
-  it("renders status text and icon, quoted evidence, and Reader A vs B readings", () => {
+  it("renders status filter, status text/icon badges, and expands the first unclear decision with A/B readings", () => {
     const html = renderToStaticMarkup(
       createElement(LedgerPane, {
         items: fixture.response.items as LedgerItem[],
-        activeSlot: "deadline",
+        activeSlot: "visual_style",
         onActiveSlotChange: vi.fn(),
+        onEditItem: vi.fn(),
       }),
     );
 
+    expect(html).toContain("Decision ledger");
+    expect(html).toContain("All statuses");
     expect(html).toContain("Confirmed");
     expect(html).toContain("✓");
     expect(html).toContain("Unclear");
@@ -22,15 +25,14 @@ describe("LedgerPane", () => {
     expect(html).toContain("Missing");
     expect(html).toContain("!");
 
-    expect(html).toContain("website");
+    // First unclear item (visual_style) is expanded by default
     expect(html).toContain("modern");
-    expect(html).toContain("quickly");
-    expect(html).toContain("Reader A (strict):");
-    expect(html).toContain("about 1 week");
-    expect(html).toContain("Reader B (broad):");
-    expect(html).toContain("about 4 weeks");
-    expect(html).toContain("Spread: 75%");
-    expect(html).toContain("No supporting phrase found in the request.");
+    expect(html).toContain("75% spread");
+    expect(html).toContain("clean template theme");
+    expect(html).toContain("custom design system with animations");
+    expect(html).toContain("Use A");
+    expect(html).toContain("Use B");
+    expect(html).toContain("Set builder decision");
   });
 
   it("renders Builder decision controls and Revert when history exists", () => {
@@ -63,6 +65,7 @@ describe("LedgerPane", () => {
     expect(html).toContain("Builder decision");
     expect(html).toContain("Edit decision");
     expect(html).toContain("Revert");
+    expect(html).toContain("No supporting phrase found in the request.");
   });
 
   it("shows reply provenance badge and reply quote for promoted items", () => {
@@ -85,7 +88,6 @@ describe("LedgerPane", () => {
     );
 
     expect(html).toContain("From reply");
-    expect(html).toContain("Quote (client reply):");
     expect(html).toContain("by March 15");
   });
 

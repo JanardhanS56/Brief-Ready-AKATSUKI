@@ -31,8 +31,8 @@ describe("ReplyReconcilePane", () => {
       }),
     );
 
-    expect(html).toContain("Reconcile client reply");
-    expect(html).toContain("Promoted 2 items from client reply.");
+    expect(html).toContain("Client reply");
+    expect(html).toContain("2 items confirmed from the client reply.");
     expect(html).toContain("Conflicts to resolve (1)");
     expect(html).toContain("Deliverable type");
     expect(html).toContain("website");

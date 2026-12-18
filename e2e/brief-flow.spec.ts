@@ -6,7 +6,7 @@ const fixture = JSON.parse(
 ) as typeof import("../src/contracts/fixtures/bakery.json");
 
 test.describe("BriefReady end-to-end flow", () => {
-  test("paste -> PII mask -> ledger -> Builder edit/revert -> copy -> reconcile", async ({
+  test("paste -> PII mask -> ledger -> Builder edit/revert -> copy -> questions -> reconcile", async ({
     page,
     context,
   }) => {
@@ -78,8 +78,10 @@ test.describe("BriefReady end-to-end flow", () => {
     });
 
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Paste client request" })).toBeVisible();
-    await expect(page.getByText("Privacy notice:")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Messy request/i })).toBeVisible();
+    await expect(
+      page.getByText("Supported personal details are masked before analysis"),
+    ).toBeVisible();
 
     const rawRequest = "Hi Priya, email priya@bakery.com to build a modern website quickly.";
     const textarea = page.getByLabel("Client message");
@@ -92,13 +94,13 @@ test.describe("BriefReady end-to-end flow", () => {
     expect(sentAnalyzeBody).not.toContain("priya@bakery.com");
     expect(sentAnalyzeBody).not.toContain("Priya");
 
-    // Verify header counts & three-pane workspace
+    // Verify header counts & two-column review workspace
     const summary = page.getByLabel("Decision summary counts");
     await expect(summary).toContainText("1 Confirmed");
     await expect(summary).toContainText("2 Unclear");
     await expect(summary).toContainText("6 Missing");
 
-    const workspace = page.getByTestId("three-pane-workspace");
+    const workspace = page.getByTestId("review-workspace");
     await expect(workspace).toBeVisible();
 
     // Hover/focus sync between Ledger card and Original Request highlight
@@ -107,7 +109,8 @@ test.describe("BriefReady end-to-end flow", () => {
     const quicklyMark = page.locator('mark[data-slots="deadline"]');
     await expect(quicklyMark).toHaveAttribute("data-active", "true");
 
-    // Inline Builder decision edit and TipTap brief update
+    // Expand Deadline accordion and apply inline Builder decision edit
+    await deadlineCard.getByRole("button", { name: /Deadline/i }).click();
     await page.getByRole("button", { name: "Set Builder decision for Deadline" }).click();
     await page.getByLabel("Builder decision for Deadline").fill("2 weeks");
     await page.getByRole("button", { name: "Save Builder decision" }).click();
@@ -116,24 +119,28 @@ test.describe("BriefReady end-to-end flow", () => {
     await expect(summary).toContainText("1 Builder decision");
     await expect(page.locator(".tiptap-brief")).toContainText("2 weeks (Builder decision)");
 
-    // Copy brief (Markdown) and copy friendly questions
-    await page.getByRole("button", { name: "Copy brief (Markdown)" }).click();
-    await expect(page.getByRole("button", { name: "Copied Markdown ✓" })).toBeVisible();
+    // Copy brief (Markdown) from dropdown menu
+    await page.getByRole("button", { name: "Copy brief" }).click();
+    await page.getByRole("menuitem", { name: "Copy as Markdown" }).click();
+    await expect(page.getByRole("button", { name: "Brief copied (MD)" })).toBeVisible();
     const copiedBrief = await page.evaluate(() => navigator.clipboard.readText());
     expect(copiedBrief).toContain("## Project Brief");
     expect(copiedBrief).toContain("2 weeks (Builder decision)");
 
+    // Switch to Client questions tab and copy friendly questions
+    await page.getByRole("tab", { name: /Client questions/i }).click();
     await page.getByRole("button", { name: "Copy friendly questions" }).click();
-    await expect(page.getByRole("button", { name: "Copied message ✓" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Questions copied" })).toBeVisible();
     const copiedQuestions = await page.evaluate(() => navigator.clipboard.readText());
     expect(copiedQuestions).toContain("When do you need the site live?");
 
-    // Revert Builder decision
+    // Return to Review tab and verify Revert Builder decision
+    await page.getByRole("tab", { name: "Review" }).click();
     await page.getByRole("button", { name: "Revert Deadline to previous status" }).click();
     await expect(deadlineCard).toHaveAttribute("data-status", "unclear");
     await expect(summary).toContainText("2 Unclear");
 
-    // Phase 3 reconciliation: promote item + resolve conflict
+    // Phase 3 reconciliation via Client reply tab
     await page.route("**/api/reconcile", async (route) => {
       const body = JSON.parse(route.request().postData() ?? "{}") as {
         items: typeof fixture.response.items;
@@ -168,15 +175,19 @@ test.describe("BriefReady end-to-end flow", () => {
       });
     });
 
+    await page.getByRole("tab", { name: /Client reply/i }).click();
     await page.getByLabel("Client reply message").fill("Use 5 pages and an ecommerce store.");
     await page.getByRole("button", { name: "Reconcile reply" }).click();
 
-    await expect(page.getByText("Promoted 1 item from client reply.")).toBeVisible();
-    await expect(page.locator('li[data-slot="pages"]')).toContainText("From reply");
+    await expect(page.getByText("1 item confirmed from the client reply.")).toBeVisible();
     await expect(page.getByText("Conflicts to resolve (1)")).toBeVisible();
 
     await page.getByRole("button", { name: "Use client reply" }).click();
     await expect(page.getByText("Conflicts to resolve (1)")).toHaveCount(0);
+
+    await page.getByRole("tab", { name: "Review" }).click();
+    await expect(page.locator('li[data-slot="pages"]')).toContainText("From reply");
+    await page.locator('li[data-slot="deliverable"]').getByRole("button").first().click();
     await expect(page.locator('li[data-slot="deliverable"]')).toContainText("ecommerce store");
   });
 
@@ -215,10 +226,8 @@ test.describe("BriefReady end-to-end flow", () => {
     await expect(page.getByText("Rules-only fallback mode:")).toBeVisible();
 
     const origBox = await page.getByRole("heading", { name: "Original Request" }).boundingBox();
-    const ledgerBox = await page.getByRole("heading", { name: "Decision Ledger" }).boundingBox();
-    const briefBox = await page
-      .getByRole("heading", { name: "Draft Brief (Editable)" })
-      .boundingBox();
+    const ledgerBox = await page.getByRole("heading", { name: "Decision ledger" }).boundingBox();
+    const briefBox = await page.getByRole("heading", { name: "Draft brief" }).boundingBox();
 
     expect(origBox && ledgerBox && briefBox).toBeTruthy();
     expect(ledgerBox!.y).toBeGreaterThan(origBox!.y);

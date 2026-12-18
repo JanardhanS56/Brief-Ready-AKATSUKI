@@ -21,25 +21,25 @@ export const STATUS_META: Record<Status, StatusMeta> = {
   confirmed: {
     label: "Confirmed",
     symbol: "✓",
-    badgeClass: "bg-emerald-50 text-emerald-900 border-emerald-300",
-    cardBorderClass: "border-l-emerald-600",
+    badgeClass: "bg-[var(--confirmed-bg)] text-[var(--confirmed)] border-[var(--confirmed-border)]",
+    cardBorderClass: "border-l-[var(--confirmed)]",
   },
   unclear: {
     label: "Unclear",
     symbol: "?",
-    badgeClass: "bg-amber-50 text-amber-900 border-amber-300",
-    cardBorderClass: "border-l-amber-600",
+    badgeClass: "bg-[var(--unclear-bg)] text-[var(--unclear)] border-[var(--unclear-border)]",
+    cardBorderClass: "border-l-[var(--unclear)]",
   },
   missing: {
     label: "Missing",
     symbol: "!",
-    badgeClass: "bg-rose-50 text-rose-900 border-rose-300",
-    cardBorderClass: "border-l-rose-600",
+    badgeClass: "bg-[var(--missing-bg)] text-[var(--missing)] border-[var(--missing-border)]",
+    cardBorderClass: "border-l-[var(--missing)]",
   },
   user_set: {
     label: "Builder decision",
     symbol: "✎",
-    badgeClass: "bg-indigo-50 text-indigo-900 border-indigo-300",
-    cardBorderClass: "border-l-indigo-600",
+    badgeClass: "bg-[var(--builder-bg)] text-[var(--builder)] border-[var(--builder-border)]",
+    cardBorderClass: "border-l-[var(--builder)]",
   },
 };

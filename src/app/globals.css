@@ -1,8 +1,81 @@
 @import "tailwindcss";
 
+:root {
+  --background: #e5f7f3;
+  --background-soft: #ecfaf7;
+
+  --surface: #ffffff;
+  --surface-secondary: #f8fcfb;
+  --surface-muted: #f1f8f6;
+  --surface-hover: #eaf7f4;
+
+  --primary: #00796f;
+  --primary-hover: #00665e;
+  --primary-active: #00564f;
+  --primary-deep: #004f49;
+  --primary-soft: #d6f2ec;
+  --primary-text: #006d63;
+
+  --heading: #09282b;
+  --text: #122d2f;
+  --text-secondary: #415b5a;
+  --text-muted: #526967;
+  --text-placeholder: #607573;
+  --text-inverse: #ffffff;
+
+  --border: #b9ceca;
+  --border-soft: #d5e5e1;
+  --border-strong: #829f99;
+  --divider: #c8dbd7;
+
+  --focus-ring: #00796f;
+
+  --confirmed: #16713d;
+  --confirmed-bg: #dcf6e5;
+  --confirmed-border: #9adab3;
+
+  --unclear: #8c5000;
+  --unclear-bg: #fff0bf;
+  --unclear-border: #f1cf77;
+
+  --missing: #b42331;
+  --missing-bg: #fde5e7;
+  --missing-border: #f4b7be;
+
+  --builder: #5f489c;
+  --builder-bg: #f0eafb;
+  --builder-border: #d8c9f2;
+
+  --highlight-unclear: #ffedab;
+  --highlight-confirmed: #cff1dc;
+  --highlight-active: #ace6de;
+
+  --paper: #fffefc;
+  --paper-back: #f8faf7;
+
+  --sticky-note: #ffd594;
+  --illustration-folder: #00796f;
+
+  --shadow-color: 13 55 49;
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-manrope), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, Cambria, "Times New Roman", serif;
+}
+
 @layer base {
+  html {
+    background-color: var(--background);
+    color: var(--text);
+    scroll-behavior: smooth;
+  }
+
   body {
     font-family:
+      var(--font-manrope),
       ui-sans-serif,
       system-ui,
       -apple-system,
@@ -10,31 +83,274 @@
       "Segoe UI",
       Roboto,
       sans-serif;
-    background-color: #f1f5f9;
-    color: #0f172a;
+    background-color: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  button,
+  select,
+  summary,
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
   }
 }
 
-.tiptap-brief h3 {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #334155;
-  margin-top: 0.75rem;
-  margin-bottom: 0.375rem;
+.font-editorial {
+  font-family: var(--font-dm-serif), Georgia, Cambria, "Times New Roman", serif;
 }
 
-.tiptap-brief h3:first-child {
-  margin-top: 0;
+/* Stationery stacked paper sheet for Draft brief */
+.paper-stack {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-stack::before,
+.paper-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background-color: var(--paper-back);
+  border: 1px solid rgb(20 65 60 / 0.1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.paper-stack::before {
+  transform: translate(6px, 8px) rotate(1.1deg);
+  box-shadow: 0 6px 16px rgb(var(--shadow-color) / 0.08);
+}
+
+.paper-stack::after {
+  transform: translate(-5px, 11px) rotate(-0.8deg);
+  background-color: #f3f7f5;
+  box-shadow: 0 4px 12px rgb(var(--shadow-color) / 0.06);
+  z-index: -2;
+}
+
+.paper-sheet {
+  position: relative;
+  background-color: var(--paper);
+  border: 1px solid rgb(20 65 60 / 0.12);
+  border-radius: 7px;
+  box-shadow:
+    0 2px 4px rgb(var(--shadow-color) / 0.07),
+    0 12px 26px rgb(var(--shadow-color) / 0.12);
+}
+
+/* Subtle surface card for client request & reply */
+.stationery-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow:
+    0 2px 4px rgb(var(--shadow-color) / 0.04),
+    0 10px 24px rgb(var(--shadow-color) / 0.06);
+}
+
+/* TipTap Draft Brief editor styling — preserves ProseMirror state and ProvenanceMark */
+.tiptap-brief {
+  outline: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.tiptap-brief h3 {
+  display: none;
+}
+
+.tiptap-brief h3:not(:first-child) {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
 }
 
 .tiptap-brief p {
-  margin-bottom: 0.375rem;
+  display: grid;
+  grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
+  gap: 0.5rem 0.875rem;
+  align-items: baseline;
+  padding: 0.48rem 0.25rem;
+  margin: 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 480px) {
+  .tiptap-brief p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
+.tiptap-brief p:last-of-type {
+  border-bottom-color: var(--border-soft);
+}
+
+.tiptap-brief p > strong:first-child {
+  font-weight: 700;
+  color: var(--heading);
+  word-break: break-word;
 }
 
 .tiptap-brief ul {
   list-style-type: disc;
   padding-left: 1.25rem;
-  margin-bottom: 0.5rem;
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+}
+
+.tiptap-brief ul li p {
+  display: block;
+  border-bottom: none;
+  padding: 0.15rem 0;
+}
+
+/* Override ProvenanceMark utility classes cleanly without editing tiptap-provenance.ts */
+.tiptap-brief span[data-provenance="true"] {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  border-bottom: none;
+  padding: 0;
+  background-color: transparent;
+  word-break: break-word;
+}
+
+.tiptap-brief span[data-provenance="true"][data-status="confirmed"] {
+  background-color: var(--confirmed-bg);
+  color: var(--confirmed);
+  border: 1px solid var(--confirmed-border);
+  border-radius: 5px;
+  padding: 0.1rem 0.5rem;
+  font-weight: 600;
+}
+
+.tiptap-brief span[data-provenance="true"][data-status="confirmed"]::after {
+  content: " ✓";
+  font-weight: 700;
+}
+
+.tiptap-brief span[data-provenance="true"][data-status="user_set"] {
+  background-color: var(--builder-bg);
+  color: var(--builder);
+  border: 1px solid var(--builder-border);
+  border-radius: 5px;
+  padding: 0.1rem 0.5rem;
+  font-weight: 600;
+}
+
+.tiptap-brief span[data-provenance="true"][data-status="unclear"],
+.tiptap-brief span[data-provenance="true"][data-status="missing"] {
+  font-style: italic;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.tiptap-brief:focus-within {
+  outline: 2px solid rgb(0 121 111 / 0.22);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* Micro-interactions */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-underline {
+  from {
+    stroke-dashoffset: 380;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes paper-ball-enter {
+  from {
+    opacity: 0;
+    transform: translate(-8px, 6px) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-fade-up 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-underline-draw {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: draw-underline 480ms cubic-bezier(0.22, 0.9, 0.3, 1) 180ms forwards;
+}
+
+.animate-paper-ball {
+  animation: paper-ball-enter 440ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
+}
+
+.hero-folder-tilt {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-artwork:hover .hero-folder-tilt {
+  transform: translateY(-4px) rotate(1.6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-enter,
+  .animate-paper-ball {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-underline-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .hero-folder-tilt {
+    transition: none;
+  }
+
+  .hero-artwork:hover .hero-folder-tilt {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
