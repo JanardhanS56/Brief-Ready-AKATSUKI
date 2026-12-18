@@ -3,41 +3,79 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import type { LedgerItem, Question } from "@/contracts";
-import {
-  copyTextToClipboard,
-  formatQuestionsMessage,
-  type QuestionTone,
-} from "@/lib/client/clipboard";
+import type { LedgerItem } from "@/contracts";
+import { copyTextToClipboard } from "@/lib/client/clipboard";
 import {
   briefDocToMarkdown,
   buildBriefDocument,
   ProvenanceMark,
 } from "@/lib/client/tiptap-provenance";
 import { composeBrief, formatBriefMarkdown, formatBriefPlain, TBC } from "@/shared/composer";
+import { CopyBriefMenu } from "./CopyBriefMenu";
+import { ChecklistIcon, PencilIcon, RefreshIcon } from "./Icons";
 
 export interface BriefEditorPaneProps {
   items: LedgerItem[];
-  questions: Question[];
-  dismissedCount?: number;
-  onDismissQuestion?: (questionId: string) => void;
-  onRestoreQuestions?: () => void;
 }
 
-type CopyNotice = "markdown" | "plain" | "questions" | "failed" | null;
+type CopyNotice = "markdown" | "plain" | "failed" | null;
 
-export function BriefEditorPane({
-  items,
-  questions,
-  dismissedCount = 0,
-  onDismissQuestion,
-  onRestoreQuestions,
-}: BriefEditorPaneProps) {
+function PaperclipSvg() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 42 74"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="pointer-events-none absolute -top-6 right-5 z-20 h-[62px] w-[36px] rotate-[16deg] drop-shadow-[0_3px_4px_rgba(13,55,49,0.22)] sm:-top-7 sm:right-6 sm:h-[70px] sm:w-[40px]"
+    >
+      <defs>
+        <linearGradient
+          id="clip-metal"
+          x1="0"
+          y1="0"
+          x2="42"
+          y2="74"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#E4E9E8" />
+          <stop offset="32%" stopColor="#9DA7A6" />
+          <stop offset="58%" stopColor="#F5F8F7" />
+          <stop offset="85%" stopColor="#7C8785" />
+          <stop offset="100%" stopColor="#CFD7D5" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M14 55V16C14 8.8 19.8 3 27 3C34.2 3 40 8.8 40 16V53C40 62.9 32 71 22 71C12.1 71 4 62.9 4 53V22"
+        stroke="url(#clip-metal)"
+        strokeWidth="4.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14 55V16C14 8.8 19.8 3 27 3C34.2 3 40 8.8 40 16V53C40 62.9 32 71 22 71C12.1 71 4 62.9 4 53V22"
+        stroke="#485452"
+        strokeOpacity="0.28"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 55C14 60 17.6 64 22 64C26.4 64 30 60 30 55V20C30 17.2 27.8 15 25 15C22.2 15 20 17.2 20 20V49"
+        stroke="url(#clip-metal)"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function BriefEditorPane({ items }: BriefEditorPaneProps) {
   const brief = useMemo(() => composeBrief(items), [items]);
   const generatedDoc = useMemo(() => buildBriefDocument(items), [items]);
   const [editorModified, setEditorModified] = useState(false);
-  const [tone, setTone] = useState<QuestionTone>("friendly");
+  const [confirmSync, setConfirmSync] = useState(false);
   const [copyNotice, setCopyNotice] = useState<CopyNotice>(null);
+  const [checklistOpen, setChecklistOpen] = useState(false);
   const syncingRef = useRef(false);
 
   const editor = useEditor({
@@ -47,8 +85,7 @@ export function BriefEditorPane({
     editorProps: {
       attributes: {
         "aria-label": "Editable project brief",
-        class:
-          "tiptap-brief min-h-[240px] rounded-lg border border-slate-200 bg-slate-50/50 p-3 text-sm leading-relaxed text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none",
+        class: "tiptap-brief min-h-[260px]",
       },
     },
     onUpdate: () => {
@@ -65,212 +102,189 @@ export function BriefEditorPane({
     syncingRef.current = false;
   }, [editor, generatedDoc, editorModified]);
 
-  function handleResetFromLedger() {
+  function performSyncFromLedger() {
     if (!editor) return;
     syncingRef.current = true;
     editor.commands.setContent(generatedDoc);
     syncingRef.current = false;
     setEditorModified(false);
+    setConfirmSync(false);
   }
 
-  async function handleCopy(kind: Exclude<CopyNotice, null | "failed">) {
-    let textToCopy = "";
-    if (kind === "markdown") {
-      textToCopy =
-        editorModified && editor
+  function handleSyncClick() {
+    if (editorModified) {
+      setConfirmSync(true);
+      return;
+    }
+    performSyncFromLedger();
+  }
+
+  async function handleCopy(kind: "markdown" | "plain") {
+    const textToCopy =
+      kind === "markdown"
+        ? editorModified && editor
           ? briefDocToMarkdown(editor.getJSON())
-          : formatBriefMarkdown(brief);
-    } else if (kind === "plain") {
-      textToCopy =
-        editorModified && editor
+          : formatBriefMarkdown(brief)
+        : editorModified && editor
           ? editor.getText({ blockSeparator: "\n" })
           : formatBriefPlain(brief);
-    } else {
-      textToCopy = formatQuestionsMessage(questions, tone);
-    }
 
     const ok = await copyTextToClipboard(textToCopy);
     setCopyNotice(ok ? kind : "failed");
     window.setTimeout(() => {
       setCopyNotice((curr) => (curr === kind || curr === "failed" ? null : curr));
-    }, 2200);
+    }, 2400);
   }
 
   return (
-    <section
-      aria-labelledby="brief-pane-heading"
-      className="flex flex-col rounded-xl border border-slate-200 bg-white shadow-sm"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
-        <div>
-          <h2
-            id="brief-pane-heading"
-            className="text-xs font-semibold tracking-wider text-slate-700 uppercase"
-          >
-            Draft Brief (Editable)
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
-            Fed by template composer; unresolved items read &ldquo;{TBC}&rdquo;.
-          </p>
-        </div>
+    <section aria-labelledby="brief-pane-heading" className="min-w-0 pt-3 pr-1.5 pb-4 pl-1">
+      <div className="paper-stack">
+        <PaperclipSvg />
 
-        {editorModified && (
-          <button
-            type="button"
-            onClick={handleResetFromLedger}
-            className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-          >
-            Sync from ledger
-          </button>
-        )}
-      </div>
-
-      <div className="flex-1 space-y-5 p-4">
-        <div>
-          <EditorContent editor={editor} />
-          <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
-            <span className="inline-flex items-center gap-1">
-              <span
-                aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-xs border-b border-emerald-500 bg-emerald-50"
-              />
-              <span>Verified quote</span>
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span
-                aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-xs border-b border-indigo-500 bg-indigo-50"
-              />
-              <span>Builder decision</span>
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="italic text-slate-600">{TBC}</span>
-              <span>Unsettled</span>
-            </span>
-            <span className="ml-auto text-slate-600 tabular-nums">
-              {brief.checklist.length} checklist item{brief.checklist.length === 1 ? "" : "s"}
-            </span>
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => void handleCopy("markdown")}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-            >
-              {copyNotice === "markdown" ? "Copied Markdown ✓" : "Copy brief (Markdown)"}
-            </button>
-            <button
-              type="button"
-              onClick={() => void handleCopy("plain")}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-            >
-              {copyNotice === "plain" ? "Copied plain text ✓" : "Copy brief (Plain)"}
-            </button>
-          </div>
-        </div>
-
-        <div className="border-t border-slate-200 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-semibold tracking-wider text-slate-700 uppercase">
-              Client Questions ({questions.length})
-            </h3>
+        <div className="paper-sheet px-5 py-6 sm:px-7 sm:py-7">
+          {/* Paper Header */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--divider)] pr-8 pb-3.5 sm:pr-10">
             <div className="flex items-center gap-2">
-              {dismissedCount > 0 && onRestoreQuestions && (
-                <button
-                  type="button"
-                  onClick={onRestoreQuestions}
-                  className="text-xs font-medium text-slate-600 underline hover:text-slate-900"
-                >
-                  Restore {dismissedCount} dismissed
-                </button>
-              )}
-              <div
-                role="group"
-                aria-label="Question message tone"
-                className="inline-flex rounded-md border border-slate-300 bg-slate-50 p-0.5 text-[11px]"
+              <h2
+                id="brief-pane-heading"
+                className="font-editorial text-[30px] leading-none font-normal tracking-[-0.02em] text-[var(--heading)] sm:text-[34px]"
               >
+                Draft brief
+              </h2>
+              <PencilIcon className="mt-1 h-[17px] w-[17px] text-[var(--heading)]" />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleSyncClick}
+              className={`inline-flex items-center gap-1.5 rounded-[7px] px-2 py-1 text-[13px] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
+                editorModified
+                  ? "bg-[var(--primary-soft)] text-[var(--primary-deep)] hover:brightness-95"
+                  : "text-[var(--primary-text)] hover:bg-[var(--surface-hover)] hover:text-[var(--primary-deep)]"
+              }`}
+            >
+              <RefreshIcon className="h-[15px] w-[15px]" />
+              <span>Sync from ledger</span>
+            </button>
+          </div>
+
+          {confirmSync && (
+            <div
+              role="alertdialog"
+              aria-label="Confirm sync from ledger"
+              className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[var(--unclear-border)] bg-[var(--unclear-bg)] px-3 py-2 text-xs text-[var(--unclear)]"
+            >
+              <span className="font-semibold">
+                Replace your manual edits with the latest ledger?
+              </span>
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  aria-pressed={tone === "friendly"}
-                  onClick={() => setTone("friendly")}
-                  className={`rounded px-2 py-0.5 font-medium ${
-                    tone === "friendly"
-                      ? "bg-slate-900 text-white"
-                      : "text-slate-700 hover:text-slate-900"
-                  }`}
+                  onClick={performSyncFromLedger}
+                  className="rounded-[6px] bg-[var(--primary)] px-2.5 py-1 text-xs font-bold text-white hover:bg-[var(--primary-hover)]"
                 >
-                  Friendly
+                  Replace edits
                 </button>
                 <button
                   type="button"
-                  aria-pressed={tone === "formal"}
-                  onClick={() => setTone("formal")}
-                  className={`rounded px-2 py-0.5 font-medium ${
-                    tone === "formal"
-                      ? "bg-slate-900 text-white"
-                      : "text-slate-700 hover:text-slate-900"
-                  }`}
+                  onClick={() => setConfirmSync(false)}
+                  className="rounded-[6px] border border-[var(--border)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--heading)] hover:bg-[var(--surface-hover)]"
                 >
-                  Formal
+                  Cancel
                 </button>
               </div>
             </div>
-          </div>
-
-          {questions.length > 0 ? (
-            <>
-              <ol className="mt-2 space-y-2 text-xs text-slate-700">
-                {questions.map((q, index) => (
-                  <li key={q.id} className="rounded-md border border-slate-200 bg-slate-50 p-2.5">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="font-semibold text-slate-900">
-                        {index + 1}. {q.text[tone]}
-                      </span>
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
-                            q.mustAsk ? "bg-rose-100 text-rose-900" : "bg-slate-200 text-slate-700"
-                          }`}
-                        >
-                          {q.mustAsk ? "Must ask" : "Nice to ask"}
-                        </span>
-                        {onDismissQuestion && (
-                          <button
-                            type="button"
-                            onClick={() => onDismissQuestion(q.id)}
-                            aria-label={`Dismiss question ${index + 1}`}
-                            className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-slate-900"
-                          >
-                            Dismiss
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                    {q.options.length > 0 && (
-                      <p className="mt-1 text-slate-600">Options: {q.options.join(" · ")}</p>
-                    )}
-                  </li>
-                ))}
-              </ol>
-
-              <div className="mt-3 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void handleCopy("questions")}
-                  className="rounded-lg bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-                >
-                  {copyNotice === "questions" ? "Copied message ✓" : `Copy ${tone} questions`}
-                </button>
-              </div>
-            </>
-          ) : (
-            <p className="mt-1.5 text-xs text-slate-500">No open client questions remaining.</p>
           )}
 
+          {/* Real editable TipTap editor */}
+          <div className="mt-1">
+            <EditorContent editor={editor} />
+          </div>
+
+          {/* Paper footer actions */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-4">
+              <CopyBriefMenu
+                copiedKind={copyNotice}
+                onCopyMarkdown={() => void handleCopy("markdown")}
+                onCopyPlain={() => void handleCopy("plain")}
+              />
+
+              <button
+                type="button"
+                aria-expanded={checklistOpen}
+                aria-controls="draft-checklist-panel"
+                onClick={() => setChecklistOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 rounded-[6px] px-1 py-1 text-sm font-bold text-[var(--heading)] underline decoration-[var(--heading)]/40 underline-offset-4 transition hover:text-[var(--primary-text)] hover:decoration-[var(--primary-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+              >
+                <ChecklistIcon className="h-4 w-4 text-[var(--text-secondary)]" />
+                <span>Checklist</span>
+                <span className="text-xs font-semibold text-[var(--text-muted)] tabular-nums">
+                  ({brief.checklist.length})
+                </span>
+              </button>
+            </div>
+
+            {editorModified && (
+              <span className="text-xs font-semibold text-[var(--builder)]">Edited manually</span>
+            )}
+          </div>
+
+          {checklistOpen && (
+            <div
+              id="draft-checklist-panel"
+              className="mt-4 rounded-[10px] border border-[var(--border-soft)] bg-[var(--surface-secondary)] p-3.5"
+            >
+              <h3 className="text-[11px] font-bold tracking-[0.08em] text-[var(--text-muted)] uppercase">
+                Delivery checklist ({brief.checklist.length})
+              </h3>
+              {brief.checklist.length > 0 ? (
+                <ul className="mt-2 space-y-1.5 text-[13px] text-[var(--text)]">
+                  {brief.checklist.map((line, idx) => (
+                    <li key={`${idx}-${line}`} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 inline-block h-3.5 w-3.5 shrink-0 rounded-[3px] border border-[var(--border-strong)] bg-white"
+                      />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1.5 text-xs text-[var(--text-muted)]">
+                  No settled checklist items yet. Confirm items or set builder decisions to build
+                  the checklist.
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Subtle provenance key */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[var(--border-soft)] pt-3 text-[11px] text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-2.5 rounded-[3px] border border-[var(--confirmed-border)] bg-[var(--confirmed-bg)]"
+              />
+              <span>Verified quote</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-2.5 rounded-[3px] border border-[var(--builder-border)] bg-[var(--builder-bg)]"
+              />
+              <span>Builder decision</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="italic">{TBC}</span>
+              <span>Unsettled</span>
+            </span>
+          </div>
+
           <div aria-live="polite" className="sr-only">
-            {copyNotice && copyNotice !== "failed" ? "Copied to clipboard." : ""}
-            {copyNotice === "failed" ? "Unable to copy automatically." : ""}
+            {copyNotice === "markdown" ? "Brief copied as Markdown." : ""}
+            {copyNotice === "plain" ? "Brief copied as plain text." : ""}
+            {copyNotice === "failed" ? "Unable to copy brief automatically." : ""}
           </div>
         </div>
       </div>
