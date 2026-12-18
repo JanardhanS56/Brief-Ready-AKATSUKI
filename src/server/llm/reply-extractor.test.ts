@@ -80,4 +80,51 @@ describe("extractReplyClaims", () => {
     expect(result[0]?.slot).toBe("deadline");
     expect(result[0]?.quote).toBe("in 2 weeks");
   });
+
+  it("extracts code-mixed Hinglish quotes verbatim from reply", async () => {
+    const client: LLMClient = {
+      completeJSON: vi.fn().mockResolvedValue({
+        claims: [
+          { slot: "deadline", value: "next Monday", quote: "aglay Monday tak", start: 5, end: 21 },
+        ],
+      }),
+    };
+
+    const result = await extractReplyClaims(
+      "Haan aglay Monday tak chahiye",
+      TEST_SCHEMA,
+      TEST_ITEMS,
+      client,
+    );
+    expect(result).toHaveLength(1);
+    expect(result[0]?.quote).toBe("aglay Monday tak");
+    expect(result[0]?.value).toBe("next Monday");
+  });
+
+  it("extracts numbered multi-point tap/WhatsApp replies", async () => {
+    const client: LLMClient = {
+      completeJSON: vi.fn().mockResolvedValue({
+        claims: [
+          { slot: "deadline", value: "2 weeks", quote: "1) 2 weeks", start: 0, end: 10 },
+          {
+            slot: "deliverable",
+            value: "CMS website",
+            quote: "2) B (CMS website)",
+            start: 12,
+            end: 30,
+          },
+        ],
+      }),
+    };
+
+    const result = await extractReplyClaims(
+      "1) 2 weeks\n2) B (CMS website)",
+      TEST_SCHEMA,
+      TEST_ITEMS,
+      client,
+    );
+    expect(result).toHaveLength(2);
+    expect(result[0]?.quote).toBe("1) 2 weeks");
+    expect(result[1]?.quote).toBe("2) B (CMS website)");
+  });
 });
