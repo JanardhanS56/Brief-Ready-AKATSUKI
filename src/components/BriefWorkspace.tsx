@@ -234,12 +234,7 @@ export function BriefWorkspace({
       );
       const changed = response.items.filter((item, idx) => {
         const before = prevItems[idx];
-        return (
-          before &&
-          (item.status !== before.status ||
-            item.value !== before.value ||
-            item.evidence?.quote !== before.evidence?.quote)
-        );
+        return Boolean(before && item.status === "confirmed" && before.status !== "confirmed");
       }).length;
 
       setAnalysis({

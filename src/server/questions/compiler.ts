@@ -9,16 +9,19 @@ interface Candidate {
   options: string[];
 }
 
+const MAX_READING_OPTION_CHARS = 40;
+
 function resolveOptions(item: LedgerItem, slotDef: SlotDef): string[] {
   if (item.status === "unclear" && item.readings) {
     const readingOptions = [item.readings.A, item.readings.B]
       .filter((r): r is string => Boolean(r && r.trim().length > 0))
-      .map((r) => {
-        const clean = r.replace(/\s+/g, " ").trim();
-        return clean.length > 60 ? `${clean.slice(0, 57).trimEnd()}...` : clean;
-      });
+      .map((r) => r.replace(/\s+/g, " ").trim());
     const unique = Array.from(new Set(readingOptions));
-    if (unique.length > 0) {
+    const allConcise = unique.every((opt) => opt.length <= MAX_READING_OPTION_CHARS);
+    if (
+      allConcise &&
+      (unique.length >= 2 || (unique.length === 1 && slotDef.options.length === 0))
+    ) {
       return unique;
     }
   }
