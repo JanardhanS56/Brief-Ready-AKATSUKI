@@ -354,8 +354,13 @@ export function BriefWorkspace({
               {/* Compact utility row underneath the request card */}
               <div className="mt-3.5 flex flex-col gap-2.5 px-1 text-[13px] text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-[var(--heading)]">
+                  <label
+                    htmlFor="save-draft-opt-in"
+                    className="inline-flex cursor-pointer items-center gap-2 font-medium text-[var(--heading)]"
+                  >
                     <input
+                      id="save-draft-opt-in"
+                      name="save-draft-opt-in"
                       type="checkbox"
                       checked={draftOptIn}
                       onChange={(e) => handleToggleDraftOptIn(e.target.checked)}

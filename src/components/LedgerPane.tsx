@@ -291,9 +291,14 @@ export function LedgerPane({
                                 }
                               }}
                             >
-                              <label className="block text-xs font-semibold text-[var(--heading)]">
+                              <label
+                                htmlFor={`builder-decision-${item.slot}`}
+                                className="block text-xs font-semibold text-[var(--heading)]"
+                              >
                                 Builder decision for {item.label}
                                 <input
+                                  id={`builder-decision-${item.slot}`}
+                                  name={`builder-decision-${item.slot}`}
                                   type="text"
                                   autoFocus
                                   value={draftValue}
