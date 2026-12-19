@@ -1,0 +1,22 @@
+{
+  "id": "022",
+  "projectType": "ecommerce",
+  "text": "Bhai ek online dukaan website banwani hai hamare ethnic wear boutique ke liye. Shopify par rakhna hai ya WooCommerce, jo better ho. Initially around 30-40 kurtis aur sarees upload karni hain, photos aur prices hum denge. UPI aur Razorpay payment hona chahiye aur Shiprocket courier sync chahiye. Zyada fancy nahi, ekdam simple aur jaldi launch karna hai—kam budget mein ho jaye toh accha rahega. Email [EMAIL] par quote bhejo.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "catalog_size": "unclear",
+    "platform": "unclear",
+    "features": "unclear",
+    "payments": "confirmed",
+    "shipping_tax": "missing",
+    "content_owner": "confirmed",
+    "visual_style": "missing",
+    "design_reference": "missing",
+    "integrations": "confirmed",
+    "deadline": "unclear",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}

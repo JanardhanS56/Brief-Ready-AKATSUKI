@@ -1,0 +1,21 @@
+{
+  "id": "025",
+  "projectType": "landing_page",
+  "text": "नमस्ते [NAME], मुझे अपने ऑनलाइन योग कोर्स के लिए एक landing page बनवाना है ताकि नए स्टूडेंट्स waitlist फॉर्म भर सकें। पेज में 5 sections होंगे और सभी टेक्स्ट और फोटो मैं खुद दूंगा। मुझे 15 July 2027 तक लॉन्च चाहिए और मेरा budget ₹18,000 है। कृपया स्टाइल थोड़ा minimal और calm रखें, Mailchimp ईमेल सिंक के साथ।",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "cta_goal": "confirmed",
+    "sections": "confirmed",
+    "features": "confirmed",
+    "content_owner": "confirmed",
+    "visual_style": "unclear",
+    "design_reference": "missing",
+    "integrations": "confirmed",
+    "hosting": "missing",
+    "deadline": "confirmed",
+    "budget": "confirmed",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}
