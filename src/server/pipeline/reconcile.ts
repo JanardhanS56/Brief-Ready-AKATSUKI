@@ -1,7 +1,7 @@
 import type { Conflict, Evidence, LedgerItem, ProbeSlot, RawClaim, VagueHit } from "@/contracts";
 import { computeSpread } from "@/server/llm/probe";
 import { getLexicon } from "@/shared/data";
-import { normalizeValue } from "./labeler";
+import { normalizeValue, valueMatchesAgreedProbe } from "./labeler";
 import { findVagueTerms } from "./rules";
 import { verifyQuote } from "./verifier";
 
@@ -25,17 +25,8 @@ function hasAmbiguousPhrase(text: string): boolean {
   return NUMERIC_RANGE_RE.test(withoutIsoDates);
 }
 
-function readersAgree(probeSlot: ProbeSlot | undefined): boolean {
-  if (!probeSlot) return false;
-  const a = normalizeValue(probeSlot.a.normalized);
-  const b = normalizeValue(probeSlot.b.normalized);
-  return a.length > 0 && b.length > 0 && a === b;
-}
-
 function claimMatchesProbe(value: string, probeSlot: ProbeSlot | undefined): boolean {
-  if (!probeSlot || !readersAgree(probeSlot)) return false;
-  const normalized = normalizeValue(value);
-  return normalized.length > 0 && normalized === normalizeValue(probeSlot.a.normalized);
+  return valueMatchesAgreedProbe(value, probeSlot);
 }
 
 function formatReadings(

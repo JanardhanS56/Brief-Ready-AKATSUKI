@@ -15,6 +15,8 @@
     "e2e": "playwright test",
     "eval": "tsx eval/run.ts",
     "eval:full": "tsx --env-file-if-exists=.env.local eval/run.ts",
+    "eval:reconcile": "tsx eval/reconcile-run.ts",
+    "eval:reconcile:full": "tsx --env-file-if-exists=.env.local eval/reconcile-run.ts",
     "format": "prettier --write src eval e2e scripts data",
     "format:check": "prettier --check src eval e2e scripts data",
     "check": "npm run typecheck && npm run test && npm run format:check && npm run build",
@@ -36,6 +38,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",

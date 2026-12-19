@@ -76,6 +76,7 @@ export function normalizeValue(value: string | null): string {
     })
     .replace(/\b(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)\s+(\d+(?:\.\d+)?)\b/g, "$2 $1")
     .replace(/\b(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)(?:\s+\1)+\b/g, "$1")
+    .replace(/\b(?:fixed|firm)\b/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -87,10 +88,30 @@ function readersAgree(probeSlot: ProbeSlot | undefined): boolean {
   return a.length > 0 && b.length > 0 && a === b;
 }
 
-function claimMatchesProbe(claim: RawClaim, probeSlot: ProbeSlot | undefined): boolean {
+/**
+ * Checks whether an extracted value matches an agreed Divergence Probe slot.
+ * Allows matching either the agreed `normalized` tag or identical `a.value`/`b.value`
+ * strings when both readers independently agree (`D-3`).
+ */
+export function valueMatchesAgreedProbe(
+  rawValue: string,
+  probeSlot: ProbeSlot | undefined,
+): boolean {
   if (!probeSlot || !readersAgree(probeSlot)) return false;
-  const claimValue = normalizeValue(claim.value);
-  return claimValue.length > 0 && claimValue === normalizeValue(probeSlot.a.normalized);
+  const claimValue = normalizeValue(rawValue);
+  if (claimValue.length === 0) return false;
+
+  if (claimValue === normalizeValue(probeSlot.a.normalized)) {
+    return true;
+  }
+
+  const aValue = normalizeValue(probeSlot.a.value);
+  const bValue = normalizeValue(probeSlot.b.value);
+  return aValue.length > 0 && aValue === bValue && claimValue === aValue;
+}
+
+function claimMatchesProbe(claim: RawClaim, probeSlot: ProbeSlot | undefined): boolean {
+  return valueMatchesAgreedProbe(claim.value, probeSlot);
 }
 
 function quoteHasVagueTerm(evidence: Evidence, vagueHits: VagueHit[]): boolean {

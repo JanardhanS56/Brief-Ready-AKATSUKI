@@ -155,3 +155,10 @@ Entry template:
 - Commits: `4afcc4f` [major] NvidiaLLMClient & FallbackLLMClient; `bcc0744` [major] hasLLMConfig, currency deduplication, empty-quote filter; `d89ab51` [minor] compiler options & reconcile confirmed count
 - Next: Push `integration/round3-phase3` and merge PR into `main`; set `NVIDIA_API_KEY` (or refresh `GROQ_MODEL=openai/gpt-oss-20b`) on Vercel.
 - Blocked on: None
+
+## 2026-12-19 21:34 | integration/round3-phase3
+
+- Done: Completed Option C deep benchmark & fixes: added `--report` confusion matrix / latency percentiles (`eval/metrics.ts`, `eval/run.ts`), `eval/reconcile-run.ts`, `src/server/pipeline/corpus-smoke.test.ts` (`52` corpus requests), `e2e/live-smoke.spec.ts`, and `@axe-core/playwright` WCAG AA assertions; measured `25`-case `eval:full -- --report` on `openai/gpt-oss-120b` (`GROQ_API_KEY_2`: `0` crashes, `0%` unsupported Confirmed, `87.67%` missingRecall, `κ = 0.3986`, `p50: 14.0s`) and `10`-fixture `eval:reconcile:full` (`promotionRecall: 0.0769` pre-fix -> `0.5385` post-fix, `conflictRecall: 0.25` -> `0.50`, `0` hallucinations on `gpt-oss-20b`); fixed `valueMatchesAgreedProbe` (`labeler.ts`, `reconcile.ts`), `PROMPT_VERSION` `1.4.5` (`prompts.ts`), `Use A`/`Use B` WCAG 2.5.3 `aria-label` (`LedgerPane.tsx`, clearing Axe serious violations), and added `src/app/favicon.ico` + `src/app/icon.svg`. Verified `npm run boundaries`, `npm run check` (`38` files / `214` tests, Prettier, Next build), and `npm run e2e` (`2/2` strict Axe E2E pass).
+- Commits: `c84548b`, `7a2ffcb`, `985a947`, `9e42998`, `a621491`, `ae071f7`
+- Next: Merge `integration/round3-phase3` PR into `main` and update Vercel `GROQ_API_KEY` (`GROQ_API_KEY_2`) / `NVIDIA_API_KEY`.
+- Blocked on: None
