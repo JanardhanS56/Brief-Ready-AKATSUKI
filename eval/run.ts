@@ -3,11 +3,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ProbeSlot, RawClaim } from "@/contracts";
 import { hasLLMConfig } from "@/server/llm/client";
+import { classifyProject } from "@/server/pipeline/classifier";
 import { labelSlots } from "@/server/pipeline/labeler";
 import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
 import { findVagueTerms } from "@/server/pipeline/rules";
 import { getLexicon, getSchema } from "@/shared/data";
 import {
+  buildEvalReport,
   type CaseEvalResult,
   computeEvalSummary,
   formatSafeEvalError,
@@ -43,7 +45,7 @@ async function runLlmWithRateLimitRetry(
 
 async function main() {
   const startedAt = Date.now();
-  const { only, delayMs } = parseEvalArgs(process.argv.slice(2));
+  const { only, delayMs, report } = parseEvalArgs(process.argv.slice(2));
   const dir = "data/eval/gold";
   const files = existsSync(dir)
     ? readdirSync(dir)
@@ -85,8 +87,10 @@ async function main() {
     if (useLlm && delayMs > 0 && idx > 0) {
       await sleep(delayMs);
     }
+    const caseStart = Date.now();
     try {
       const vagueHits = findVagueTerms(gold.text, lexicon);
+      const predictedProjectType = classifyProject(gold.text);
       const schema = getSchema(gold.projectType);
 
       let claims: RawClaim[] = [];
@@ -106,7 +110,15 @@ async function main() {
         vagueHits,
       });
 
-      results.push({ id: gold.id, text: gold.text, items, labels: gold.labels });
+      results.push({
+        id: gold.id,
+        text: gold.text,
+        items,
+        labels: gold.labels,
+        expectedProjectType: gold.projectType,
+        predictedProjectType,
+        durationMs: Date.now() - caseStart,
+      });
     } catch (err) {
       console.error(`eval case ${gold.id} crashed: ${formatSafeEvalError(err)}`);
       results.push({
@@ -115,26 +127,26 @@ async function main() {
         items: [],
         labels: gold.labels,
         crashed: true,
+        expectedProjectType: gold.projectType,
+        durationMs: Date.now() - caseStart,
       });
     }
   }
 
   const summary = computeEvalSummary(results);
-  console.log(
-    JSON.stringify(
-      {
-        mode: useLlm ? "full" : "rules_only",
-        cases: summary.cases,
-        crashes: summary.crashes,
-        unsupportedConfirmedRate: Number(summary.unsupportedConfirmedRate.toFixed(4)),
-        missingRecall: Number(summary.missingRecall.toFixed(4)),
-        kappa: Number(summary.kappa.toFixed(4)),
-        durationMs: Math.max(0, Date.now() - startedAt),
-      },
-      null,
-      2,
-    ),
-  );
+  const output: Record<string, unknown> = {
+    mode: useLlm ? "full" : "rules_only",
+    cases: summary.cases,
+    crashes: summary.crashes,
+    unsupportedConfirmedRate: Number(summary.unsupportedConfirmedRate.toFixed(4)),
+    missingRecall: Number(summary.missingRecall.toFixed(4)),
+    kappa: Number(summary.kappa.toFixed(4)),
+    durationMs: Math.max(0, Date.now() - startedAt),
+  };
+  if (report) {
+    output.report = buildEvalReport(results);
+  }
+  console.log(JSON.stringify(output, null, 2));
 
   if (summary.crashes > 0 || summary.unsupportedConfirmed > 0) {
     process.exitCode = 1;

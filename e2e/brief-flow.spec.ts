@@ -1,5 +1,29 @@
 import { readFileSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+async function expectNoCriticalA11yViolations(page: Page, label: string) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  const critical = results.violations.filter((v) => v.impact === "critical");
+  const serious = results.violations.filter((v) => v.impact === "serious");
+  if (serious.length > 0) {
+    console.warn(
+      `[a11y serious @ ${label}]`,
+      serious
+        .map(
+          (v) =>
+            `${v.id} (${v.nodes.length}): ${v.help} -> ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+        )
+        .join(" | "),
+    );
+  }
+  expect(
+    critical,
+    critical.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`).join("; "),
+  ).toEqual([]);
+}
 
 const fixture = JSON.parse(
   readFileSync(new URL("../src/contracts/fixtures/bakery.json", import.meta.url), "utf8"),
@@ -10,6 +34,7 @@ test.describe("BriefReady end-to-end flow", () => {
     page,
     context,
   }) => {
+    test.setTimeout(60_000);
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     let sentAnalyzeBody = "";
@@ -82,6 +107,7 @@ test.describe("BriefReady end-to-end flow", () => {
     await expect(
       page.getByText("Supported personal details are masked before analysis"),
     ).toBeVisible();
+    await expectNoCriticalA11yViolations(page, "landing");
 
     const rawRequest = "Hi Priya, email priya@bakery.com to build a modern website quickly.";
     const textarea = page.getByLabel("Client message");
@@ -102,6 +128,7 @@ test.describe("BriefReady end-to-end flow", () => {
 
     const workspace = page.getByTestId("review-workspace");
     await expect(workspace).toBeVisible();
+    await expectNoCriticalA11yViolations(page, "landing");
 
     // Hover/focus sync between Ledger card and Original Request highlight
     const deadlineCard = page.locator('li[data-slot="deadline"]');
@@ -129,6 +156,7 @@ test.describe("BriefReady end-to-end flow", () => {
 
     // Switch to Client questions tab and copy friendly questions
     await page.getByRole("tab", { name: /Client questions/i }).click();
+    await expectNoCriticalA11yViolations(page, "client-questions");
     await page.getByRole("button", { name: "Copy friendly questions" }).click();
     await expect(page.getByRole("button", { name: "Questions copied" })).toBeVisible();
     const copiedQuestions = await page.evaluate(() => navigator.clipboard.readText());
@@ -176,6 +204,7 @@ test.describe("BriefReady end-to-end flow", () => {
     });
 
     await page.getByRole("tab", { name: /Client reply/i }).click();
+    await expectNoCriticalA11yViolations(page, "client-reply");
     await page.getByLabel("Client reply message").fill("Use 5 pages and an ecommerce store.");
     await page.getByRole("button", { name: "Reconcile reply" }).click();
 
@@ -224,6 +253,7 @@ test.describe("BriefReady end-to-end flow", () => {
     await page.getByRole("button", { name: "Retry" }).click();
 
     await expect(page.getByText("Rules-only fallback mode:")).toBeVisible();
+    await expectNoCriticalA11yViolations(page, "landing");
 
     const origBox = await page.getByRole("heading", { name: "Original Request" }).boundingBox();
     const ledgerBox = await page.getByRole("heading", { name: "Decision ledger" }).boundingBox();
