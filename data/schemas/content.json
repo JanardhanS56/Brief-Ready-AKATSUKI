@@ -129,7 +129,7 @@
         "friendly": "Do you have a budget range or per-piece rate in mind?",
         "formal": "What is your budget range or preferred pricing structure?"
       },
-      "options": []
+      "options": ["under $300", "$300 - $1,000", "$1,000 - $3,000", "per-piece / monthly retainer"]
     },
     {
       "id": "revisions",
@@ -153,7 +153,11 @@
         "friendly": "What must be checked off for you to approve the final copy?",
         "formal": "What are the acceptance criteria for final content approval?"
       },
-      "options": []
+      "options": [
+        "all pieces proofread & clean",
+        "brand tone & SEO checked",
+        "client lead sign-off"
+      ]
     }
   ]
 }

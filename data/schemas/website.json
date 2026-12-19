@@ -12,7 +12,7 @@
         "friendly": "Are we designing and building the full website, or just handling part of it?",
         "formal": "Please confirm the exact deliverable scope (e.g., design only, full build, or redesign)."
       },
-      "options": []
+      "options": ["design + full build", "design only", "redesign existing site"]
     },
     {
       "id": "purpose",
@@ -89,7 +89,11 @@
         "friendly": "Do you already have a logo, colours, or a reference design?",
         "formal": "Do you have existing brand assets, colour palettes, or layout references available?"
       },
-      "options": []
+      "options": [
+        "logo & brand colours ready",
+        "rough sketch / wireframe only",
+        "starting from scratch"
+      ]
     },
     {
       "id": "platform",
@@ -158,7 +162,7 @@
         "friendly": "Do you have a budget range in mind?",
         "formal": "What is your allocated budget range for this project?"
       },
-      "options": []
+      "options": ["under $500", "$500 - $1,500", "$1,500 - $5,000", "$5,000+"]
     },
     {
       "id": "revisions",

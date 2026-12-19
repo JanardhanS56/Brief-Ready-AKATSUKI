@@ -28,7 +28,20 @@ describe("data files", () => {
     it(file, () => {
       const ids = schema.slots.map((s) => s.id);
       expect(new Set(ids).size).toBe(ids.length);
-      for (const slot of schema.slots) for (const b of slot.blocks) expect(ids).toContain(b);
+      for (const slot of schema.slots) {
+        for (const b of slot.blocks) expect(ids).toContain(b);
+        expect(slot.question.friendly.trim().length).toBeGreaterThan(0);
+        expect(slot.question.formal.trim().length).toBeGreaterThan(0);
+        expect(slot.question.friendly.trim()).not.toBe(slot.question.formal.trim());
+        for (const opt of slot.options) {
+          expect(opt.trim().length).toBeGreaterThan(0);
+          expect(opt.length).toBeLessThanOrEqual(60);
+        }
+      }
+      if (schema.projectType === "website") {
+        const deadlineSlot = schema.slots.find((s) => s.id === "deadline");
+        expect(deadlineSlot?.question.friendly).toBe("When do you need the site live?");
+      }
     });
   }
 
