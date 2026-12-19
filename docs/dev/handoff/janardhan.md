@@ -10,10 +10,11 @@ Round 3 Phases 1–2 are merged on `main` (`af1c7c7`, `e150dbd`), and Round 3 Ph
 - Removed accidental root file `2` (`5833ded`).
 - Verified all automated gates on `integration/round3-phase3`:
   - `npm run boundaries`: pass
-  - `npm run check`: `tsc --noEmit`, `vitest run` (`37` files / `206` tests), `prettier --check`, `next build`
+  - `npm run check`: `tsc --noEmit`, `vitest run` (`37` files / `211` tests), `prettier --check`, `next build`
   - `npm run e2e`: `2/2` Playwright tests pass
   - `npm run eval` (`rules_only`, `25` cases): `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 1`, `kappa: 0`
   - `npm run eval:full` (`25` cases, `GROQ_MODEL=openai/gpt-oss-20b`, `--delay-ms 15000`): `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 0.6918`, `kappa: 0.2993`, `durationMs: 821806` (default `openai/gpt-oss-120b` hit `429` `Limit 10` RPD after cases `001`–`006`).
+- Added `NvidiaLLMClient` (`chat_template_kwargs: { enable_thinking: false }`, `60s` timeout) + `FallbackLLMClient` + `hasLLMConfig()` in `src/server/llm/client.ts` (Groq primary with NVIDIA fallback when both keys are set), removed unused `segment`/`parseEntities` calls in `analyze/route.ts` and `eval/run.ts`, fixed `$1,200 USD` currency deduplication and empty-quote `rejected` noise in `labeler.ts`, prevented verbose option truncation in `compiler.ts`, and fixed `promotedCount` in `BriefWorkspace.tsx`.
 - Smoke-tested `https://brief-ready-akatsuki.vercel.app/` end-to-end in Chrome DevTools:
   - Confirmed PII masking on `POST /api/analyze` (`[NAME_1]`, `[EMAIL_1]`, `[PHONE_1]`) and `POST /api/reconcile` (`[REPLY_EMAIL_1]`), Builder decision edit + revert, Friendly/Formal question switching + clipboard copy, and clean `375x812` mobile stacking.
   - Observed live `/api/analyze` returning `mode: "rules_only"`, `GET /favicon.ico` returning `404`, and absence of Round 3 Scope Baseline diff, Print/PDF export, and `#q=` Tap-to-Answer UI (Nikhil shipped the Glacier Mint redesign in `#47`–`#48`).
