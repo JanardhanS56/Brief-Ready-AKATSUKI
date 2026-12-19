@@ -1,6 +1,16 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { DEFAULT_GROQ_MODEL, GROQ_MODEL, GroqLLMClient, toGroqStrictSchema } from "./client";
+import {
+  DEFAULT_GROQ_MODEL,
+  FallbackLLMClient,
+  getLLMClient,
+  GROQ_MODEL,
+  GroqLLMClient,
+  hasLLMConfig,
+  NvidiaLLMClient,
+  resetLLMClient,
+  toGroqStrictSchema,
+} from "./client";
 
 describe("toGroqStrictSchema", () => {
   it("strips unsupported JSON Schema keywords while preserving structure", () => {
@@ -122,5 +132,83 @@ describe("GroqLLMClient", () => {
       }),
     ).rejects.toThrow();
     expect(createMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("NvidiaLLMClient & provider selection", () => {
+  const origGroq = process.env.GROQ_API_KEY;
+  const origNvidia = process.env.NVIDIA_API_KEY;
+  const origProvider = process.env.LLM_PROVIDER;
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    resetLLMClient();
+    if (origGroq === undefined) delete process.env.GROQ_API_KEY;
+    else process.env.GROQ_API_KEY = origGroq;
+    if (origNvidia === undefined) delete process.env.NVIDIA_API_KEY;
+    else process.env.NVIDIA_API_KEY = origNvidia;
+    if (origProvider === undefined) delete process.env.LLM_PROVIDER;
+    else process.env.LLM_PROVIDER = origProvider;
+  });
+
+  it("disables thinking and validates JSON schema responses via NVIDIA NIM fetch", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(
+      new Response(JSON.stringify({ choices: [{ message: { content: '{"count":4}' } }] }), {
+        status: 200,
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const client = new NvidiaLLMClient("nvapi-test", "qwen/qwen4-35b-a3b");
+    const result = await client.completeJSON({
+      system: "sys",
+      user: "usr",
+      schema: z.strictObject({ count: z.number().int().min(1).max(5) }),
+      schemaName: "test_schema",
+      maxRetries: 0,
+    });
+
+    expect(result).toEqual({ count: 4 });
+    const reqInit = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    const body = JSON.parse(String(reqInit.body)) as Record<string, unknown>;
+    expect(body.chat_template_kwargs).toEqual({ enable_thinking: false });
+  });
+
+  it("falls back from primary to secondary provider on failure", async () => {
+    const primary = {
+      completeJSON: vi.fn().mockRejectedValueOnce(new Error("429 RPD limit")),
+    };
+    const secondary = {
+      completeJSON: vi.fn().mockResolvedValueOnce({ count: 2 }),
+    };
+
+    const client = new FallbackLLMClient(primary, secondary);
+    const out = await client.completeJSON({
+      system: "sys",
+      user: "usr",
+      schema: z.strictObject({ count: z.number().int() }),
+      schemaName: "test_schema",
+    });
+
+    expect(out).toEqual({ count: 2 });
+    expect(primary.completeJSON).toHaveBeenCalledTimes(1);
+    expect(secondary.completeJSON).toHaveBeenCalledTimes(1);
+  });
+
+  it("detects configured LLM keys and selects NVIDIA or Fallback client accurately", () => {
+    delete process.env.GROQ_API_KEY;
+    delete process.env.NVIDIA_API_KEY;
+    delete process.env.LLM_PROVIDER;
+    expect(hasLLMConfig()).toBe(false);
+
+    process.env.NVIDIA_API_KEY = "nvapi-only";
+    expect(hasLLMConfig()).toBe(true);
+    expect(getLLMClient()).toBeInstanceOf(NvidiaLLMClient);
+
+    process.env.GROQ_API_KEY = "groq-also";
+    expect(getLLMClient()).toBeInstanceOf(FallbackLLMClient);
+
+    process.env.LLM_PROVIDER = "groq";
+    expect(getLLMClient()).toBeInstanceOf(GroqLLMClient);
   });
 });
