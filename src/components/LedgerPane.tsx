@@ -236,7 +236,7 @@ export function LedgerPane({
                               {onEditItem && item.status !== "confirmed" && (
                                 <button
                                   type="button"
-                                  aria-label={`Use Reader A (${item.readings.A}) for ${item.label}`}
+                                  aria-label={`Use A — Reader A (${item.readings.A}) for ${item.label}`}
                                   onClick={() => onEditItem(item.slot, item.readings!.A!)}
                                   className="shrink-0 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-bold whitespace-nowrap text-[var(--heading)] transition hover:bg-[var(--surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                                 >
@@ -262,7 +262,7 @@ export function LedgerPane({
                               {onEditItem && item.status !== "confirmed" && (
                                 <button
                                   type="button"
-                                  aria-label={`Use Reader B (${item.readings.B}) for ${item.label}`}
+                                  aria-label={`Use B — Reader B (${item.readings.B}) for ${item.label}`}
                                   onClick={() => onEditItem(item.slot, item.readings!.B!)}
                                   className="shrink-0 rounded-[6px] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-xs font-bold whitespace-nowrap text-[var(--heading)] transition hover:bg-[var(--surface-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                                 >
