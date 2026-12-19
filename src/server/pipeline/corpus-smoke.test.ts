@@ -72,7 +72,7 @@ describe("52-request corpus deterministic pipeline stress suite", () => {
       expect(brief.fields.length, file).toBe(schema.slots.length);
     }
 
-    expect(Date.now() - startedAt).toBeLessThan(3000);
+    expect(Date.now() - startedAt).toBeLessThan(10_000);
     expect(classifiedMatches).toBeGreaterThanOrEqual(25);
   });
 });

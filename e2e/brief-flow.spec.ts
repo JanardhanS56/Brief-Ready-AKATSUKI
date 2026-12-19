@@ -6,22 +6,12 @@ async function expectNoCriticalA11yViolations(page: Page, label: string) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
-  const critical = results.violations.filter((v) => v.impact === "critical");
-  const serious = results.violations.filter((v) => v.impact === "serious");
-  if (serious.length > 0) {
-    console.warn(
-      `[a11y serious @ ${label}]`,
-      serious
-        .map(
-          (v) =>
-            `${v.id} (${v.nodes.length}): ${v.help} -> ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
-        )
-        .join(" | "),
-    );
-  }
+  const severe = results.violations.filter(
+    (v) => v.impact === "critical" || v.impact === "serious",
+  );
   expect(
-    critical,
-    critical.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`).join("; "),
+    severe,
+    `[a11y @ ${label}] ` + severe.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`).join("; "),
   ).toEqual([]);
 }
 

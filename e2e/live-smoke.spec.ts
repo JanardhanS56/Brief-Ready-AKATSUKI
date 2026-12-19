@@ -7,15 +7,13 @@ async function auditA11y(page: Page, label: string) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
-  const critical = results.violations.filter((v) => v.impact === "critical");
-  const serious = results.violations.filter((v) => v.impact === "serious");
-  if (serious.length > 0) {
-    console.warn(
-      `[live-e2e a11y serious @ ${label}]`,
-      serious.map((v) => `${v.id} (${v.nodes.length}): ${v.help}`).join(" | "),
-    );
-  }
-  expect(critical, critical.map((v) => `${v.id}: ${v.help}`).join("; ")).toEqual([]);
+  const severe = results.violations.filter(
+    (v) => v.impact === "critical" || v.impact === "serious",
+  );
+  expect(
+    severe,
+    `[live-e2e a11y @ ${label}] ` + severe.map((v) => `${v.id}: ${v.help}`).join("; "),
+  ).toEqual([]);
 }
 
 test.describe("Live full-stack product QA (RUN_LIVE_E2E=1)", () => {
