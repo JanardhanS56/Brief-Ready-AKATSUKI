@@ -2,10 +2,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ProbeSlot, RawClaim } from "@/contracts";
+import { hasLLMConfig } from "@/server/llm/client";
 import { labelSlots } from "@/server/pipeline/labeler";
 import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
-import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
-import { segment } from "@/server/pipeline/segmenter";
+import { findVagueTerms } from "@/server/pipeline/rules";
 import { getLexicon, getSchema } from "@/shared/data";
 import {
   type CaseEvalResult,
@@ -72,10 +72,10 @@ async function main() {
   }
 
   const lexicon = getLexicon();
-  const useLlm = Boolean(process.env.GROQ_API_KEY?.trim());
+  const useLlm = hasLLMConfig();
   if (!useLlm && existsSync(".env.local")) {
     console.warn(
-      "eval: GROQ_API_KEY is unset; running in rules_only mode (use `npm run eval:full` to load .env.local).",
+      "eval: no LLM API key set; running in rules_only mode (use `npm run eval:full` to load .env.local).",
     );
   }
   const results: CaseEvalResult[] = [];
@@ -86,9 +86,7 @@ async function main() {
       await sleep(delayMs);
     }
     try {
-      segment(gold.text);
       const vagueHits = findVagueTerms(gold.text, lexicon);
-      parseEntities(gold.text);
       const schema = getSchema(gold.projectType);
 
       let claims: RawClaim[] = [];

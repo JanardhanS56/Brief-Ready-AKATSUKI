@@ -561,4 +561,34 @@ describe("labelSlots", () => {
     expect(items[0].status).toBe("unclear");
     expect(items[1].status).toBe("unclear");
   });
+
+  it("matches prefixed+suffixed currency notation ($1,200 USD vs usd_1200) and skips empty quotes", () => {
+    const text = "Budget is $1,200 USD.";
+    const schema = makeSchema(["budget", "pages"]);
+    const claims: RawClaim[] = [
+      { slot: "budget", value: "$1,200 USD", quote: "$1,200 USD", start: 10, end: 20 },
+      { slot: "pages", value: "unknown", quote: "", start: 0, end: 0 },
+    ];
+    const probe: ProbeSlot[] = [
+      {
+        slot: "budget",
+        a: { value: "$1,200", normalized: "usd_1200", effort: 2, quote: "$1,200 USD" },
+        b: { value: "1200 USD", normalized: "1200_usd", effort: 2, quote: "$1,200 USD" },
+      },
+    ];
+
+    const { items, rejected } = labelSlots({
+      text,
+      source: "request",
+      schema,
+      claims,
+      probe,
+      vagueHits: [],
+    });
+
+    expect(rejected).toEqual([]);
+    expect(items[0].status).toBe("confirmed");
+    expect(items[0].value).toBe("$1,200 USD");
+    expect(items[1].status).toBe("missing");
+  });
 });

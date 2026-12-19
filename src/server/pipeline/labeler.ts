@@ -75,6 +75,7 @@ export function normalizeValue(value: string | null): string {
       return `${expandCurrencyShorthand(num, suf)} ${cur}`;
     })
     .replace(/\b(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)\s+(\d+(?:\.\d+)?)\b/g, "$2 $1")
+    .replace(/\b(usd|eur|gbp|inr|cad|aud|nzd|sgd|hkd)(?:\s+\1)+\b/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -164,7 +165,7 @@ export function labelSlots(input: LabelInput): { items: LedgerItem[]; rejected: 
 
     let verified: VerifiedCandidate | null = null;
     for (const claim of slotClaims) {
-      if (!claim.value.trim()) continue;
+      if (!claim.value.trim() || !claim.quote.trim()) continue;
       const evidence = verifyQuote(input.text, claim, input.source);
       if (!evidence) {
         rejected.push({

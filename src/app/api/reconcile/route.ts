@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { type ProbeSlot, type RawClaim, ReconcileRequest, ReconcileResponse } from "@/contracts";
+import { hasLLMConfig } from "@/server/llm/client";
 import { runProbe } from "@/server/llm/probe";
 import { extractReplyClaims } from "@/server/llm/reply-extractor";
 import { checkRateLimitAsync, getClientIp } from "@/server/pipeline/rate-limit";
@@ -49,7 +50,7 @@ export async function POST(req: Request) {
 
     let claims: RawClaim[] = [];
     let probe: ProbeSlot[] | undefined;
-    if (process.env.GROQ_API_KEY?.trim()) {
+    if (hasLLMConfig()) {
       const [claimsRes, probeRes] = await Promise.allSettled([
         extractReplyClaims(reply, schema, items),
         runProbe(reply, schema),
