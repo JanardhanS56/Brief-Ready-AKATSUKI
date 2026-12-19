@@ -1,0 +1,27 @@
+{
+  "id": "008",
+  "slug": "scope-creep-crm-deadline",
+  "projectType": "landing_page",
+  "category": "conflicting",
+  "text": "Build and design a 5-section landing page for our HR SaaS waitlist. Only a simple email signup form is needed, sending simple email alerts only (no CRM or payments). We will supply all copy and images. Launch deadline is June 15, 2027 and fixed budget is $800.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "cta_goal": "confirmed",
+    "sections": "confirmed",
+    "features": "confirmed",
+    "content_owner": "confirmed",
+    "visual_style": "missing",
+    "design_reference": "missing",
+    "integrations": "confirmed",
+    "hosting": "missing",
+    "deadline": "confirmed",
+    "budget": "confirmed",
+    "revisions": "missing",
+    "acceptance": "missing"
+  },
+  "questionAsked": "How many rounds of revisions do you expect for this landing page?",
+  "reply": "2 rounds of revisions is fine. Also we just decided we need full HubSpot CRM two-way sync added, and can we move the launch deadline to June 1, 2027 instead?",
+  "expectedPromotedSlots": ["revisions"],
+  "expectedConflictSlots": ["integrations", "deadline"]
+}
