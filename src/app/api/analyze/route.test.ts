@@ -15,12 +15,15 @@ const makeRequest = (body: unknown, ip = "192.0.2.1") =>
 
 describe("POST /api/analyze", () => {
   const originalKey = process.env.GROQ_API_KEY;
+  const originalNvidiaKey = process.env.NVIDIA_API_KEY;
 
   afterEach(() => {
     vi.restoreAllMocks();
     resetRateLimit();
     if (originalKey === undefined) delete process.env.GROQ_API_KEY;
     else process.env.GROQ_API_KEY = originalKey;
+    if (originalNvidiaKey === undefined) delete process.env.NVIDIA_API_KEY;
+    else process.env.NVIDIA_API_KEY = originalNvidiaKey;
   });
 
   it("returns 400 for invalid, empty, or oversized requests", async () => {
@@ -38,6 +41,7 @@ describe("POST /api/analyze", () => {
 
   it("falls back to rules_only when GROQ_API_KEY is missing", async () => {
     delete process.env.GROQ_API_KEY;
+    delete process.env.NVIDIA_API_KEY;
     const extractSpy = vi.spyOn(extractorModule, "extractClaims");
     const probeSpy = vi.spyOn(probeModule, "runProbe");
 
@@ -132,6 +136,7 @@ describe("POST /api/analyze", () => {
 
   it("enforces per-IP rate limiting with 429 and Retry-After", async () => {
     delete process.env.GROQ_API_KEY;
+    delete process.env.NVIDIA_API_KEY;
     for (let i = 0; i < 20; i++) {
       const ok = await POST(makeRequest({ text: "Build a website" }, "198.51.100.22"));
       expect(ok.status).toBe(200);

@@ -84,8 +84,36 @@ export function formatSafeEvalError(err: unknown): string {
   return parts.join(" ");
 }
 
-export function parseEvalArgs(argv: string[]): { only?: string } {
+/**
+ * Extracts a retry delay in milliseconds from a 429 rate-limit error.
+ * Returns null if the error is not a 429 or the Retry-After exceeds `maxWaitMs`
+ * (e.g., daily RPD quota exhaustion rather than per-minute TPM throttling).
+ */
+export function getRateLimitRetryMs(err: unknown, maxWaitMs = 90_000): number | null {
+  if (!err || typeof err !== "object") return null;
+  if (!("status" in err) || err.status !== 429) return null;
+
+  const headers =
+    "headers" in err && err.headers && typeof err.headers === "object" ? err.headers : null;
+  let rawRetryAfter: string | null = null;
+  if (headers && "get" in headers && typeof headers.get === "function") {
+    rawRetryAfter = headers.get("retry-after");
+  }
+
+  if (rawRetryAfter) {
+    const seconds = Number(rawRetryAfter);
+    if (Number.isFinite(seconds) && seconds > 0) {
+      const ms = Math.ceil(seconds * 1000) + 500;
+      return ms <= maxWaitMs ? ms : null;
+    }
+  }
+
+  return 20_000;
+}
+
+export function parseEvalArgs(argv: string[]): { only?: string; delayMs: number } {
   let only: string | undefined;
+  let delayMs = 0;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--") continue;
@@ -102,9 +130,22 @@ export function parseEvalArgs(argv: string[]): { only?: string } {
         throw new Error("Missing case id after --only=");
       }
       only = value;
+    } else if (arg === "--delay-ms") {
+      const next = Number(argv[i + 1]);
+      if (!Number.isFinite(next) || next < 0) {
+        throw new Error("Invalid non-negative number after --delay-ms");
+      }
+      delayMs = next;
+      i += 1;
+    } else if (arg.startsWith("--delay-ms=")) {
+      const value = Number(arg.slice("--delay-ms=".length));
+      if (!Number.isFinite(value) || value < 0) {
+        throw new Error("Invalid non-negative number after --delay-ms=");
+      }
+      delayMs = value;
     }
   }
-  return { only };
+  return { only, delayMs };
 }
 
 export function matchesOnlyCase(file: string, caseId: string, only: string): boolean {

@@ -2,23 +2,48 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ProbeSlot, RawClaim } from "@/contracts";
+import { hasLLMConfig } from "@/server/llm/client";
 import { labelSlots } from "@/server/pipeline/labeler";
 import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
-import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
-import { segment } from "@/server/pipeline/segmenter";
+import { findVagueTerms } from "@/server/pipeline/rules";
 import { getLexicon, getSchema } from "@/shared/data";
 import {
   type CaseEvalResult,
   computeEvalSummary,
   formatSafeEvalError,
+  getRateLimitRetryMs,
   GoldCase,
   matchesOnlyCase,
   parseEvalArgs,
 } from "./metrics";
 
+const MAX_RATE_LIMIT_RETRIES = 3;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function runLlmWithRateLimitRetry(
+  text: string,
+  schema: ReturnType<typeof getSchema>,
+): Promise<{ claims: RawClaim[]; probe: ProbeSlot[] }> {
+  for (let attempt = 0; attempt <= MAX_RATE_LIMIT_RETRIES; attempt++) {
+    const llm = await runExtractAndProbe(text, schema);
+    if (llm.mode === "full") {
+      return { claims: llm.claims, probe: llm.probe };
+    }
+    const retryMs = attempt < MAX_RATE_LIMIT_RETRIES ? getRateLimitRetryMs(llm.extractError) : null;
+    if (retryMs === null) {
+      throw llm.extractError;
+    }
+    await sleep(retryMs);
+  }
+  throw new Error("LLM rate-limit retries exhausted");
+}
+
 async function main() {
   const startedAt = Date.now();
-  const { only } = parseEvalArgs(process.argv.slice(2));
+  const { only, delayMs } = parseEvalArgs(process.argv.slice(2));
   const dir = "data/eval/gold";
   const files = existsSync(dir)
     ? readdirSync(dir)
@@ -47,28 +72,27 @@ async function main() {
   }
 
   const lexicon = getLexicon();
-  const useLlm = Boolean(process.env.GROQ_API_KEY?.trim());
+  const useLlm = hasLLMConfig();
   if (!useLlm && existsSync(".env.local")) {
     console.warn(
-      "eval: GROQ_API_KEY is unset; running in rules_only mode (use `npm run eval:full` to load .env.local).",
+      "eval: no LLM API key set; running in rules_only mode (use `npm run eval:full` to load .env.local).",
     );
   }
   const results: CaseEvalResult[] = [];
 
-  for (const { gold } of cases) {
+  for (let idx = 0; idx < cases.length; idx++) {
+    const { gold } = cases[idx]!;
+    if (useLlm && delayMs > 0 && idx > 0) {
+      await sleep(delayMs);
+    }
     try {
-      segment(gold.text);
       const vagueHits = findVagueTerms(gold.text, lexicon);
-      parseEntities(gold.text);
       const schema = getSchema(gold.projectType);
 
       let claims: RawClaim[] = [];
       let probe: ProbeSlot[] = [];
       if (useLlm) {
-        const llm = await runExtractAndProbe(gold.text, schema);
-        if (llm.mode !== "full") {
-          throw llm.extractError;
-        }
+        const llm = await runLlmWithRateLimitRetry(gold.text, schema);
         claims = llm.claims;
         probe = llm.probe;
       }

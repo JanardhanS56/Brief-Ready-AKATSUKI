@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { AnalyzeRequest, AnalyzeResponse, type ProbeSlot, type RawClaim } from "@/contracts";
+import { hasLLMConfig } from "@/server/llm/client";
 import { classifyProject } from "@/server/pipeline/classifier";
 import { labelSlots } from "@/server/pipeline/labeler";
 import { runExtractAndProbe } from "@/server/pipeline/llm-stages";
 import { checkRateLimitAsync, getClientIp, MAX_BODY_BYTES } from "@/server/pipeline/rate-limit";
-import { findVagueTerms, parseEntities } from "@/server/pipeline/rules";
-import { segment } from "@/server/pipeline/segmenter";
+import { findVagueTerms } from "@/server/pipeline/rules";
 import { compileQuestions } from "@/server/questions/compiler";
 import { getLexicon, getSchema } from "@/shared/data";
 
@@ -45,9 +45,7 @@ export async function POST(req: Request) {
     }
 
     const { text } = body.data;
-    segment(text);
     const vagueHits = findVagueTerms(text, getLexicon());
-    parseEntities(text);
 
     const projectType = body.data.projectType ?? classifyProject(text);
     const schema = getSchema(projectType);
@@ -56,7 +54,7 @@ export async function POST(req: Request) {
     let claims: RawClaim[] = [];
     let probe: ProbeSlot[] = [];
 
-    if (process.env.GROQ_API_KEY?.trim()) {
+    if (hasLLMConfig()) {
       const llm = await runExtractAndProbe(text, schema);
       mode = llm.mode;
       claims = llm.claims;

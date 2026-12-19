@@ -215,4 +215,25 @@ describe("compileQuestions", () => {
     expect(q?.text.friendly).toBe('You mentioned "quickly" — When do you need it?');
     expect(q?.text.formal).toBe('Regarding "quickly": Specify the target deadline.');
   });
+
+  it("falls back to schema options when readings are identical or overly verbose prose", () => {
+    const items: LedgerItem[] = [
+      {
+        slot: "deadline",
+        label: "Deadline",
+        status: "unclear",
+        confirmedBy: null,
+        value: null,
+        evidence: { quote: "quickly", start: 0, end: 7, source: "request" },
+        readings: {
+          A: "Implied urgency suggests a short turnaround but no firm date is stated",
+          B: "Implied urgency suggests a short turnaround but no firm date is stated",
+        },
+        spread: 0.5,
+      },
+    ];
+
+    const [q] = compileQuestions(items, WEBSITE_SCHEMA);
+    expect(q?.options).toEqual(["1 week", "1 month"]);
+  });
 });

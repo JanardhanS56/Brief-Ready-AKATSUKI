@@ -4,24 +4,35 @@ Per-member detail: `docs/dev/handoff/<name>.md`. History: `docs/dev/progress/<na
 
 ## Current phase
 
-Code for all 4 engineering phases (`janardhan`, `sameer`, `nikhil`), P2.4 Vercel deploy (`https://brief-ready-akatsuki.vercel.app/`), `teja` P1–P2.3 + P3.1 reply fixtures + P4.1 session scaffolds, `janardhan` P2.2 second-annotator pass (`data/annotations/janardhan/`), lead-takeover fixes (`integration/lead-takeover-fixes`), P2.4 interview (`13`) & survey (`25`) synthesis + schema/lexicon/question tuning, and full-mode `npm run eval:full` (`20` cases, `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 0.864`, `kappa: 0.3279`) are complete. Remaining: P4.1 usability sessions (optional 5 more survey rows to hit `30+`) and live browser QA.
+Round 3 code and datasets on `main` (`1d06ec8`) are integrated (`janardhan` Phases 1–2, `sameer` Round 3 Phases 1–3, `teja` Round 3 Phases 1–3, and `nikhil` Glacier Mint redesign `#47`–`#48`). Round 3 Phase 3 integration verification (`integration/round3-phase3`) ran `boundaries`, `check`, `e2e`, `eval` (`rules_only`, `25` cases), `eval:full` (`25` cases via `GROQ_MODEL=openai/gpt-oss-20b`), and live Vercel smoke testing on `https://brief-ready-akatsuki.vercel.app/`.
+
+Remaining before release sign-off:
+
+- Live Vercel environment (`https://brief-ready-akatsuki.vercel.app/`) currently returns `mode: "rules_only"` on `/api/analyze` (the default `openai/gpt-oss-120b` model on the project Groq key hit a `10 RPD` limit; switching `GROQ_MODEL=openai/gpt-oss-20b` restores `full` mode with `100 RPD` / `8,000 TPM`).
+- `nikhil` shipped the Glacier Mint redesign (`#47`–`#48`) rather than Scope Baseline diff, Print/PDF export, or `#q=` Tap-to-Answer UI, and `GET /favicon.ico` returns `404` on Vercel.
+- `teja` `P4.1` usability sessions (`5` participants) and `R26`–`R30` survey rows remain `[AWAITING INPUT]`.
 
 ## What works today
 
-- Live app deployed at `https://brief-ready-akatsuki.vercel.app/` and `npm run dev` serves the full three-pane workspace (`BriefWorkspace` with TipTap provenance editor, Builder edits/revert, friendly/formal copy, opt-in localStorage drafts, reply reconciliation, a11y, and loading/error/`rules_only` states).
-- `POST /api/analyze` runs Stages 0-7 (`segment`, `findVagueTerms`, `parseEntities`, `classifyProject`, `runExtractAndProbe` via `Promise.allSettled([extractClaims, runProbe])` with Groq `json_schema`, probe-failure survival as `unclear`, and `rules_only` fallback on extraction failure/missing key, `labelSlots`, `compileQuestions`), per-IP rate limiting, `32 KiB` body cap, and safe errors.
-- `POST /api/reconcile` runs `extractReplyClaims` + `runProbe` (`Promise.allSettled`), `reconcile` (`source="reply"`, preserves `user_set`, flags conflicts even on vague reply contradictions, checks non-lexicon ambiguity and probe agreement before promoting), and `compileQuestions` with per-IP rate limiting.
-- `maskPII` / `unmaskResponse`, `composeBrief` (checklist + `(Builder decision)`), `userEdit`, `revert`, and `eval` harness metrics + Cohen's kappa are implemented and tested (`npm run check` passes 36 test files / 152 tests; `npm run eval` runs 20 gold cases in `data/eval/gold/`).
-- All 7 schemas (`version: 1`, distinct `friendly`/`formal` questions, research-tuned `integrations`/`platform`/`hosting`/`acceptance` choices), `52` anonymized corpus requests, `55`-term vague lexicon (`version: 3`), `30` `teja`/`janardhan` annotations (`κ = 0.6180`), `13` P2.4 interviews, `25` P2.4 survey responses, and `20` gold eval cases are integrated.
+- Live app at `https://brief-ready-akatsuki.vercel.app/` serves the Glacier Mint three-tab workspace (`Review`, `Client questions`, `Client reply`), client-side PII masking before `/api/analyze` and `/api/reconcile`, Builder decision edit/revert in the TipTap brief, Friendly/Formal question switching and clipboard copy, and clean mobile stacking (`375x812`).
+- `POST /api/analyze` and `POST /api/reconcile` run per-IP rate limiting (`20 req/min` with optional Upstash Redis REST backing and silent in-memory fallback), `32 KiB` body cap, `Promise.allSettled` LLM execution, exact-span grounding verification, and `rules_only` fallback.
+- Automated suites pass on `integration/round3-phase3`:
+  - `npm run boundaries`: pass
+  - `npm run check`: `tsc --noEmit`, `vitest run` (`37` files / `206` tests), `prettier --check`, `next build`
+  - `npm run e2e`: `2/2` Playwright tests pass
+  - `npm run eval` (`rules_only`, `25` cases): `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 1`, `kappa: 0`
+  - `npm run eval:full` (`25` cases, `GROQ_MODEL=openai/gpt-oss-20b`, `--delay-ms 15000`): `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 0.6918`, `kappa: 0.2993`, `durationMs: 821806` (default `openai/gpt-oss-120b` failed on cases `007`–`025` with `429` due to a `10 RPD` org limit).
+- Datasets on `main`: `7` tap-ready `v1` schemas, `82`-term `v4` vague lexicon, `52` corpus requests, `30` `teja`/`janardhan` paired annotations (`κ = 0.6180`), `13` P2.4 interviews, `25` P2.4 survey responses, `25` gold eval cases (`001..025`), and `10` reply reconciliation fixtures (`001..010`).
 
 ## Stub owners
 
-- janardhan: none (Phases 1-4, P2.4 Vercel deploy, and P2.2 Annotator 2 pass complete)
-- sameer: none (Phases 1-3 + P4.2 merged; P4.1 full-mode `npm run eval` + prompt tuning pending against new gold set)
-- nikhil: none (Phases 1-4 merged)
-- teja: P2.2 kappa (ready once `janardhan` annotations merge), P2.4 survey/interviews, P3.1 reply test cases (`6` leads collected), P4.1 usability sessions, P4.2 demo/report/README
+- janardhan: none
+- sameer: none
+- nikhil: none
+- teja: `P4.1` live usability sessions (`5` rows), `R26`–`R30` survey responses
 
 ## Open team notes
 
-- `sameer`: `data/eval/gold/` now has 20 cases merged (`6440b6a`); run `npm run eval` with `GROQ_API_KEY` set and record before/after metrics + any prompt tuning for P4.1.
-- `teja`: All 30 second-annotator files are in `data/annotations/janardhan/` on `janardhan/docs-board-sync` for P2.2 human–human Cohen's `kappa`.
+- `sameer`: Review `DEFAULT_GROQ_MODEL` in `src/server/llm/client.ts` (`openai/gpt-oss-120b` is capped at `10 RPD` on the project Groq key vs `100 RPD` on `openai/gpt-oss-20b`), and refresh `docs/dev/handoff/sameer.md`.
+- `nikhil`: Add `favicon.ico` (fixes live `404`), implement Round 3 Scope Baseline diff / Print PDF / `#q=` Tap-to-Answer UI if still in scope, and wire `data/eval/replies/` fixtures into `e2e/brief-flow.spec.ts`.
+- `teja`: Update `docs/dev/report/README.md` with the verified `25`-case `eval:full` numbers once reviewed.

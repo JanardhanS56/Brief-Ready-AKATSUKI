@@ -38,12 +38,15 @@ const makeRequest = (body: unknown, ip = "192.0.2.10") =>
 
 describe("POST /api/reconcile", () => {
   const originalKey = process.env.GROQ_API_KEY;
+  const originalNvidiaKey = process.env.NVIDIA_API_KEY;
 
   afterEach(() => {
     vi.restoreAllMocks();
     resetRateLimit();
     if (originalKey === undefined) delete process.env.GROQ_API_KEY;
     else process.env.GROQ_API_KEY = originalKey;
+    if (originalNvidiaKey === undefined) delete process.env.NVIDIA_API_KEY;
+    else process.env.NVIDIA_API_KEY = originalNvidiaKey;
   });
 
   it("returns 400 for invalid or empty reply requests", async () => {
@@ -118,6 +121,7 @@ describe("POST /api/reconcile", () => {
 
   it("keeps items unchanged without crashing when GROQ_API_KEY is missing or extractor fails", async () => {
     delete process.env.GROQ_API_KEY;
+    delete process.env.NVIDIA_API_KEY;
     const res1 = await POST(
       makeRequest({ reply: "5 pages", projectType: "website", items: baseItems }),
     );
@@ -150,6 +154,7 @@ describe("POST /api/reconcile", () => {
 
   it("enforces per-IP rate limiting with 429 and Retry-After", async () => {
     delete process.env.GROQ_API_KEY;
+    delete process.env.NVIDIA_API_KEY;
     for (let i = 0; i < 20; i++) {
       const ok = await POST(
         makeRequest(
