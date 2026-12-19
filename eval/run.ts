@@ -11,14 +11,39 @@ import {
   type CaseEvalResult,
   computeEvalSummary,
   formatSafeEvalError,
+  getRateLimitRetryMs,
   GoldCase,
   matchesOnlyCase,
   parseEvalArgs,
 } from "./metrics";
 
+const MAX_RATE_LIMIT_RETRIES = 3;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function runLlmWithRateLimitRetry(
+  text: string,
+  schema: ReturnType<typeof getSchema>,
+): Promise<{ claims: RawClaim[]; probe: ProbeSlot[] }> {
+  for (let attempt = 0; attempt <= MAX_RATE_LIMIT_RETRIES; attempt++) {
+    const llm = await runExtractAndProbe(text, schema);
+    if (llm.mode === "full") {
+      return { claims: llm.claims, probe: llm.probe };
+    }
+    const retryMs = attempt < MAX_RATE_LIMIT_RETRIES ? getRateLimitRetryMs(llm.extractError) : null;
+    if (retryMs === null) {
+      throw llm.extractError;
+    }
+    await sleep(retryMs);
+  }
+  throw new Error("LLM rate-limit retries exhausted");
+}
+
 async function main() {
   const startedAt = Date.now();
-  const { only } = parseEvalArgs(process.argv.slice(2));
+  const { only, delayMs } = parseEvalArgs(process.argv.slice(2));
   const dir = "data/eval/gold";
   const files = existsSync(dir)
     ? readdirSync(dir)
@@ -55,7 +80,11 @@ async function main() {
   }
   const results: CaseEvalResult[] = [];
 
-  for (const { gold } of cases) {
+  for (let idx = 0; idx < cases.length; idx++) {
+    const { gold } = cases[idx]!;
+    if (useLlm && delayMs > 0 && idx > 0) {
+      await sleep(delayMs);
+    }
     try {
       segment(gold.text);
       const vagueHits = findVagueTerms(gold.text, lexicon);
@@ -65,10 +94,7 @@ async function main() {
       let claims: RawClaim[] = [];
       let probe: ProbeSlot[] = [];
       if (useLlm) {
-        const llm = await runExtractAndProbe(gold.text, schema);
-        if (llm.mode !== "full") {
-          throw llm.extractError;
-        }
+        const llm = await runLlmWithRateLimitRetry(gold.text, schema);
         claims = llm.claims;
         probe = llm.probe;
       }

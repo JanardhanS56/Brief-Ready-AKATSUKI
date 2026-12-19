@@ -4,6 +4,7 @@ import {
   cohensKappa,
   computeEvalSummary,
   formatSafeEvalError,
+  getRateLimitRetryMs,
   GoldCase,
   matchesOnlyCase,
   parseEvalArgs,
@@ -119,15 +120,40 @@ describe("computeEvalSummary", () => {
     expect(formatted).not.toContain("gsk_");
   });
 
-  it("parses --only CLI flag and matches gold cases by id or file prefix", () => {
-    expect(parseEvalArgs([])).toEqual({ only: undefined });
-    expect(parseEvalArgs(["--", "--only", "001"])).toEqual({ only: "001" });
-    expect(parseEvalArgs(["--only=016-edge-emptyish"])).toEqual({ only: "016-edge-emptyish" });
+  it("parses --only and --delay-ms CLI flags and matches gold cases by id or file prefix", () => {
+    expect(parseEvalArgs([])).toEqual({ only: undefined, delayMs: 0 });
+    expect(parseEvalArgs(["--", "--only", "001", "--delay-ms", "500"])).toEqual({
+      only: "001",
+      delayMs: 500,
+    });
+    expect(parseEvalArgs(["--only=016-edge-emptyish", "--delay-ms=250"])).toEqual({
+      only: "016-edge-emptyish",
+      delayMs: 250,
+    });
     expect(() => parseEvalArgs(["--only"])).toThrow(/--only/);
     expect(() => parseEvalArgs(["--only="])).toThrow(/--only=/);
+    expect(() => parseEvalArgs(["--delay-ms", "-1"])).toThrow(/--delay-ms/);
 
     expect(matchesOnlyCase("001-bakery.json", "001", "001")).toBe(true);
     expect(matchesOnlyCase("001-bakery.json", "001", "001-bakery")).toBe(true);
     expect(matchesOnlyCase("010-other.json", "010", "001")).toBe(false);
+  });
+
+  it("extracts retry delay for 429 TPM throttling and rejects daily RPD caps", () => {
+    expect(getRateLimitRetryMs(new Error("boom"))).toBeNull();
+    expect(getRateLimitRetryMs({ status: 400 })).toBeNull();
+    expect(getRateLimitRetryMs({ status: 429 })).toBe(20_000);
+    expect(
+      getRateLimitRetryMs({
+        status: 429,
+        headers: { get: (k: string) => (k === "retry-after" ? "12" : null) },
+      }),
+    ).toBe(12_500);
+    expect(
+      getRateLimitRetryMs({
+        status: 429,
+        headers: { get: (k: string) => (k === "retry-after" ? "864" : null) },
+      }),
+    ).toBeNull();
   });
 });
