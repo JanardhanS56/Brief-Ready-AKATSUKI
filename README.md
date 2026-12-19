@@ -18,8 +18,8 @@ Freelancers, small agencies, and student teams routinely receive short, ambiguou
 
 BriefReady prevents silent assumptions through three core mechanisms:
 
-1. **Decision Schemas (7 Project Types)** — Versioned JSON schemas (`website`, `landing_page`, `ecommerce`, `mobile_app`, `branding`, `content`, `other`) define required decision slots, criticality weights, dependency links (`blocks`), and `friendly`/`formal` question phrasing.
-2. **Grounding Verifier ("No quote, no Confirmed")** — Every extracted claim must map to an exact substring of the source text, contain no vague wording from the `55`-term lexicon, and match an agreed Probe reading before code labels it `Confirmed`. Ungrounded claims are rejected and logged.
+1. **Decision Schemas (7 Project Types)** — Versioned JSON schemas (`website`, `landing_page`, `ecommerce`, `mobile_app`, `branding`, `content`, `other`) define required decision slots, criticality weights, dependency links (`blocks`), `friendly`/`formal` question phrasing, and concise (`<= 6`-word) tap-ready options for closed choices.
+2. **Grounding Verifier ("No quote, no Confirmed")** — Every extracted claim must map to an exact substring of the source text, contain no vague wording from the `82`-term `v4` lexicon, and match an agreed Probe reading before code labels it `Confirmed`. Ungrounded claims are rejected and logged.
 3. **Divergence Probe (Reader A vs. Reader B)** — Measures ambiguity instead of guessing. Reader A captures the narrowest faithful scope and Reader B captures the widest faithful scope; when they diverge, the slot stays `Unclear` with visible A/B spread that directly drives question ranking and answer choices.
 
 ---
@@ -35,7 +35,7 @@ BriefReady prevents silent assumptions through three core mechanisms:
 - **Privacy-First & Stateless**
   - Emails, URLs, phone numbers, and heuristic greeting/sign-off names are masked in the browser before leaving the client and restored locally on return (`src/lib/privacy/mask.ts`).
   - Zero server-side storage or logging of request/reply text; optional opt-in `localStorage` draft persistence stays on the user's device.
-  - Route-namespaced per-IP rate limiting (`20 req/min`), payload byte caps, strict Zod validation, and automatic `rules_only` fallback when offline or unconfigured.
+  - Route-namespaced per-IP rate limiting (`20 req/min`, optional Upstash Redis REST with in-memory fallback), payload byte caps, strict Zod validation, and automatic `rules_only` fallback when offline or unconfigured.
 
 ---
 
@@ -57,25 +57,25 @@ For detailed technical specifications, see:
 
 ## Measured Evaluation
 
-Measured on the repository's `20`-case gold benchmark (`data/eval/gold/`, spanning `7` project types plus edge cases for empty-ish, very long, non-English, prompt-injection, and complete requests) and `30`-request human annotation study:
+Measured on the repository's `25`-case gold benchmark (`data/eval/gold/`, spanning `7` project types plus edge cases for empty-ish, very long, French, Spanish, Hinglish, Devanagari Hindi+English, prompt-injection, and complete requests), `10` reply reconciliation fixtures (`data/eval/replies/`), and `30`-request human annotation study:
 
-| Benchmark                                        | Result                                               | Scope                                                                                                                 |
-| ------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Unsupported Confirmed rate (full LLM)**        | **`0%` (`0` unsupported)**                           | `npm run eval:full` (`20` gold cases, `0` crashes, `openai/gpt-oss-120b`)                                             |
-| **Missing-slot recall (full LLM)**               | **`86.4%` (`0.864`)**                                | `npm run eval:full` (`20` gold cases, target `>= 85%`)                                                                |
-| **Tool vs. gold Cohen's κ (full LLM)**           | **`0.3279`**                                         | `npm run eval:full` (`20` gold cases)                                                                                 |
-| **Unsupported Confirmed rate (`rules_only` CI)** | **`0%` (`0` unsupported)**                           | `npm run eval` (`20` gold cases, `0` crashes)                                                                         |
-| **Human–human annotation agreement**             | **`74.69%` (`298/399`), `κ = 0.6180`**               | `30` corpus requests independently labeled across `7` schemas                                                         |
-| **Primary interviews (P2.4)**                    | **`13/13` positive on `5–7` MC**                     | `5` solo freelancers, `4` agencies, `4` student teams ([summary](./docs/dev/research/p2.4-summary.md))                |
-| **Practitioner survey (P2.4)**                   | **`50%–100%` vague (`80%` median)**                  | `25` responses (`22` numeric + `3/3` "always"; `25/30+` target, [CSV](./docs/dev/research/p2.4-survey-responses.csv)) |
-| **Automated test suite**                         | **`36` Vitest files (`152` tests) + Playwright E2E** | `npm run check` & `npm run e2e`                                                                                       |
+| Benchmark                                          | Result                                                   | Scope                                                                                                                 |
+| -------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Unsupported Confirmed rate (full LLM, Round 2)** | **`0%` (`0` unsupported)**                               | `npm run eval:full` (`20` gold cases, `0` crashes, `openai/gpt-oss-120b`; `25`-case Round 3 run pending)              |
+| **Missing-slot recall (full LLM, Round 2)**        | **`86.4%` (`0.864`)**                                    | `npm run eval:full` (`20` gold cases, target `>= 85%`)                                                                |
+| **Tool vs. gold Cohen's κ (full LLM, Round 2)**    | **`0.3279`**                                             | `npm run eval:full` (`20` gold cases)                                                                                 |
+| **Unsupported Confirmed rate (`rules_only` CI)**   | **`0%` (`0` unsupported)**                               | `npm run eval` (`25` gold cases, `0` crashes)                                                                         |
+| **Human–human annotation agreement**               | **`74.69%` (`298/399`), `κ = 0.6180`**                   | `30` corpus requests independently labeled across `7` schemas                                                         |
+| **Primary interviews (P2.4)**                      | **`13/13` positive on `5–7` MC**                         | `5` solo freelancers, `4` agencies, `4` student teams ([summary](./docs/dev/research/p2.4-summary.md))                |
+| **Practitioner survey (P2.4)**                     | **`50%–100%` vague (`80%` median)**                      | `25` responses (`22` numeric + `3/3` "always"; `25/30+` target, [CSV](./docs/dev/research/p2.4-survey-responses.csv)) |
+| **Automated test suite**                           | **`37` Vitest files (`205` tests) + `2` Playwright E2E** | `npm run check` & `e2e/brief-flow.spec.ts`                                                                            |
 
 ### Current Scope & Limitations
 
 - **Export & editor sync:** The Draft Brief exports as **Markdown** and **plain text** only (no PDF/DOCX export yet). Typing manual free-form edits inside the TipTap editor pauses automatic updates from the Decision Ledger until `Reset from ledger` is clicked, and those custom TipTap prose edits (along with unresolved reply conflict banners) are not persisted across reloads by the opt-in `localStorage` draft toggle.
-- **Language coverage:** Request classification (`7` project types) and the `55`-term vague lexicon target English requests; non-English or code-mixed inputs do not crash, but fall back to the generic `other` schema unless overridden manually.
+- **Language coverage:** Request classification (`classifier.ts`) includes English plus weighted French, Spanish, and Hinglish keyword cues, the `82`-term `v4` vague lexicon covers English, Hinglish, French, and Spanish phrasing, and LLM extraction/probe prompts (`v1.4.1`) preserve verbatim multilingual quotes. Other languages or unrecognized phrasing fall back to the generic `other` schema unless overridden manually, and full `25`-case `eval:full` metrics on the new multilingual edge cases are pending.
 - **Fallback & privacy boundaries:** When `GROQ_API_KEY` is unavailable or Groq fails, `/api/analyze` switches to deterministic `rules_only` mode (showing vague terms and schema questions, without semantic slot confirmation or reply extraction). Client-side PII masking handles emails, URLs, and phones deterministically, while person names rely on greeting/sign-off heuristics rather than full NER (`D-7`).
-- **Rate limiting & human testing:** The `20 req/min` per-IP limit uses in-memory serverless state (best-effort per instance without Redis). Timed `5`-session live website usability benchmarks (`P4.1`) remain open.
+- **Rate limiting & human testing:** The `20 req/min` per-IP limit uses optional Upstash Redis REST (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) with best-effort in-memory fallback when unconfigured. Timed `5`-session live website usability benchmarks (`P4.1`) remain open (`[AWAITING INPUT]`).
 
 ---
 
@@ -105,8 +105,8 @@ Open http://localhost:3000 in your browser.
 | `npm run dev`        | Start local Next.js development server                                 |
 | `npm run build`      | Build production Next.js bundle                                        |
 | `npm run check`      | Run `typecheck`, `vitest run`, `prettier --check`, and `next build`    |
-| `npm run eval`       | Run `20`-case evaluation harness (`rules_only` without `GROQ_API_KEY`) |
-| `npm run eval:full`  | Run `20`-case evaluation harness loading `.env.local`                  |
+| `npm run eval`       | Run `25`-case evaluation harness (`rules_only` without `GROQ_API_KEY`) |
+| `npm run eval:full`  | Run `25`-case evaluation harness loading `.env.local`                  |
 | `npm run e2e`        | Run Playwright end-to-end tests                                        |
 | `npm run boundaries` | Verify ownership boundaries in `ownership.json`                        |
 
@@ -128,7 +128,7 @@ Open http://localhost:3000 in your browser.
 │   │   ├── pipeline/     # Segmenter, vague/entity rules, classifier, Grounding Verifier, labeler, reconcile, rate-limit
 │   │   └── questions/    # Priority question compiler
 │   └── shared/           # Template brief composer, state transitions, schema/lexicon loaders
-├── data/                 # 7 decision schemas, 55-term lexicon, 52 anonymized requests, annotations, gold & reply eval sets
+├── data/                 # 7 decision schemas, 82-term v4 lexicon, 52 anonymized requests, annotations, 25 gold & 10 reply eval cases
 ├── eval/                 # Evaluation metrics (unsupported Confirmed, recall, Cohen's κ) and runner
 ├── e2e/                  # Playwright end-to-end test suite
 ├── docs/                 # Product architecture, pipeline, contracts, decisions, and plan PDF
