@@ -261,7 +261,7 @@ describe("reconcile", () => {
     expect(withDisagreeingProbe.items[1].spread).toBeGreaterThanOrEqual(0.25);
   });
 
-  it("reconciles all 7 P3.1 real reply fixtures (data/eval/replies/001..007)", () => {
+  it("reconciles all 10 reply fixtures (data/eval/replies/001..010)", () => {
     type ReplyFixture = {
       id: string;
       slug: string;
@@ -276,7 +276,7 @@ describe("reconcile", () => {
     const files = readdirSync(dir)
       .filter((f) => f.endsWith(".json"))
       .sort();
-    expect(files).toHaveLength(7);
+    expect(files).toHaveLength(10);
 
     const claimsById: Record<string, RawClaim[]> = {
       "001": [{ slot: "visual_style", value: "greyscale", quote: "greyscale", start: 0, end: 0 }],
@@ -350,6 +350,82 @@ describe("reconcile", () => {
           slot: "budget",
           value: "$1,500 (up to $2,000)",
           quote: "$1,500 but this could be increased to $2,000",
+          start: 0,
+          end: 0,
+        },
+      ],
+      "008": [
+        {
+          slot: "revisions",
+          value: "2 rounds",
+          quote: "2 rounds of revisions",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "integrations",
+          value: "full HubSpot CRM two-way sync",
+          quote: "full HubSpot CRM two-way sync",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "deadline",
+          value: "June 1, 2027",
+          quote: "June 1, 2027",
+          start: 0,
+          end: 0,
+        },
+      ],
+      "009": [
+        {
+          slot: "integrations",
+          value: "WhatsApp chat link and Google Analytics",
+          quote: "WhatsApp chat link aur Google Analytics",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "deadline",
+          value: "25 July 2027",
+          quote: "25 July 2027",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "budget",
+          value: "₹30,000",
+          quote: "₹30,000",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "revisions",
+          value: "2 rounds",
+          quote: "2 rounds",
+          start: 0,
+          end: 0,
+        },
+      ],
+      "010": [
+        {
+          slot: "revisions",
+          value: "2 rounds",
+          quote: "2 rondas de revisiones",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "integrations",
+          value: "ERP Holded",
+          quote: "ERP Holded",
+          start: 0,
+          end: 0,
+        },
+        {
+          slot: "payments",
+          value: "PayPal and contra reembolso",
+          quote: "PayPal y contra reembolso",
           start: 0,
           end: 0,
         },

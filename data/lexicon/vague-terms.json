@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "terms": [
     {
       "term": "modern",
@@ -220,6 +220,114 @@
     {
       "term": "like my competitor",
       "category": "scope"
+    },
+    {
+      "term": "jaldi se",
+      "category": "time"
+    },
+    {
+      "term": "jaldi",
+      "category": "time"
+    },
+    {
+      "term": "thoda simple",
+      "category": "scope"
+    },
+    {
+      "term": "ekdam simple",
+      "category": "scope"
+    },
+    {
+      "term": "thoda modern",
+      "category": "style"
+    },
+    {
+      "term": "accha sa",
+      "category": "style"
+    },
+    {
+      "term": "achha sa",
+      "category": "style"
+    },
+    {
+      "term": "zyada fancy nahi",
+      "category": "scope"
+    },
+    {
+      "term": "zyada complicated nahi",
+      "category": "scope"
+    },
+    {
+      "term": "normal sa",
+      "category": "scope"
+    },
+    {
+      "term": "sasta",
+      "category": "budget"
+    },
+    {
+      "term": "kam budget",
+      "category": "budget"
+    },
+    {
+      "term": "budget-friendly",
+      "category": "budget"
+    },
+    {
+      "term": "budget friendly",
+      "category": "budget"
+    },
+    {
+      "term": "moderne",
+      "category": "style"
+    },
+    {
+      "term": "abordable",
+      "category": "budget"
+    },
+    {
+      "term": "rapide",
+      "category": "time"
+    },
+    {
+      "term": "rápido",
+      "category": "time"
+    },
+    {
+      "term": "sencillo",
+      "category": "scope"
+    },
+    {
+      "term": "económico",
+      "category": "budget"
+    },
+    {
+      "term": "nothing complicated",
+      "category": "scope"
+    },
+    {
+      "term": "nothing major",
+      "category": "scope"
+    },
+    {
+      "term": "pretty basic",
+      "category": "scope"
+    },
+    {
+      "term": "not too expensive",
+      "category": "budget"
+    },
+    {
+      "term": "reasonable price",
+      "category": "budget"
+    },
+    {
+      "term": "flexible timeline",
+      "category": "time"
+    },
+    {
+      "term": "whenever possible",
+      "category": "time"
     }
   ]
 }

@@ -1,13 +1,16 @@
-# Reply Reconciliation Eval Cases (P3.1 — teja)
+# Reply Reconciliation Eval Cases (P3.1 + Round 3 — teja)
 
-Seven anonymized real request + client-reply pairs formatted as `GoldCase`-compatible fixtures (`{ id, projectType, text, labels }`) with Phase 3 reply fields (`slug`, `category`, `questionAsked`, `reply`, `expectedPromotedSlots`, `expectedConflictSlots`).
+Ten PII-scrubbed request + client-reply pairs formatted as `GoldCase`-compatible fixtures (`{ id, projectType, text, labels }`) with Phase 3 reply fields (`slug`, `category`, `questionAsked`, `reply`, `expectedPromotedSlots`, `expectedConflictSlots`): `001`–`007` are real P3.1 pairs, and `008`–`010` are Round 3 edge-case fixtures covering multi-turn scope-creep additions, Hinglish tap-to-answer replies, and non-English conflicts.
 
-| #   | File                                         | Source anchor                                 | Category      | Promoted slots             | Conflict slots                              | Status |
-| --- | -------------------------------------------- | --------------------------------------------- | ------------- | -------------------------- | ------------------------------------------- | ------ |
-| 01  | `001-pph-logo-color.json`                    | `docs/dev/research/p3-reply-leads.md#L18-L21` | `partial`     | `visual_style`             | —                                           | Ready  |
-| 02  | `002-pph-logo-budget.json`                   | `docs/dev/research/p3-reply-leads.md#L23-L26` | `partial`     | —                          | —                                           | Ready  |
-| 03  | `003-gh-rchain-multilanguage.json`           | `docs/dev/research/p3-reply-leads.md#L28-L31` | `full`        | `features`, `integrations` | —                                           | Ready  |
-| 04  | `004-gh-rchain-calendar.json`                | `docs/dev/research/p3-reply-leads.md#L33-L36` | `partial`     | `pages`, `integrations`    | —                                           | Ready  |
-| 05  | `005-gh-rchain-mobile.json`                  | `docs/dev/research/p3-reply-leads.md#L38-L41` | `conflicting` | `backend_api`              | `deliverable`, `platforms`, `store_release` | Ready  |
-| 06  | `006-gh-rchain-invoice.json`                 | `docs/dev/research/p3-reply-leads.md#L43-L46` | `off_topic`   | —                          | —                                           | Ready  |
-| 07  | `007-reddit-freelancewriters-copy-2024.json` | `docs/dev/research/p3-reply-leads.md#L48-L51` | `conflicting` | —                          | `deliverable`, `budget`, `deadline`         | Ready  |
+| #   | File                                         | Source anchor                                 | Category      | Promoted slots                                    | Conflict slots                              | Status |
+| --- | -------------------------------------------- | --------------------------------------------- | ------------- | ------------------------------------------------- | ------------------------------------------- | ------ |
+| 01  | `001-pph-logo-color.json`                    | `docs/dev/research/p3-reply-leads.md#L18-L21` | `partial`     | `visual_style`                                    | —                                           | Ready  |
+| 02  | `002-pph-logo-budget.json`                   | `docs/dev/research/p3-reply-leads.md#L23-L26` | `partial`     | —                                                 | —                                           | Ready  |
+| 03  | `003-gh-rchain-multilanguage.json`           | `docs/dev/research/p3-reply-leads.md#L28-L31` | `full`        | `features`, `integrations`                        | —                                           | Ready  |
+| 04  | `004-gh-rchain-calendar.json`                | `docs/dev/research/p3-reply-leads.md#L33-L36` | `partial`     | `pages`, `integrations`                           | —                                           | Ready  |
+| 05  | `005-gh-rchain-mobile.json`                  | `docs/dev/research/p3-reply-leads.md#L38-L41` | `conflicting` | `backend_api`                                     | `deliverable`, `platforms`, `store_release` | Ready  |
+| 06  | `006-gh-rchain-invoice.json`                 | `docs/dev/research/p3-reply-leads.md#L43-L46` | `off_topic`   | —                                                 | —                                           | Ready  |
+| 07  | `007-reddit-freelancewriters-copy-2024.json` | `docs/dev/research/p3-reply-leads.md#L48-L51` | `conflicting` | —                                                 | `deliverable`, `budget`, `deadline`         | Ready  |
+| 08  | `008-scope-creep-crm-deadline.json`          | Round 3 edge fixture (scope creep + deadline) | `conflicting` | `revisions`                                       | `integrations`, `deadline`                  | Ready  |
+| 09  | `009-hinglish-tap-reply.json`                | Round 3 edge fixture (Hinglish numbered tap)  | `full`        | `integrations`, `deadline`, `budget`, `revisions` | —                                           | Ready  |
+| 10  | `010-spanish-scope-addition-conflict.json`   | Round 3 edge fixture (Spanish ERP + payments) | `conflicting` | `integrations`, `revisions`                       | `payments`                                  | Ready  |

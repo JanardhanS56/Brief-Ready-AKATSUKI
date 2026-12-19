@@ -1,0 +1,22 @@
+{
+  "id": "024",
+  "projectType": "mobile_app",
+  "text": "Hi team, humein ek Android aur iOS dono ke liye delivery tracking mobile app chahiye apne local grocery store ke liye. Login, order status aur WhatsApp alerts hone chahiye. Design accha sa aur budget-friendly rakhna, backend abhi nahi hai. Launch next month tak jaldi se karna hai.",
+  "labels": {
+    "deliverable": "confirmed",
+    "platforms": "confirmed",
+    "purpose": "confirmed",
+    "screens": "missing",
+    "features": "confirmed",
+    "backend_api": "unclear",
+    "content_owner": "missing",
+    "visual_style": "unclear",
+    "design_reference": "missing",
+    "integrations": "unclear",
+    "store_release": "missing",
+    "deadline": "unclear",
+    "budget": "unclear",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}

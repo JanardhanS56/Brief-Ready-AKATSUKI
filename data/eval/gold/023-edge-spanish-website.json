@@ -1,0 +1,21 @@
+{
+  "id": "023",
+  "projectType": "website",
+  "text": "Hola [NAME], necesitamos un sitio web informativo de 4 páginas (Inicio, Servicios, Nosotros, Contacto) para nuestra clínica veterinaria en Madrid. El diseño debe ser moderno, sencillo y profesional, con un formulario de contacto que envíe correos a [EMAIL]. Nosotros entregamos todos los textos y fotos. Queremos usar WordPress y ya tenemos dominio y hosting listos. Presupuesto máximo de 900 EUR, con entrega antes del 30 de junio de 2027 e incluye 2 rondas de revisiones.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "pages": "confirmed",
+    "features": "confirmed",
+    "content_owner": "confirmed",
+    "visual_style": "unclear",
+    "design_reference": "missing",
+    "platform": "confirmed",
+    "hosting": "confirmed",
+    "integrations": "missing",
+    "deadline": "confirmed",
+    "budget": "confirmed",
+    "revisions": "confirmed",
+    "acceptance": "missing"
+  }
+}

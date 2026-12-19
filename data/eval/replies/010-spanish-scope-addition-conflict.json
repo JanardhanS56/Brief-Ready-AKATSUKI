@@ -1,0 +1,28 @@
+{
+  "id": "010",
+  "slug": "spanish-scope-addition-conflict",
+  "projectType": "ecommerce",
+  "category": "conflicting",
+  "text": "Hola [NAME], necesitamos una tienda online en Shopify para 15 productos de café artesanal. Solo pago con tarjeta vía Stripe y envío con tarifa fija de 5 EUR. Entregamos fotos y textos. Entrega el 10 de agosto de 2027, presupuesto 1.500 EUR.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "catalog_size": "confirmed",
+    "platform": "confirmed",
+    "features": "missing",
+    "payments": "confirmed",
+    "shipping_tax": "confirmed",
+    "content_owner": "confirmed",
+    "visual_style": "missing",
+    "design_reference": "missing",
+    "integrations": "missing",
+    "deadline": "confirmed",
+    "budget": "confirmed",
+    "revisions": "missing",
+    "acceptance": "missing"
+  },
+  "questionAsked": "¿Cuántas rondas de revisiones necesitan y hace falta alguna integración con almacén o facturación?",
+  "reply": "Necesitamos 2 rondas de revisiones. Además, queremos conectar la tienda con nuestro ERP Holded para inventario automático y también añadir PayPal y contra reembolso además de Stripe.",
+  "expectedPromotedSlots": ["integrations", "revisions"],
+  "expectedConflictSlots": ["payments"]
+}

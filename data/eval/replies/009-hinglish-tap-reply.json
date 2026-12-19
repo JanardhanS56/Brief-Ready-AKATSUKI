@@ -1,0 +1,27 @@
+{
+  "id": "009",
+  "slug": "hinglish-tap-reply",
+  "projectType": "website",
+  "category": "full",
+  "text": "Hi [NAME], clinic ke liye ek 5 pages ka website chahiye WordPress par. Photos aur text hum de denge.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "pages": "confirmed",
+    "features": "missing",
+    "content_owner": "confirmed",
+    "visual_style": "missing",
+    "design_reference": "missing",
+    "platform": "confirmed",
+    "hosting": "missing",
+    "integrations": "missing",
+    "deadline": "missing",
+    "budget": "missing",
+    "revisions": "missing",
+    "acceptance": "missing"
+  },
+  "questionAsked": "1) Should the site connect to any tools or services? 2) Launch deadline? 3) Budget range? 4) How many revision rounds?",
+  "reply": "1) Sirf WhatsApp chat link aur Google Analytics add kar dena. 2) Launch 25 July 2027 tak chahiye. 3) Budget ₹30,000 fixed hai. 4) 2 rounds of revisions kaafi hain.",
+  "expectedPromotedSlots": ["integrations", "deadline", "budget", "revisions"],
+  "expectedConflictSlots": []
+}

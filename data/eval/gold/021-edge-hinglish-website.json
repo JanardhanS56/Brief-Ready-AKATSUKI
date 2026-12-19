@@ -1,0 +1,21 @@
+{
+  "id": "021",
+  "projectType": "website",
+  "text": "Hi [NAME], humein apne dental clinic ke liye ek 5 pages ka website banana hai (Home, Services, Doctors, Gallery, Contact). WordPress par chahiye aur WhatsApp booking button lagana hai. Text aur clinic photos hum bhej denge. Design thoda modern aur clean rakho, reference [URL] jaisa. Budget ₹25,000 fixed hai aur May 20, 2027 tak live chahiye. Baaki details phone [PHONE] par discuss kar lenge.",
+  "labels": {
+    "deliverable": "confirmed",
+    "purpose": "confirmed",
+    "pages": "confirmed",
+    "features": "confirmed",
+    "content_owner": "confirmed",
+    "visual_style": "unclear",
+    "design_reference": "confirmed",
+    "platform": "confirmed",
+    "hosting": "missing",
+    "integrations": "unclear",
+    "deadline": "confirmed",
+    "budget": "confirmed",
+    "revisions": "missing",
+    "acceptance": "missing"
+  }
+}
