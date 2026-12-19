@@ -591,4 +591,37 @@ describe("labelSlots", () => {
     expect(items[0].value).toBe("$1,200 USD");
     expect(items[1].status).toBe("missing");
   });
+
+  it("matches agreed probe values (e.g. 2 rounds vs 2_revision_rounds, ₹25,000 fixed vs inr_25000) without weakening D-3", () => {
+    const text = "We want 2 rounds of revisions and ₹25,000 fixed budget.";
+    const schema = makeSchema(["revisions", "budget"]);
+    const claims: RawClaim[] = [
+      { slot: "revisions", value: "2 rounds", quote: "2 rounds", start: 8, end: 16 },
+      { slot: "budget", value: "₹25,000 fixed", quote: "₹25,000 fixed", start: 34, end: 47 },
+    ];
+    const probe: ProbeSlot[] = [
+      {
+        slot: "revisions",
+        a: { value: "2 rounds", normalized: "2_revision_rounds", effort: 1, quote: "2 rounds" },
+        b: { value: "2 rounds", normalized: "2_revision_rounds", effort: 1, quote: "2 rounds" },
+      },
+      {
+        slot: "budget",
+        a: { value: "₹25,000", normalized: "inr_25000", effort: 2, quote: "₹25,000 fixed" },
+        b: { value: "₹25,000", normalized: "inr_25000", effort: 2, quote: "₹25,000 fixed" },
+      },
+    ];
+
+    const { items } = labelSlots({
+      text,
+      source: "request",
+      schema,
+      claims,
+      probe,
+      vagueHits: [],
+    });
+
+    expect(items[0].status).toBe("confirmed");
+    expect(items[1].status).toBe("confirmed");
+  });
 });
