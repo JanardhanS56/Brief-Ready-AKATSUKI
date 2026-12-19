@@ -1,6 +1,6 @@
 import type { DecisionSchema, LedgerItem } from "@/contracts";
 
-export const PROMPT_VERSION = "1.4.2";
+export const PROMPT_VERSION = "1.4.3";
 
 /**
  * Wraps untrusted user/client text in explicit delimiters so the model treats it
@@ -28,7 +28,8 @@ export function buildExtractClaimsPrompt(
     "- Estimate start/end quickly without character-by-character counting (code verifies exact spans from `quote`).",
     "- Never invent quotes or paraphrase inside `quote`.",
     "- Multilingual/code-mixed inputs: ALWAYS copy `quote` verbatim in the exact original language, script, and casing from <client_request> (never translate `quote`), while writing `value` in concise English.",
-    "- If a slot is not mentioned, omit it.",
+    "- Short informal requests (even 3-6 words like 'Build a modern website quickly'): still extract every explicit deliverable/noun AND every ambiguous style/time/scope/budget cue word (e.g. 'website' -> deliverable, 'modern' -> visual_style, 'quickly' -> deadline) using the exact word/phrase as `quote`.",
+    "- If a slot has no supporting word or phrase at all, omit it.",
   ].join("\n");
 
   const user = [
@@ -58,6 +59,7 @@ export function buildProbePrompt(
     "- effort: integer 1 (trivial) to 5 (very large), or null if no basis.",
     "- quote: exact verbatim substring from <client_request> supporting this reading, or null.",
     "- Multilingual/code-mixed inputs: ALWAYS keep `quote` verbatim in the original language/script, and output `value` and `normalized` in concise standardized English.",
+    "- Even in short 3-6 word requests (e.g. 'Build a modern website quickly'), any explicit deliverable word or vague style/time/scope/budget cue IS a basis: return non-null readings (e.g. Reader A & B both 'website' for explicit 'website'; Reader A '1 week' vs Reader B '4 weeks' for 'quickly').",
     "- Return an entry for every schema slot.",
   ].join("\n");
 
