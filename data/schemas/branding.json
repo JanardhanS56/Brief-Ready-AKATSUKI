@@ -72,7 +72,11 @@
         "friendly": "Do you have an existing logo, rough sketch, or must-keep colours?",
         "formal": "Do you have any existing brand assets, sketches, or mandatory colour constraints?"
       },
-      "options": []
+      "options": [
+        "existing logo to refresh",
+        "rough sketch / moodboard ready",
+        "starting from scratch"
+      ]
     },
     {
       "id": "usage_channels",
@@ -132,7 +136,7 @@
         "friendly": "Do you have a budget range in mind?",
         "formal": "What is your budget range for this branding project?"
       },
-      "options": []
+      "options": ["under $300", "$300 - $1,000", "$1,000 - $3,000", "$3,000+"]
     },
     {
       "id": "revisions",
@@ -156,7 +160,11 @@
         "friendly": "What must be delivered for you to consider the branding finished?",
         "formal": "What are the acceptance criteria for final sign-off?"
       },
-      "options": []
+      "options": [
+        "all vector & PNG exports",
+        "final concept approved",
+        "brand guide PDF signed off"
+      ]
     }
   ]
 }

@@ -101,7 +101,7 @@
         "friendly": "Do you already have a logo, colours, or a Figma/wireframe draft?",
         "formal": "Do you have existing brand guidelines, colour palettes, or wireframes?"
       },
-      "options": []
+      "options": ["logo & brand colours ready", "Figma / wireframe ready", "starting from scratch"]
     },
     {
       "id": "integrations",
@@ -158,7 +158,7 @@
         "friendly": "Do you have a budget range in mind?",
         "formal": "What is your allocated budget range for this project?"
       },
-      "options": []
+      "options": ["under $500", "$500 - $1,200", "$1,200 - $3,000", "$3,000+"]
     },
     {
       "id": "revisions",
@@ -182,7 +182,7 @@
         "friendly": "What must be true for you to call the landing page finished?",
         "formal": "What are the acceptance criteria for final sign-off?"
       },
-      "options": []
+      "options": ["deployed live cleanly", "form & links tested", "client lead sign-off"]
     }
   ]
 }

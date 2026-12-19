@@ -130,7 +130,11 @@
         "friendly": "Do you have a logo, brand colours, or existing store theme?",
         "formal": "Do you have existing brand assets, logos, or design files?"
       },
-      "options": []
+      "options": [
+        "logo & brand colours ready",
+        "existing store theme ready",
+        "starting from scratch"
+      ]
     },
     {
       "id": "integrations",
@@ -171,7 +175,7 @@
         "friendly": "Do you have a budget range in mind?",
         "formal": "What is your budget range for this store?"
       },
-      "options": []
+      "options": ["under $1,000", "$1,000 - $3,000", "$3,000 - $8,000", "$8,000+"]
     },
     {
       "id": "revisions",
@@ -195,7 +199,11 @@
         "friendly": "What must be working for you to sign off on launch?",
         "formal": "What are the acceptance criteria for final store handover?"
       },
-      "options": []
+      "options": [
+        "test checkout & emails work",
+        "catalog & shipping verified",
+        "client lead sign-off"
+      ]
     }
   ]
 }

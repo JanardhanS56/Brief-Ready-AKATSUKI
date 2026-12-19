@@ -113,7 +113,7 @@
         "friendly": "Do you already have sketches, wireframes, or Figma screens?",
         "formal": "Do you have existing wireframes, mockups, or UI design files?"
       },
-      "options": []
+      "options": ["sketches or wireframes ready", "Figma UI screens ready", "starting from scratch"]
     },
     {
       "id": "integrations",
@@ -170,7 +170,7 @@
         "friendly": "Do you have a budget range in mind?",
         "formal": "What is your budget range for this application?"
       },
-      "options": []
+      "options": ["under $2,500", "$2,500 - $7,500", "$7,500 - $20,000", "$20,000+"]
     },
     {
       "id": "revisions",
@@ -194,7 +194,7 @@
         "friendly": "What must work for you to call this milestone finished?",
         "formal": "What are the acceptance criteria for final handover?"
       },
-      "options": []
+      "options": ["all core screens work", "TestFlight / APK test passed", "client lead sign-off"]
     }
   ]
 }

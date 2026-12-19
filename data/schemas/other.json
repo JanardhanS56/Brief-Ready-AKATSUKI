@@ -72,7 +72,7 @@
         "friendly": "Do you have a budget range in mind?",
         "formal": "What is your allocated budget range for this engagement?"
       },
-      "options": []
+      "options": ["under $500", "$500 - $2,000", "$2,000 - $5,000", "$5,000+"]
     },
     {
       "id": "revisions",
@@ -84,7 +84,7 @@
         "friendly": "How many rounds of changes do you expect?",
         "formal": "How many revision rounds should be included?"
       },
-      "options": []
+      "options": ["1 round", "2 rounds", "3+ rounds"]
     },
     {
       "id": "acceptance",
@@ -96,7 +96,7 @@
         "friendly": "What must be true for you to call it finished?",
         "formal": "What are the acceptance criteria for final project sign-off?"
       },
-      "options": []
+      "options": ["all listed parts delivered", "tested with sample inputs", "client lead sign-off"]
     }
   ]
 }
