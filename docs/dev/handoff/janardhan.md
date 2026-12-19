@@ -10,11 +10,12 @@ Round 3 Phases 1–2 are merged on `main` (`af1c7c7`, `e150dbd`), and Round 3 Ph
 - Removed accidental root file `2` (`5833ded`).
 - Verified all automated gates on `integration/round3-phase3`:
   - `npm run boundaries`: pass
-  - `npm run check`: `tsc --noEmit`, `vitest run` (`37` files / `211` tests), `prettier --check`, `next build`
-  - `npm run e2e`: `2/2` Playwright tests pass
+  - `npm run check`: `tsc --noEmit`, `vitest run` (`38` files / `214` tests including `52`-request corpus stress suite), `prettier --check`, `next build`
+  - `npm run e2e`: `2/2` Playwright + `@axe-core/playwright` WCAG 2.1 AA tests pass (`0` critical/serious violations)
   - `npm run eval` (`rules_only`, `25` cases): `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 1`, `kappa: 0`
-  - `npm run eval:full` (`25` cases, `GROQ_MODEL=openai/gpt-oss-20b`, `--delay-ms 15000`): `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 0.6918`, `kappa: 0.2993`, `durationMs: 821806` (default `openai/gpt-oss-120b` hit `429` `Limit 10` RPD after cases `001`–`006`).
-- Added `NvidiaLLMClient` (`chat_template_kwargs: { enable_thinking: false }`, `60s` timeout) + `FallbackLLMClient` + `hasLLMConfig()` in `src/server/llm/client.ts` (Groq primary with NVIDIA fallback when both keys are set), removed unused `segment`/`parseEntities` calls in `analyze/route.ts` and `eval/run.ts`, fixed `$1,200 USD` currency deduplication and empty-quote `rejected` noise in `labeler.ts`, prevented verbose option truncation in `compiler.ts`, and fixed `promotedCount` in `BriefWorkspace.tsx`.
+  - `npm run eval:full -- --report` (`25` cases, `GROQ_API_KEY_2`, `openai/gpt-oss-120b`, `--delay-ms 15000`): `0` crashes, `unsupportedConfirmedRate: 0`, `missingRecall: 0.8767`, `kappa: 0.3986`, `p50: 14026ms`, `p95: 21439ms`
+  - `npm run eval:reconcile:full` (`10` reply fixtures, `GROQ_API_KEY_2`, `gpt-oss-20b`, post-fix): `0` crashes, `hallucinatedPromotions: 0`, `promotionRecall: 0.5385` (up from `0.0769`), `conflictRecall: 0.50` (up from `0.25`)
+- Added `NvidiaLLMClient` (`chat_template_kwargs: { enable_thinking: false }`, `60s` timeout) + `FallbackLLMClient` + `hasLLMConfig()` in `src/server/llm/client.ts` (Groq primary with NVIDIA fallback), `valueMatchesAgreedProbe` + currency deduplication + empty-quote filtering in `labeler.ts`/`reconcile.ts`, short-prompt + contradiction guidance (`PROMPT_VERSION` `1.4.5`), `Use A`/`Use B` WCAG 2.5.3 fix in `LedgerPane.tsx`, form `id`/`name` attributes, and `src/app/favicon.ico` + `src/app/icon.svg`.
 - Smoke-tested `https://brief-ready-akatsuki.vercel.app/` end-to-end in Chrome DevTools:
   - Confirmed PII masking on `POST /api/analyze` (`[NAME_1]`, `[EMAIL_1]`, `[PHONE_1]`) and `POST /api/reconcile` (`[REPLY_EMAIL_1]`), Builder decision edit + revert, Friendly/Formal question switching + clipboard copy, and clean `375x812` mobile stacking.
   - Observed live `/api/analyze` returning `mode: "rules_only"`, `GET /favicon.ico` returning `404`, and absence of Round 3 Scope Baseline diff, Print/PDF export, and `#q=` Tap-to-Answer UI (Nikhil shipped the Glacier Mint redesign in `#47`–`#48`).
@@ -44,6 +45,5 @@ Round 3 Phases 1–2 are merged on `main` (`af1c7c7`, `e150dbd`), and Round 3 Ph
 
 ## Known issues
 
-- Live Vercel deployment (`https://brief-ready-akatsuki.vercel.app/`) currently falls back to `mode: "rules_only"` on `/api/analyze` (Groq `openai/gpt-oss-120b` org quota is `10 RPD`; update Vercel `GROQ_MODEL` / `GROQ_API_KEY` to restore `full` mode).
-- `GET https://brief-ready-akatsuki.vercel.app/favicon.ico` returns `404`.
-- Round 3 Scope Baseline diff, Print/PDF export, and `#q=` Tap-to-Answer UI are not present on `main` (`nikhil` shipped the Glacier Mint redesign instead).
+- Live Vercel deployment (`https://brief-ready-akatsuki.vercel.app/`) currently falls back to `mode: "rules_only"` on `/api/analyze` until Vercel `GROQ_API_KEY` is updated to `GROQ_API_KEY_2` (and optional `NVIDIA_API_KEY` fallback is set) + `integration/round3-phase3` is merged.
+- Round 3 Scope Baseline diff, Print/PDF export, and `#q=` Tap-to-Answer UI remain unimplemented (`nikhil` shipped the Glacier Mint redesign instead), and manual TipTap edits are not yet persisted in `localStorage`.
